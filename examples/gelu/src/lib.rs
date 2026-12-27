@@ -18,7 +18,8 @@ fn gelu_scalar<F: Float, N: Size>(x: Vector<F, N>) -> Vector<F, N> {
     x * (Vector::erf(tmp) + Vector::one()) / Vector::new(F::new(2.0f32))
 }
 
-pub fn launch(device: &Device) {
+/// Returns the GELU of each input element.
+pub fn launch(device: &Device) -> Vec<f32> {
     let client = device.client();
     let input = &[-1., 0., 1., 5.];
     let vector_size = 4;
@@ -37,11 +38,13 @@ pub fn launch(device: &Device) {
     };
 
     let bytes = client.read_one(output_handle).unwrap();
-    let output = f32::from_bytes(&bytes);
+    let output = f32::from_bytes(&bytes).to_vec();
 
     // Should be [-0.1587,  0.0000,  0.8413,  5.0000]
     println!(
         "Executed gelu with runtime {:?} => {output:?}",
         client.name()
     );
+
+    output
 }

@@ -32,7 +32,8 @@ fn fusing<F: Float, N: Size>(
     }
 }
 
-pub fn launch(device: &Device) {
+/// Returns the exponential of each input element, then the natural logarithm of each.
+pub fn launch(device: &Device) -> [Vec<f32>; 2] {
     let client = device.client();
     let input = &[-1., 0., 1., 5.];
     let vector_size = 4;
@@ -78,11 +79,13 @@ pub fn launch(device: &Device) {
     };
 
     let bytes = client.read_one(output_handle_1).unwrap();
-    let output_1 = f32::from_bytes(&bytes);
+    let output_1 = f32::from_bytes(&bytes).to_vec();
 
     println!("Output 1 => {output_1:?}");
 
     let bytes = client.read_one(output_handle_2).unwrap();
-    let output_2 = f32::from_bytes(&bytes);
+    let output_2 = f32::from_bytes(&bytes).to_vec();
     println!("Output 2 => {output_2:?}");
+
+    [output_1, output_2]
 }

@@ -152,18 +152,20 @@ fn launch_series<S: CreateSeries>(client: &Client, input: Handle, output: Handle
     }
 }
 
-#[derive(Debug)]
-enum KernelKind {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum KernelKind {
     Basic,
     Plane,
     TraitSum,
     SeriesSumThenMul,
 }
 
-pub fn launch(device: &Device) {
+/// Returns what each kernel wrote, in the order they ran.
+pub fn launch(device: &Device) -> Vec<(KernelKind, Vec<f32>)> {
     let client = device.client();
     let input = &[-1., 10., 1., 5.];
     let len = input.len();
+    let mut results = Vec::new();
 
     let output = client.empty(input.len() * core::mem::size_of::<f32>());
     let input = client.create_from_slice(f32::as_bytes(input));
@@ -205,8 +207,11 @@ pub fn launch(device: &Device) {
             }
         }
         let bytes = client.read_one(output.clone()).unwrap();
-        let output = f32::from_bytes(&bytes);
+        let output = f32::from_bytes(&bytes).to_vec();
 
         println!("[{:?} - {kind:?}]\n {output:?}", client.name());
+        results.push((kind, output));
     }
+
+    results
 }

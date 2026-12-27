@@ -99,6 +99,7 @@ pub fn launch(args: &Args, device: &Device) -> Result<(), Box<dyn Error + Send +
 
     let ram_bytes = client.read_one(device_handle.clone()).unwrap();
     let output = f32::from_bytes(&ram_bytes);
+    println!("Output => {output:?}");
 
     Ok(())
 }
