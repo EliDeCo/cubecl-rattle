@@ -1,7 +1,7 @@
 use cubecl_core::{quant::scheme::QuantScheme, zspace::Strides};
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
-#[derive(Hash, Eq, PartialEq, Debug, Clone, Serialize, Deserialize)]
+#[derive(Hash, Eq, PartialEq, Debug, Clone /* , Serialize, Deserialize */)]
 /// Layout for matrix batch tensors, i.e. tensors whose interpretation
 /// is a bunch of batched matrices of 2 dimensions
 pub enum MatrixBatchLayout {

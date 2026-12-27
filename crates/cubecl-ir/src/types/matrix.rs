@@ -46,7 +46,7 @@ impl HasElementType for MatrixType {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[format("$m `x` $n `x` $k")]
 pub struct MatrixShape {
@@ -71,7 +71,7 @@ impl From<(usize, usize, usize)> for MatrixShape {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
 #[format]
 #[allow(missing_docs)]
@@ -84,7 +84,7 @@ pub enum MatrixIdent {
     Accumulator,
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
 #[display(rename_all = "snake_case")]
 #[format]
@@ -95,7 +95,7 @@ pub enum MatrixLayout {
     Undefined,
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
 #[display(rename_all = "snake_case")]
 #[format]

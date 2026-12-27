@@ -1,11 +1,11 @@
 use core::ops::{Deref, DerefMut};
 
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 use smallvec::SmallVec;
 
 use crate::{INLINE_DIMS, MetadataError, indexing::AsSize};
 
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, /* Serialize, Deserialize, */ Hash)]
 pub struct Strides {
     dims: SmallVec<[usize; INLINE_DIMS]>,
 }

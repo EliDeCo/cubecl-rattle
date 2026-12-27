@@ -8,13 +8,13 @@ use crate::{
 /// Hacky solution for getting comptime properties into the scope.
 /// Allows querying certain target-specific properties at compile time, rather than at runtime.
 /// Review on how to better solve this and delegate to the compiler if possible.
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, PartialEq, Eq, TypeHash, Default)]
 pub struct TargetProperties {
     pub mma: MmaProperties,
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, PartialEq, Eq, TypeHash)]
 pub struct MmaProperties {
     /// Size of registers in bits, used to calculate vector size
@@ -34,7 +34,7 @@ pub struct MmaProperties {
     pub register_duplication_b: usize,
     /// How many copies of each piece of data exist for matrix C/D
     pub register_duplication_acc: usize,
-    #[cfg_attr(feature = "serde", serde(skip))]
+    // #[cfg_attr(feature = "serde", serde(skip))]
     pub contiguous_elements: ContiguousElements,
 }
 

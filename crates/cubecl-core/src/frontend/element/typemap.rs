@@ -21,7 +21,7 @@ use derive_more::derive::{Debug, Display};
 use float_ord::FloatOrd;
 use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
 use pliron::r#type::TypeHandle;
-use serde::Serialize;
+// use serde::Serialize;
 
 use crate::{
     ir::{ExpandValue, FloatKind, Scope},
@@ -32,7 +32,7 @@ use super::*;
 
 /// A fake element type that can be configured to map to any other element type.
 #[repr(transparent)]
-#[derive(Serialize, Debug, Display)]
+#[derive(/* Serialize, */ Debug, Display)]
 #[display("{val}")]
 pub struct DynamicScalar<Marker: 'static> {
     val: ConstantValue,

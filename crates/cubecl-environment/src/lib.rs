@@ -41,9 +41,9 @@ pub mod thread;
 /// Future utils with a compatible API for native, non-std and wasm environments.
 pub mod future;
 
-/// Rand module contains types for random number generation for non-std environments and for
-/// std environments.
-pub mod rand;
+// /// Rand module contains types for random number generation for non-std environments and for
+// /// std environments.
+// pub mod rand;
 
 /// Backtrace module to build error reports.
 pub mod backtrace;
@@ -51,18 +51,18 @@ pub mod backtrace;
 /// Stream identity, policies and manual stream management.
 pub mod stream;
 
-/// Named environments: the local store everything is warmed into, one active
-/// at a time.
-pub mod environment;
+// /// Named environments: the local store everything is warmed into, one active
+// /// at a time.
+// pub mod environment;
 
 /// Runtime configuration trait shared across crates.
 pub mod config;
 
-/// Key-value persistence: in-memory stores synced to the file system, browser
-/// storage or kept memory-only depending on the environment.
-pub mod persistence;
+// /// Key-value persistence: in-memory stores synced to the file system, browser
+// /// storage or kept memory-only depending on the environment.
+// pub mod persistence;
 
-/// Named environment bundles: ship pre-warmed autotune and compilation caches.
-pub mod bundle;
+// /// Named environment bundles: ship pre-warmed autotune and compilation caches.
+// pub mod bundle;
 
-pub mod records;
+// pub mod records;

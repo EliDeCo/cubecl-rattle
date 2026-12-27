@@ -1,13 +1,13 @@
 use alloc::vec::Vec;
 use cubecl_zspace::Shape;
-#[cfg(any(target_os = "windows", target_os = "linux", target_os = "macos"))]
-use serde::{Deserialize, Serialize};
+// #[cfg(any(target_os = "windows", target_os = "linux", target_os = "macos"))]
+// use serde::{Deserialize, Serialize};
 
 /// Args for tiled tensor maps
-#[cfg_attr(
-    any(target_os = "windows", target_os = "linux", target_os = "macos"),
-    derive(Serialize, Deserialize)
-)]
+// #[cfg_attr(
+//     any(target_os = "windows", target_os = "linux", target_os = "macos"),
+//     /* derive(Serialize, Deserialize) */
+// )]
 #[derive(Hash, PartialEq, Eq, Clone, Debug, new)]
 pub struct TiledArgs {
     /// Tile size that's loaded from memory in each copy operation. Must have `rank` elements.

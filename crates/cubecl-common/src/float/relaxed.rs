@@ -14,7 +14,7 @@ use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
 ///
 #[allow(non_camel_case_types)]
 #[repr(transparent)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(
     Clone,
     Copy,

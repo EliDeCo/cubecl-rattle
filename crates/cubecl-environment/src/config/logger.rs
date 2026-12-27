@@ -2,8 +2,8 @@ use alloc::string::ToString;
 use alloc::vec::Vec;
 use core::fmt::Display;
 use hashbrown::HashMap;
-use serde::Serialize;
-use serde::de::DeserializeOwned;
+// use serde::Serialize;
+// use serde::de::DeserializeOwned;
 
 #[cfg(std_io)]
 use std::{
@@ -18,11 +18,11 @@ use std::{eprintln, println};
 /// Configuration for a log sink, parameterized by a subsystem-specific log level.
 ///
 /// Multiple sinks can be enabled at the same time (e.g. both `stdout` and a file).
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-#[serde(bound = "")]
+#[derive(Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
+// #[serde(bound = "")]
 pub struct LoggerConfig<L: LogLevel> {
     /// Path to the log file, if file logging is enabled (requires filesystem access).
-    #[serde(default)]
+    // #[serde(default)]
     #[cfg(std_io)]
     pub file: Option<PathBuf>,
 
@@ -31,23 +31,23 @@ pub struct LoggerConfig<L: LogLevel> {
     /// ## Notes
     ///
     /// This parameter might get ignored based on other loggers config.
-    #[serde(default = "append_default")]
+    // #[serde(default = "append_default")]
     pub append: bool,
 
     /// Whether to log to standard output.
-    #[serde(default)]
+    // #[serde(default)]
     pub stdout: bool,
 
     /// Whether to log to standard error.
-    #[serde(default)]
+    // #[serde(default)]
     pub stderr: bool,
 
     /// Optional crate-level logging configuration (e.g., info, debug, trace).
-    #[serde(default)]
+    // #[serde(default)]
     pub log: Option<LogCrateLevel>,
 
     /// The verbosity level for this subsystem.
-    #[serde(default)]
+    // #[serde(default)]
     pub level: L,
 }
 
@@ -67,30 +67,30 @@ impl<L: LogLevel> Default for LoggerConfig<L> {
 
 /// Log levels forwarded to the `log` crate.
 #[derive(
-    Clone, Copy, Debug, Default, serde::Serialize, serde::Deserialize, Hash, PartialEq, Eq,
+    Clone, Copy, Debug, Default, /* serde::Serialize, serde::Deserialize, */ Hash, PartialEq, Eq,
 )]
 pub enum LogCrateLevel {
     /// Informational messages.
     #[default]
-    #[serde(rename = "info")]
+    // #[serde(rename = "info")]
     Info,
 
     /// Debugging messages.
-    #[serde(rename = "debug")]
+    // #[serde(rename = "debug")]
     Debug,
 
     /// Trace-level messages.
-    #[serde(rename = "trace")]
+    // #[serde(rename = "trace")]
     Trace,
 }
 
-fn append_default() -> bool {
-    true
-}
+// fn append_default() -> bool {
+//     true
+// }
 
 /// Trait for types usable as a subsystem-specific log level.
 pub trait LogLevel:
-    DeserializeOwned + Serialize + Clone + Copy + core::fmt::Debug + Default
+    /* DeserializeOwned + Serialize + */ Clone + Copy + core::fmt::Debug + Default
 {
 }
 

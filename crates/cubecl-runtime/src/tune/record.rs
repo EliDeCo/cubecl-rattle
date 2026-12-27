@@ -14,10 +14,10 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::time::Duration;
 use cubecl_environment::records::{Record, RecordEffect, Span};
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
 /// How one autotune key was decided.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq /* , Serialize, Deserialize */)]
 pub struct TuneRecord<K> {
     /// The namespace of the table the answer is stored in.
     pub table: String,
@@ -43,12 +43,12 @@ pub struct TuneRecord<K> {
     /// Every candidate in the order the plan releases them, whether or not
     /// it ran: the priorities that decided the order, read when the tune
     /// began. Empty in a record written before plans were kept.
-    #[serde(default)]
+    // #[serde(default)]
     pub plan: Vec<PlannedCandidate>,
 }
 
 /// One candidate's place in the plan of a tune.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq /* , Serialize, Deserialize */)]
 pub struct PlannedCandidate {
     /// The candidate's name.
     pub name: String,
@@ -65,7 +65,7 @@ pub struct PlannedCandidate {
 }
 
 /// One candidate's run within a tune.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq /* , Serialize, Deserialize */)]
 pub struct Trial {
     /// The candidate's name.
     pub name: String,

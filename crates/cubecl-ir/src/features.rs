@@ -160,7 +160,7 @@ pub enum Plane {
 
 /// Shape and element types of a valid MMA configuration
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 pub struct MmaConfig {
     /// Element of the A matrix
     pub a_type: ElemType,
@@ -180,7 +180,7 @@ pub struct MmaConfig {
 /// Only Vulkan for now, but this should also be usable for wgmma/xmma on datacenter CUDA.
 /// Actual matrix size must be multiple of `granularity` and `<= max`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 pub struct CubeMmaConfig {
     /// Element of the A matrix
     pub a_type: ElemType,
@@ -207,7 +207,7 @@ pub struct CubeMmaConfig {
 
 /// Shape and element types of a valid block-scaled MMA configuration
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 pub struct ScaledMmaConfig {
     /// Element of the A matrix
     pub a_type: ElemType,

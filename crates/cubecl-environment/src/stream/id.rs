@@ -14,7 +14,7 @@ use super::StreamPolicy;
 /// [`StreamPolicy`](super::StreamPolicy) and on any explicit override installed
 /// with [`StreamId::executes`] or [`Stream::enter`](super::Stream::enter).
 #[derive(
-    Debug, PartialEq, Eq, Clone, Copy, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+    Debug, PartialEq, Eq, Clone, Copy, Hash, PartialOrd, Ord, /* serde::Serialize, serde::Deserialize, */
 )]
 pub struct StreamId {
     /// The value representing the stream id.

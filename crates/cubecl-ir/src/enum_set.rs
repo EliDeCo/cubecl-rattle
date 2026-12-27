@@ -342,30 +342,30 @@ impl<T: EnumSetType> Not for EnumSet<T> {
     }
 }
 
-#[cfg(feature = "serde")]
-impl<T: EnumSetType> serde::Serialize for EnumSet<T> {
-    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_u64(self.bits)
-    }
-}
+// #[cfg(feature = "serde")]
+// impl<T: EnumSetType> serde::Serialize for EnumSet<T> {
+//     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+//         serializer.serialize_u64(self.bits)
+//     }
+// }
 
-#[cfg(feature = "serde")]
-impl<'de, T: EnumSetType> serde::Deserialize<'de> for EnumSet<T> {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        use serde::de::Error;
+// #[cfg(feature = "serde")]
+// impl<'de, T: EnumSetType> serde::Deserialize<'de> for EnumSet<T> {
+//     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+//         // use serde::de::Error;
 
-        let bits = u64::deserialize(deserializer)?;
-        if bits & !Self::MASK != 0 {
-            return Err(D::Error::custom(
-                "bitmask holds bits that name no variant of the enum",
-            ));
-        }
-        Ok(Self {
-            bits,
-            _ty: PhantomData,
-        })
-    }
-}
+//         let bits = u64::deserialize(deserializer)?;
+//         if bits & !Self::MASK != 0 {
+//             return Err(D::Error::custom(
+//                 "bitmask holds bits that name no variant of the enum",
+//             ));
+//         }
+//         Ok(Self {
+//             bits,
+//             _ty: PhantomData,
+//         })
+//     }
+// }
 
 #[cfg(test)]
 mod tests {

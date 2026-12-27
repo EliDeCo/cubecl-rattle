@@ -22,7 +22,7 @@ use pliron::{
     r#type::TypeHandle,
 };
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[allow(missing_docs)]
 pub enum FloatKind {
@@ -70,7 +70,7 @@ impl FloatKind {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[allow(missing_docs)]
 pub enum IntKind {
@@ -95,7 +95,7 @@ impl IntKind {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[allow(missing_docs)]
 pub enum UIntKind {
@@ -105,7 +105,7 @@ pub enum UIntKind {
     U64,
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[allow(missing_docs)]
 pub enum ComplexKind {
@@ -129,7 +129,7 @@ impl UIntKind {
 }
 
 /// Conceptual element type, not necessarily the physical type used in the code
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, From)]
 #[allow(missing_docs)]
 pub enum ElemType {
@@ -141,14 +141,14 @@ pub enum ElemType {
     Bool,
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum OpaqueType {
     Barrier,
     TensorMap,
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum SemanticType {
     TensorLayout(usize, ClampMode),
@@ -449,7 +449,7 @@ impl From<SemanticType> for Type {
 /// is part of the pointer class.
 /// For ``CubeCL`` semantics, pointers classes to different buffer IDs should be treated as entirely
 /// separate types.
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[format]
 pub enum AddressSpace {
@@ -461,7 +461,7 @@ pub enum AddressSpace {
 
 typed_vec_attr!(AddressSpace, "cube.address_spaces", AddressSpaceVecAttr);
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Type {
     /// Scalar type containing a single storage element
@@ -643,7 +643,7 @@ impl Display for AddressSpace {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, TypeHash, PartialOrd, Ord, Display)]
 pub enum AggregateKind {
     #[display("ptr<{meta}, {inner_ty}>")]
@@ -676,7 +676,7 @@ impl AggregateKind {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord, Display)]
 pub enum MetadataKind {
     /// Slice metadata (offset and length)

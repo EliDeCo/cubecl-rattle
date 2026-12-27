@@ -1,4 +1,4 @@
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 use smallvec::SmallVec;
 
 use crate::{
@@ -8,7 +8,7 @@ use crate::{
     tiling::{MAX_FRAGMENTS, Tiling},
 };
 
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, /* Serialize, Deserialize, */ Hash)]
 pub struct Metadata {
     pub shape: Shape,
     pub strides: Strides,

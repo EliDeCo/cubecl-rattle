@@ -44,7 +44,7 @@ dict_key!(ATTR_TENSOR_MAP_BINDING, "tensor_map_binding");
 /// repair a tainted buffer — and a buffer the kernel never touches answers
 /// neither.
 #[pliron_attr(name = "cube.buffer_io", format, verifier = "succ")]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(new, PartialEq, Eq, Clone, Copy, Debug, Hash)]
 pub enum BufferIOAttr {
     /// Read, never written: checked before launch, never claimed by a failure.

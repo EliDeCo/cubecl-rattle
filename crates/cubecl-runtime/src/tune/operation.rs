@@ -169,23 +169,23 @@ impl<K: AutotuneKey, F: TuneInputs, Output: 'static, Id> TunableSet<K, F, Output
     }
 }
 
-#[cfg(serializable)]
-/// Trait alias, serializable for the persistent cache and the autotune log
-pub trait AutotuneKey:
-    Clone
-    + Debug
-    + PartialEq
-    + Eq
-    + Hash
-    + Display
-    + serde::Serialize
-    + serde::de::DeserializeOwned
-    + Send
-    + Sync
-    + 'static
-{
-}
-#[cfg(not(serializable))]
+// #[cfg(serializable)]
+// /// Trait alias, serializable for the persistent cache and the autotune log
+// pub trait AutotuneKey:
+//     Clone
+//     + Debug
+//     + PartialEq
+//     + Eq
+//     + Hash
+//     + Display
+//     + serde::Serialize
+//     + serde::de::DeserializeOwned
+//     + Send
+//     + Sync
+//     + 'static
+// {
+// }
+// #[cfg(not(serializable))]
 /// Trait alias
 pub trait AutotuneKey:
     Clone + Debug + PartialEq + Eq + Hash + Display + Send + Sync + 'static

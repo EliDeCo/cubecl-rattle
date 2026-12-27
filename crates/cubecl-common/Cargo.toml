@@ -23,7 +23,7 @@ default = ["std"]
 fp4 = ["float4"]
 fp8 = ["float8"]
 hash = ["xxhash-rust"]
-serde = []
+# serde = []
 shared-bytes = ["cubecl-environment/shared-bytes"]
 std = ["cubecl-environment/std"]
 tracing = ["cubecl-environment/tracing"]
@@ -54,7 +54,7 @@ float8 = { workspace = true, optional = true }
 half = { workspace = true }
 hashbrown = { workspace = true }
 num-traits = { workspace = true }
-serde = { workspace = true }
+# serde = { workspace = true }
 
 
 # Hash

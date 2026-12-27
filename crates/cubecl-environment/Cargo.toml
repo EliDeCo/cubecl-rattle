@@ -21,29 +21,29 @@ workspace = true
 [features]
 # Zero-copy `Bytes` backed by the `bytes` crate.
 shared-bytes = ["dep:bytes"]
-persistence = [
-    "std",
-    "dep:turso",
-    "dep:branches",
-    "dep:web-sys",
-    "dep:js-sys",
-    "dep:wasm-bindgen",
-]
+# persistence = [
+#     "std",
+#     "dep:turso",
+#     "dep:branches",
+#     "dep:web-sys",
+#     "dep:js-sys",
+#     "dep:wasm-bindgen",
+# ]
 default = ["std"]
 std = [
-    "rand/std",
-    "rand/thread_rng",
-    "serde_json/std",
-    "ciborium/std",
+    # "rand/std",
+    # "rand/thread_rng",
+    # "serde_json/std",
+    # "ciborium/std",
     "dep:futures-lite",
     "dep:parking_lot",
-    "dep:backtrace",
+    # "dep:backtrace",
     # `CacheConfig` resolves a cache root whenever there is a file system,
     # independently of which persistence backend is compiled in.
-    "dep:etcetera",
+    # "dep:etcetera",
     "oneshot/std",
     "async-channel/std",
-    "dep:toml",
+    # "dep:toml",
 ]
 tokio = ["std", "dep:tokio"]
 tracing = ["dep:tracing"]
@@ -58,19 +58,19 @@ bytemuck = { workspace = true, features = ["derive"] }
 cfg-if = { workspace = true }
 foldhash = { workspace = true }
 hashbrown = { workspace = true }
-rand = { workspace = true }
-serde = { workspace = true }
-serde_bytes = { workspace = true, features = ["alloc"] }
+# rand = { workspace = true }
+# serde = { workspace = true }
+# serde_bytes = { workspace = true, features = ["alloc"] }
 
 # Persistence
 bytes = { workspace = true, optional = true }
-turso = { workspace = true, optional = true }
-branches = { workspace = true, optional = true }
-ciborium = { workspace = true }
+# turso = { workspace = true, optional = true }
+# branches = { workspace = true, optional = true }
+# ciborium = { workspace = true }
 # The bundle manifest is JSON on every target: the flat format exists for the
 # ones the `cache` feature can't reach.
-serde_json = { workspace = true, features = ["alloc"] }
-toml = { workspace = true, optional = true }
+# serde_json = { workspace = true, features = ["alloc"] }
+# toml = { workspace = true, optional = true }
 
 # Async
 async-channel = { workspace = true, default-features = false }
@@ -79,7 +79,7 @@ futures-lite = { workspace = true, features = [
     "std",
 ], default-features = false, optional = true }
 
-backtrace = { workspace = true, optional = true, features = ["std"] }
+# backtrace = { workspace = true, optional = true, features = ["std"] }
 parking_lot = { workspace = true, optional = true }
 
 [target.'cfg(target_has_atomic = "ptr")'.dependencies]
@@ -119,7 +119,7 @@ spin = { workspace = true, features = [
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 # Only ever used to resolve a cache root, which needs a file system.
-etcetera = { workspace = true, optional = true }
+# etcetera = { workspace = true, optional = true }
 tokio = { workspace = true, optional = true, default-features = false, features = [
     "rt",
 ] }
@@ -162,7 +162,7 @@ tokio = { workspace = true, default-features = false, features = [
 [target.'cfg(target_family = "wasm")'.dev-dependencies]
 wasm-bindgen-test = { workspace = true }
 
-[[bench]]
-harness = false
-name = "kv_store"
-required-features = ["persistence"]
+# [[bench]]
+# harness = false
+# name = "kv_store"
+# required-features = ["persistence"]

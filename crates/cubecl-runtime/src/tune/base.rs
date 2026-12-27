@@ -313,14 +313,14 @@ pub(crate) struct TunePlan {
     returned: Vec<usize>,
     /// The [`Patience`] of every group that has one.
     patience: HashMap<GroupId, Patience>,
-    /// Each tunable's place in each of its groups, by tunable index, as the
-    /// key priced it.
-    #[cfg(persistence)]
-    placements: Vec<Vec<Placement>>,
+    // /// Each tunable's place in each of its groups, by tunable index, as the
+    // /// key priced it.
+    // #[cfg(persistence)]
+    // placements: Vec<Vec<Placement>>,
 }
 
 /// A tunable's place in one of its [groups](TuneGroup), as one key priced it.
-#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq /* , serde::Serialize, serde::Deserialize */)]
 pub struct Placement {
     /// The group's name.
     pub group: String,
@@ -375,8 +375,8 @@ impl TunePlan {
         let mut priced = Vec::new();
         let mut ordered_levels = HashMap::<GroupId, i8>::new();
         let mut patience = HashMap::<GroupId, Patience>::new();
-        #[cfg(persistence)]
-        let mut placements = vec![Vec::new(); tunables.len()];
+        // #[cfg(persistence)]
+        // let mut placements = vec![Vec::new(); tunables.len()];
 
         for (index, tunable) in tunables.iter().enumerate() {
             if tunable.groups.is_empty() {
@@ -390,13 +390,13 @@ impl TunePlan {
                 }
                 let group_priority = (group.priority)(key);
                 let priority = within_group_priority_fn(key);
-                #[cfg(persistence)]
-                placements[index].push(Placement {
-                    group: group.name.to_string(),
-                    ordered: group.is_ordered(),
-                    group_priority,
-                    priority,
-                });
+                // #[cfg(persistence)]
+                // placements[index].push(Placement {
+                //     group: group.name.to_string(),
+                //     ordered: group.is_ordered(),
+                //     group_priority,
+                //     priority,
+                // });
 
                 if group.is_ordered() && priority >= 0 {
                     let level = ordered_levels.entry(group.id).or_insert(priority);
@@ -452,40 +452,40 @@ impl TunePlan {
             groups,
             returned: Vec::new(),
             patience,
-            #[cfg(persistence)]
-            placements,
+            // #[cfg(persistence)]
+            // placements,
         }
     }
 
-    /// The whole plan as a recorded tune reports it: every tunable named by
-    /// `names`, in the order the plan releases them, with the batch each
-    /// comes in and its place in each of its groups. A tunable no batch
-    /// holds, its every priority negative, comes last.
-    #[cfg(persistence)]
-    pub(crate) fn account(&self, names: &[&str]) -> Vec<super::record::PlannedCandidate> {
-        let mut plan = self.clone();
-        let batches = core::iter::from_fn(|| {
-            Some(plan.next())
-                .filter(|batch| !batch.is_empty())
-                .map(|batch| batch.indices())
-        });
-        let mut account: Vec<_> = batches
-            .enumerate()
-            .flat_map(|(batch, indices)| indices.into_iter().map(move |index| (index, Some(batch))))
-            .collect();
-        let excluded =
-            (0..names.len()).filter(|index| !account.iter().any(|(seen, _)| seen == index));
-        account.extend(excluded.map(|index| (index, None)).collect::<Vec<_>>());
-        account
-            .into_iter()
-            .map(|(index, batch)| super::record::PlannedCandidate {
-                name: names[index].to_string(),
-                index,
-                batch,
-                groups: self.placements[index].clone(),
-            })
-            .collect()
-    }
+    // /// The whole plan as a recorded tune reports it: every tunable named by
+    // /// `names`, in the order the plan releases them, with the batch each
+    // /// comes in and its place in each of its groups. A tunable no batch
+    // /// holds, its every priority negative, comes last.
+    // #[cfg(persistence)]
+    // pub(crate) fn account(&self, names: &[&str]) -> Vec<super::record::PlannedCandidate> {
+    //     let mut plan = self.clone();
+    //     let batches = core::iter::from_fn(|| {
+    //         Some(plan.next())
+    //             .filter(|batch| !batch.is_empty())
+    //             .map(|batch| batch.indices())
+    //     });
+    //     let mut account: Vec<_> = batches
+    //         .enumerate()
+    //         .flat_map(|(batch, indices)| indices.into_iter().map(move |index| (index, Some(batch))))
+    //         .collect();
+    //     let excluded =
+    //         (0..names.len()).filter(|index| !account.iter().any(|(seen, _)| seen == index));
+    //     account.extend(excluded.map(|index| (index, None)).collect::<Vec<_>>());
+    //     account
+    //         .into_iter()
+    //         .map(|(index, batch)| super::record::PlannedCandidate {
+    //             name: names[index].to_string(),
+    //             index,
+    //             batch,
+    //             groups: self.placements[index].clone(),
+    //         })
+    //         .collect()
+    // }
 
     /// The next batch to benchmark. An empty one means the plan is exhausted.
     pub(crate) fn next(&mut self) -> Batch {
@@ -623,11 +623,11 @@ static GROUP_COUNTER: AtomicU32 = AtomicU32::new(0);
 mod tests {
     use core::fmt::Display;
 
-    use serde::{Deserialize, Serialize};
+    // use serde::{Deserialize, Serialize};
 
     use super::*;
 
-    #[derive(Clone, Copy, Hash, PartialEq, Eq, Serialize, Deserialize, Debug)]
+    #[derive(Clone, Copy, Hash, PartialEq, Eq, /* Serialize, Deserialize, */ Debug)]
     struct FakeAutotuneKey;
 
     impl Display for FakeAutotuneKey {
@@ -730,51 +730,51 @@ mod tests {
         assert!(plan.next().is_empty());
     }
 
-    #[cfg(persistence)]
-    #[test_log::test]
-    fn test_plan_account_lists_every_tunable_in_release_order() {
-        let group0 = TuneGroup::<FakeAutotuneKey>::new("group0", |_| 2);
-        let group1 = TuneGroup::<FakeAutotuneKey>::new("group1", |_| 1);
+    // #[cfg(persistence)]
+    // #[test_log::test]
+    // fn test_plan_account_lists_every_tunable_in_release_order() {
+    //     let group0 = TuneGroup::<FakeAutotuneKey>::new("group0", |_| 2);
+    //     let group1 = TuneGroup::<FakeAutotuneKey>::new("group1", |_| 1);
 
-        let tunable0 = Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel);
-        let tunable1 =
-            Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel).group(&group0, |_| -1);
-        let tunable2 =
-            Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel).group(&group0, |_| 2);
-        let tunable3 =
-            Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel).group(&group1, |_| 2);
+    //     let tunable0 = Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel);
+    //     let tunable1 =
+    //         Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel).group(&group0, |_| -1);
+    //     let tunable2 =
+    //         Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel).group(&group0, |_| 2);
+    //     let tunable3 =
+    //         Tunable::<FakeAutotuneKey, (), ()>::new("fake", fake_kernel).group(&group1, |_| 2);
 
-        let key = FakeAutotuneKey;
-        let plan = TunePlan::new(&key, &[tunable0, tunable1, tunable2, tunable3]);
-        let account = plan.account(&["t0", "t1", "t2", "t3"]);
+    //     let key = FakeAutotuneKey;
+    //     let plan = TunePlan::new(&key, &[tunable0, tunable1, tunable2, tunable3]);
+    //     let account = plan.account(&["t0", "t1", "t2", "t3"]);
 
-        let order: Vec<_> = account
-            .iter()
-            .map(|planned| (planned.name.as_str(), planned.batch))
-            .collect();
-        assert_eq!(
-            order,
-            vec![
-                ("t2", Some(0)),
-                ("t0", Some(0)),
-                ("t3", Some(1)),
-                ("t1", None)
-            ]
-        );
-        assert_eq!(
-            account[0].groups,
-            vec![Placement {
-                group: "group0".into(),
-                ordered: false,
-                group_priority: 2,
-                priority: 2,
-            }]
-        );
-        assert!(account[1].groups.is_empty());
-        // Accounting for the plan leaves it to run from its first batch.
-        let mut plan = plan;
-        assert_eq!(plan.next().indices(), vec![2, 0]);
-    }
+    //     let order: Vec<_> = account
+    //         .iter()
+    //         .map(|planned| (planned.name.as_str(), planned.batch))
+    //         .collect();
+    //     assert_eq!(
+    //         order,
+    //         vec![
+    //             ("t2", Some(0)),
+    //             ("t0", Some(0)),
+    //             ("t3", Some(1)),
+    //             ("t1", None)
+    //         ]
+    //     );
+    //     assert_eq!(
+    //         account[0].groups,
+    //         vec![Placement {
+    //             group: "group0".into(),
+    //             ordered: false,
+    //             group_priority: 2,
+    //             priority: 2,
+    //         }]
+    //     );
+    //     assert!(account[1].groups.is_empty());
+    //     // Accounting for the plan leaves it to run from its first batch.
+    //     let mut plan = plan;
+    //     assert_eq!(plan.next().indices(), vec![2, 0]);
+    // }
 
     #[test_log::test]
     fn test_plan_no_group() {

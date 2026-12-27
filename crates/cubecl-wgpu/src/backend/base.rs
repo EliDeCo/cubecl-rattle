@@ -104,44 +104,44 @@ impl<C: WgpuCompiler> WgpuServer<C> {
         Option<Result<crate::compute::PipelineEntry, (u64, KernelCacheKey)>>,
         CompilationError,
     > {
-        #[cfg(not(feature = "spirv"))]
+        // #[cfg(not(feature = "spirv"))]
         let res = Ok(None);
-        #[cfg(feature = "spirv")]
-        let res = if let Some(cache) = self.spirv_cache.as_mut() {
-            let key = (
-                self.utilities.properties_hash,
-                KernelCacheKey::new(kernel_id, self.build_id),
-            );
-            if let Some(entry) = cache.remove(&key) {
-                use crate::ParamsTransfer;
+        // #[cfg(feature = "spirv")]
+        // let res = if let Some(cache) = self.spirv_cache.as_mut() {
+        //     let key = (
+        //         self.utilities.properties_hash,
+        //         KernelCacheKey::new(kernel_id, self.build_id),
+        //     );
+        //     if let Some(entry) = cache.remove(&key) {
+        //         use crate::ParamsTransfer;
 
-                log::trace!("Using SPIR-V cache");
+        //         log::trace!("Using SPIR-V cache");
 
-                let params_transfer = match entry.kernel.immediate_size {
-                    Some(_) => ParamsTransfer::Immediate,
-                    None => ParamsTransfer::Uniform,
-                };
-                let repr = AutoRepresentationRef::SpirV(&entry.kernel);
-                let module = self.create_module(
-                    &entry.entrypoint_name,
-                    kernel_id.cube_dim.into(),
-                    ModuleSource::SpirV(&entry.kernel),
-                    mode,
-                )?;
-                let pipeline =
-                    self.create_pipeline(&entry.entrypoint_name, Some(repr), module, bindings)?;
-                let io = entry.kernel.io.clone().map(std::sync::Arc::from);
-                Ok(Some(Ok((
-                    pipeline,
-                    crate::compute::CompilerInfo::Vulkan { params_transfer },
-                    io,
-                ))))
-            } else {
-                Ok(Some(Err(key)))
-            }
-        } else {
-            Ok(None)
-        };
+        //         let params_transfer = match entry.kernel.immediate_size {
+        //             Some(_) => ParamsTransfer::Immediate,
+        //             None => ParamsTransfer::Uniform,
+        //         };
+        //         let repr = AutoRepresentationRef::SpirV(&entry.kernel);
+        //         let module = self.create_module(
+        //             &entry.entrypoint_name,
+        //             kernel_id.cube_dim.into(),
+        //             ModuleSource::SpirV(&entry.kernel),
+        //             mode,
+        //         )?;
+        //         let pipeline =
+        //             self.create_pipeline(&entry.entrypoint_name, Some(repr), module, bindings)?;
+        //         let io = entry.kernel.io.clone().map(std::sync::Arc::from);
+        //         Ok(Some(Ok((
+        //             pipeline,
+        //             crate::compute::CompilerInfo::Vulkan { params_transfer },
+        //             io,
+        //         ))))
+        //     } else {
+        //         Ok(Some(Err(key)))
+        //     }
+        // } else {
+        //     Ok(None)
+        // };
 
         res
     }

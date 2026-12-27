@@ -28,13 +28,13 @@ use cubecl_core::{
 };
 use cubecl_environment::backtrace::BackTrace;
 use cubecl_environment::future::DynFut;
-#[cfg(feature = "spirv")]
-use cubecl_environment::persistence::Store;
+// #[cfg(feature = "spirv")]
+// use cubecl_environment::persistence::Store;
 use cubecl_environment::stream::StreamId;
 use cubecl_ir::MemoryDeviceProperties;
-use cubecl_server::compiler::CompilationRecording;
-#[cfg(feature = "spirv")]
-use cubecl_server::compiler::{KernelCacheKey, compilation_store, store_compiled};
+// use cubecl_server::compiler::CompilationRecording;
+// #[cfg(feature = "spirv")]
+// use cubecl_server::compiler::{KernelCacheKey, compilation_store, store_compiled};
 use cubecl_server::memory_management::{
     ManagedMemoryHandle, SharedMemoryBindings, StreamMemoryReport,
     relocation::{RelocatingStreams, RelocationReason},
@@ -90,10 +90,10 @@ pub struct WgpuServer<C: WgpuCompiler> {
     /// one.
     pipelines: CompilationCache<KernelId, PipelineEntry>,
     scheduler: SchedulerMultiStream<ScheduledWgpuBackend>,
-    #[cfg(feature = "spirv")]
-    pub(crate) spirv_cache: Option<Store<(u64, KernelCacheKey), cubecl_spirv::SpirvCacheEntry>>,
-    #[cfg(feature = "spirv")]
-    pub(crate) build_id: cubecl_common::hash::StableHash,
+    // #[cfg(feature = "spirv")]
+    // pub(crate) spirv_cache: Option<Store<(u64, KernelCacheKey), cubecl_spirv::SpirvCacheEntry>>,
+    // #[cfg(feature = "spirv")]
+    // pub(crate) build_id: cubecl_common::hash::StableHash,
     pub compilation_options: WgpuCompilationOptions,
     pub(crate) backend: wgpu::Backend,
     pub(crate) utilities: Arc<ServerUtilities>,
@@ -159,17 +159,17 @@ impl<C: WgpuCompiler> WgpuServer<C> {
         let config = CubeClRuntimeConfig::get();
         let max_streams = config.streaming.max_streams;
 
-        #[cfg(feature = "spirv")]
-        let spirv_cache = compilation_store(
-            "vulkan",
-            format!("spirv_{}_{}", adapter_info.vendor, adapter_info.device),
-        );
+        // #[cfg(feature = "spirv")]
+        // let spirv_cache = compilation_store(
+        //     "vulkan",
+        //     format!("spirv_{}_{}", adapter_info.vendor, adapter_info.device),
+        // );
 
         // WGSL is compiled by the driver on every run, so without the SPIR-V
         // store there is nothing persisted for a switch to invalidate.
-        #[cfg(feature = "spirv")]
-        let pipelines = CompilationCache::mirroring(&spirv_cache);
-        #[cfg(not(feature = "spirv"))]
+        // #[cfg(feature = "spirv")]
+        // let pipelines = CompilationCache::mirroring(&spirv_cache);
+        // #[cfg(not(feature = "spirv"))]
         let pipelines = CompilationCache::unbound();
 
         Self {
@@ -186,10 +186,10 @@ impl<C: WgpuCompiler> WgpuServer<C> {
                     strategy: SchedulerStrategy::Interleave,
                 },
             ),
-            #[cfg(feature = "spirv")]
-            spirv_cache,
-            #[cfg(feature = "spirv")]
-            build_id: cubecl_server::compiler::build_id_hash(),
+            // #[cfg(feature = "spirv")]
+            // spirv_cache,
+            // #[cfg(feature = "spirv")]
+            // build_id: cubecl_server::compiler::build_id_hash(),
             backend,
             utilities: Arc::new(utilities),
             shared_bindings_pool: LeasePool::with_capacity(tasks_max * max_streams as usize),
@@ -243,12 +243,12 @@ impl<C: WgpuCompiler> WgpuServer<C> {
             return Ok(pipeline.clone());
         }
 
-        let mut recording = CompilationRecording::new(&kernel_id);
+        // let mut recording = CompilationRecording::new(&kernel_id);
         let cached = self.load_cached_pipeline(&kernel_id, bindings, mode)?;
 
         if let Some(Ok(pipeline)) = cached {
             self.pipelines.insert(kernel_id, pipeline.clone());
-            recording.loaded();
+            // recording.loaded();
             return Ok(pipeline);
         }
 
@@ -256,7 +256,7 @@ impl<C: WgpuCompiler> WgpuServer<C> {
         validate_units(&self.utilities.properties, &kernel_id)?;
 
         let definition = cubecl_core::define_kernel(&*kernel)?;
-        recording.defined(&definition);
+        // recording.defined(&definition);
 
         let mut compiler = C::init(self.backend, &self.compilation_options);
         let mut compiled = compiler.compile_kernel(self, kernel, definition)?;
@@ -314,23 +314,23 @@ impl<C: WgpuCompiler> WgpuServer<C> {
             (pipeline.clone(), compiler_info, io.clone()),
         );
 
-        recording.source(&compiled.source);
+        // recording.source(&compiled.source);
 
-        // Only a SPIR-V kernel is stored: any other build changes nothing.
-        let stored = false;
-        #[cfg(feature = "spirv")]
-        let stored = match (cached, auto_repr) {
-            (Some(Err(key)), Some(crate::AutoRepresentation::SpirV(kernel))) => {
-                let cache = self.spirv_cache.as_mut().unwrap();
-                store_compiled(
-                    cache,
-                    key,
-                    cubecl_spirv::SpirvCacheEntry::new(compiled.entrypoint_name, kernel),
-                )
-            }
-            _ => stored,
-        };
-        recording.compiled(stored);
+        // // Only a SPIR-V kernel is stored: any other build changes nothing.
+        // let stored = false;
+        // #[cfg(feature = "spirv")]
+        // let stored = match (cached, auto_repr) {
+        //     (Some(Err(key)), Some(crate::AutoRepresentation::SpirV(kernel))) => {
+        //         let cache = self.spirv_cache.as_mut().unwrap();
+        //         store_compiled(
+        //             cache,
+        //             key,
+        //             cubecl_spirv::SpirvCacheEntry::new(compiled.entrypoint_name, kernel),
+        //         )
+        //     }
+        //     _ => stored,
+        // };
+        // recording.compiled(stored);
 
         Ok((pipeline, compiler_info, io))
     }

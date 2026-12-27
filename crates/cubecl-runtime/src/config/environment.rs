@@ -26,19 +26,19 @@ use super::cache::CacheConfig;
 ///
 /// `path` only exists where there is a file system to put environments on;
 /// elsewhere the name still selects one, it just isn't backed by a directory.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct EnvironmentConfig {
     /// Name of the environment to activate when the configuration loads.
-    #[serde(default = "default_name")]
+    // #[serde(default = "default_name")]
     pub name: String,
 
     /// Directory the environments live in.
     #[cfg(std_io)]
-    #[serde(default)]
+    // #[serde(default)]
     pub path: CacheConfig,
 
     /// What the environment remembers of how it was built.
-    #[serde(default)]
+    // #[serde(default)]
     pub records: cubecl_environment::records::RecordsConfig,
 }
 

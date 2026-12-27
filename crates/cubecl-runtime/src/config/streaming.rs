@@ -3,13 +3,13 @@ use super::logger::{LogLevel, LoggerConfig};
 pub use cubecl_environment::stream::StreamPolicy;
 
 /// Configuration for streaming settings in `CubeCL`.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct StreamingConfig {
     /// Logger configuration for streaming logs, using binary log levels.
-    #[serde(default)]
+    // #[serde(default)]
     pub logger: LoggerConfig<StreamingLogLevel>,
     /// The maximum number of streams to be used.
-    #[serde(default = "default_max_streams")]
+    // #[serde(default = "default_max_streams")]
     pub max_streams: u8,
     /// Backend stream priority hint.
     ///
@@ -17,7 +17,7 @@ pub struct StreamingConfig {
     /// `cuStreamCreateWithPriority`) map this to their native range. Backends
     /// without a notion of stream priority ignore it. The default is
     /// [`StreamPriority::Default`], which preserves existing behavior.
-    #[serde(default)]
+    // #[serde(default)]
     pub priority: StreamPriority,
     /// How the current stream is derived: `"per-thread"` (default),
     /// `"per-task"` (stable stream per async task, requires the `tokio`
@@ -25,7 +25,7 @@ pub struct StreamingConfig {
     ///
     /// A programmatic `cubecl_environment::stream::set_policy` call always
     /// wins over this setting.
-    #[serde(default)]
+    // #[serde(default)]
     pub policy: StreamPolicy,
 }
 
@@ -56,37 +56,37 @@ fn default_max_streams() -> u8 {
 /// (WSL2, dev laptops, single-GPU workstations): running long compute batches
 /// on a low-priority stream lets the compositor preempt cleanly and keeps the
 /// UI responsive.
-#[derive(Default, Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug, PartialEq, Eq /* , serde::Serialize, serde::Deserialize */)]
 pub enum StreamPriority {
     /// Default backend priority — current behavior on every backend.
     #[default]
-    #[serde(rename = "default")]
+    // #[serde(rename = "default")]
     Default,
     /// Lowest priority the backend supports. Useful when sharing the GPU with
     /// an interactive workload such as a compositor; long-running compute
     /// batches yield to higher-priority work like UI rendering.
-    #[serde(rename = "low")]
+    // #[serde(rename = "low")]
     Low,
     /// Highest priority the backend supports. Useful for latency-critical
     /// foreground work that must not be preempted by background batches.
-    #[serde(rename = "high")]
+    // #[serde(rename = "high")]
     High,
 }
 
 /// Log levels for streaming in `CubeCL`.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum StreamingLogLevel {
     /// Compilation logging is disabled.
     #[default]
-    #[serde(rename = "disabled")]
+    // #[serde(rename = "disabled")]
     Disabled,
 
     /// Basic streaming information is logged such as when streams are merged.
-    #[serde(rename = "basic")]
+    // #[serde(rename = "basic")]
     Basic,
 
     /// Full streaming details are logged.
-    #[serde(rename = "full")]
+    // #[serde(rename = "full")]
     Full,
 }
 

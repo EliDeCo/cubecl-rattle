@@ -15,35 +15,35 @@ use cubecl_environment::sync::Mutex;
 static CUBE_GLOBAL_CONFIG: Mutex<Option<Arc<CubeClRuntimeConfig>>> = Mutex::new(None);
 
 /// Represents the global configuration for `CubeCL`, combining profiling, autotuning, and compilation settings.
-#[derive(Default, Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct CubeClRuntimeConfig {
     /// Configuration for profiling `CubeCL` operations.
-    #[serde(default)]
+    // #[serde(default)]
     pub profiling: ProfilingConfig,
 
     /// Configuration for autotuning performance parameters.
-    #[serde(default)]
+    // #[serde(default)]
     pub autotune: AutotuneConfig,
 
     /// Configuration for throughput settings.
-    #[serde(default)]
+    // #[serde(default)]
     pub throughput: ThroughputConfig,
 
     /// Configuration for compilation settings.
-    #[serde(default)]
+    // #[serde(default)]
     pub compilation: CompilationConfig,
 
     /// Configuration for streaming settings.
-    #[serde(default)]
+    // #[serde(default)]
     pub streaming: StreamingConfig,
 
     /// Configuration for memory settings.
-    #[serde(default)]
+    // #[serde(default)]
     pub memory: MemoryConfig,
 
-    /// Which named environment to warm into.
-    #[serde(default)]
-    pub environment: super::environment::EnvironmentConfig,
+    // /// Which named environment to warm into.
+    // // #[serde(default)]
+    // pub environment: super::environment::EnvironmentConfig,
 }
 
 impl RuntimeConfig for CubeClRuntimeConfig {
@@ -53,12 +53,12 @@ impl RuntimeConfig for CubeClRuntimeConfig {
 
     fn on_loaded(&self) {
         cubecl_environment::stream::set_policy_from_config(self.streaming.policy);
-        cubecl_environment::records::configure(self.environment.records);
-        // Before any device is initialized, so every cache opened afterwards
-        // lands in the chosen environment.
-        cubecl_environment::environment::activate(&self.environment.name);
-        #[cfg(std_io)]
-        cubecl_environment::environment::set_root(self.environment.path.root());
+        // cubecl_environment::records::configure(self.environment.records);
+        // // Before any device is initialized, so every cache opened afterwards
+        // // lands in the chosen environment.
+        // cubecl_environment::environment::activate(&self.environment.name);
+        // #[cfg(std_io)]
+        // cubecl_environment::environment::set_root(self.environment.path.root());
     }
 
     fn file_names() -> &'static [&'static str] {
@@ -174,20 +174,20 @@ impl RuntimeConfig for CubeClRuntimeConfig {
             self.throughput.disable_cache = !enabled;
         }
 
-        if let Ok(val) = std::env::var("CUBECL_ENVIRONMENT") {
-            self.environment.name = val;
-        }
+        // if let Ok(val) = std::env::var("CUBECL_ENVIRONMENT") {
+        //     self.environment.name = val;
+        // }
 
-        if let Ok(val) = std::env::var("CUBECL_ENVIRONMENT_RECORDS") {
-            use cubecl_environment::records::RecordLevel;
+        // if let Ok(val) = std::env::var("CUBECL_ENVIRONMENT_RECORDS") {
+        //     use cubecl_environment::records::RecordLevel;
 
-            match val.as_str() {
-                "off" | "0" => self.environment.records.level = RecordLevel::Off,
-                "basic" | "1" => self.environment.records.level = RecordLevel::Basic,
-                "full" | "2" => self.environment.records.level = RecordLevel::Full,
-                _ => {}
-            }
-        }
+        //     match val.as_str() {
+        //         "off" | "0" => self.environment.records.level = RecordLevel::Off,
+        //         "basic" | "1" => self.environment.records.level = RecordLevel::Basic,
+        //         "full" | "2" => self.environment.records.level = RecordLevel::Full,
+        //         _ => {}
+        //     }
+        // }
 
         if let Some(enabled) = env_bool("CUBECL_AUTOTUNE_CACHE") {
             self.autotune.disable_cache = !enabled;

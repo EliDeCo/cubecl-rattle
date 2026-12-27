@@ -6,7 +6,7 @@ use thiserror::Error;
 
 /// JIT compilation error.
 #[derive(Error, Clone)]
-#[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum CompilationError {
     /// An instruction isn't supported.
     #[error(
@@ -16,7 +16,7 @@ pub enum CompilationError {
         /// The caused of the error.
         reason: String,
         /// The backtrace for this error.
-        #[cfg_attr(serializable, serde(skip))]
+        // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
 
@@ -28,7 +28,7 @@ pub enum CompilationError {
         /// The error context.
         reason: String,
         /// The backtrace for this error.
-        #[cfg_attr(serializable, serde(skip))]
+        // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
     /// The device was poisoned before the compiled kernel could be loaded onto
@@ -44,7 +44,7 @@ pub enum CompilationError {
         /// The error context.
         reason: String,
         /// The backtrace for this error.
-        #[cfg_attr(serializable, serde(skip))]
+        // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
     /// The kernel's own code panicked while it expanded, an assertion in it included: a defect
@@ -58,7 +58,7 @@ pub enum CompilationError {
         /// The panic's message.
         message: String,
         /// The backtrace for this error.
-        #[cfg_attr(serializable, serde(skip))]
+        // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
 }

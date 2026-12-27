@@ -1,6 +1,6 @@
 use alloc::boxed::Box;
-#[cfg(persistence)]
-use alloc::format;
+// #[cfg(persistence)]
+// use alloc::format;
 use alloc::sync::Arc;
 use alloc::vec::Vec;
 use cubecl_common::profile::ProfileDuration;
@@ -15,8 +15,8 @@ use cubecl_common::benchmark::{BenchmarkComputations, BenchmarkDurations};
 
 use crate::client::Client;
 use crate::config::Logger;
-#[cfg(persistence)]
-use crate::config::autotune::AutotuneLogLevel;
+// #[cfg(persistence)]
+// use crate::config::autotune::AutotuneLogLevel;
 use crate::server::LaunchError;
 use crate::tune::{AutotuneLoggerExt, AutotuneResult, TimeBound, TuneCache, tune_benchmark};
 use cubecl_environment::config::RuntimeConfig;
@@ -37,7 +37,7 @@ pub struct Tuner<K: AutotuneKey> {
 }
 
 /// The measured outcome for a given autotune invocation.
-#[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 #[derive(new, Debug, Clone, PartialEq, Eq)]
 pub struct AutotuneOutcome {
     /// The name of the tunable.
@@ -60,7 +60,7 @@ impl core::fmt::Display for AutotuneOutcome {
 
 /// Error from running autotune.
 #[derive(Clone, Display)]
-#[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum AutotuneError {
     /// An unknown error happened.
     #[display("{name}: An unknown error happened.\n{err}")]
@@ -141,15 +141,15 @@ struct TuneJob<'t, 'i, K: AutotuneKey, F: TuneInputs, Out> {
     results: Vec<AutotuneResult>,
     #[cfg(any(not(target_family = "wasm"), persistence))]
     limit: Option<Duration>,
-    #[cfg(persistence)]
-    bounds: Option<crate::tune::Bounds>,
+    // #[cfg(persistence)]
+    // bounds: Option<crate::tune::Bounds>,
     #[cfg(not(target_family = "wasm"))]
     short_circuit: bool,
-    #[cfg(persistence)]
-    checksum: String,
+    // #[cfg(persistence)]
+    // checksum: String,
     log_context: Option<crate::tune::AutotuneLogContext>,
-    #[cfg(persistence)]
-    recording: crate::tune::record::TuneRecording<K>,
+    // #[cfg(persistence)]
+    // recording: crate::tune::record::TuneRecording<K>,
 }
 
 impl<K: AutotuneKey, F: TuneInputs, Out> TuneJob<'_, '_, K, F, Out> {
@@ -157,17 +157,17 @@ impl<K: AutotuneKey, F: TuneInputs, Out> TuneJob<'_, '_, K, F, Out> {
         TuneRequest {
             key: self.key,
             results: self.results,
-            #[cfg(persistence)]
-            checksum: self.checksum,
+            // #[cfg(persistence)]
+            // checksum: self.checksum,
             log_context: self.log_context,
             pending,
             decided,
-            #[cfg(persistence)]
-            limit: self.limit,
-            #[cfg(persistence)]
-            bounds: self.bounds,
-            #[cfg(persistence)]
-            recording: self.recording,
+            // #[cfg(persistence)]
+            // limit: self.limit,
+            // #[cfg(persistence)]
+            // bounds: self.bounds,
+            // #[cfg(persistence)]
+            // recording: self.recording,
         }
     }
 }
@@ -177,19 +177,19 @@ impl<K: AutotuneKey, F: TuneInputs, Out> TuneJob<'_, '_, K, F, Out> {
 struct TuneRequest<K: AutotuneKey> {
     key: K,
     results: Vec<AutotuneResult>,
-    #[cfg(persistence)]
-    checksum: String,
+    // #[cfg(persistence)]
+    // checksum: String,
     log_context: Option<crate::tune::AutotuneLogContext>,
     pending: Vec<PendingBench>,
     /// The winner, when the strategy already picked one. `None` means the results are all
     /// comparable and the fastest is whichever scores best.
     decided: Option<usize>,
-    #[cfg(persistence)]
-    limit: Option<Duration>,
-    #[cfg(persistence)]
-    bounds: Option<crate::tune::Bounds>,
-    #[cfg(persistence)]
-    recording: crate::tune::record::TuneRecording<K>,
+    // #[cfg(persistence)]
+    // limit: Option<Duration>,
+    // #[cfg(persistence)]
+    // bounds: Option<crate::tune::Bounds>,
+    // #[cfg(persistence)]
+    // recording: crate::tune::record::TuneRecording<K>,
 }
 
 #[allow(clippy::new_without_default)]
@@ -215,8 +215,8 @@ impl<K: AutotuneKey> Tuner<K> {
     pub fn fastest(&self, key: &K) -> TuneCacheResult {
         #[cfg_attr(not(persistence), allow(unused_mut))]
         let mut cache = self.cache.lock();
-        #[cfg(persistence)]
-        cache.reset_if_environment_switched();
+        // #[cfg(persistence)]
+        // cache.reset_if_environment_switched();
 
         cache.fastest(key)
     }
@@ -249,32 +249,32 @@ impl<K: AutotuneKey> Tuner<K> {
     {
         {
             let mut cache = self.cache.lock();
-            #[cfg(persistence)]
-            cache.reset_if_environment_switched();
+            // #[cfg(persistence)]
+            // cache.reset_if_environment_switched();
             let cur = cache.fastest(key);
 
             // Browser hydration is asynchronous, so persistent entries may
             // have arrived after construction. Ingest them before starting a
             // redundant tune.
-            #[cfg(persistence)]
-            let cur = if matches!(cur, TuneCacheResult::Miss) {
-                cache.sync_persistent();
-                cache.fastest(key)
-            } else {
-                cur
-            };
+            // #[cfg(persistence)]
+            // let cur = if matches!(cur, TuneCacheResult::Miss) {
+            //     cache.sync_persistent();
+            //     cache.fastest(key)
+            // } else {
+            //     cur
+            // };
 
-            #[cfg(persistence)]
-            let cur = if matches!(cur, TuneCacheResult::Unchecked) {
-                let mut log = self.logger.lock();
-                let checksum = checksum();
-                if let AutotuneLogLevel::Full = log.log_level_autotune() {
-                    log.log_autotune(&format!("validate checksum key={key}, checksum={checksum}"));
-                }
-                cache.validate_checksum(key, &checksum)
-            } else {
-                cur
-            };
+            // #[cfg(persistence)]
+            // let cur = if matches!(cur, TuneCacheResult::Unchecked) {
+            //     let mut log = self.logger.lock();
+            //     let checksum = checksum();
+            //     if let AutotuneLogLevel::Full = log.log_level_autotune() {
+            //         log.log_autotune(&format!("validate checksum key={key}, checksum={checksum}"));
+            //     }
+            //     cache.validate_checksum(key, &checksum)
+            // } else {
+            //     cur
+            // };
 
             match cur {
                 TuneCacheResult::Hit { .. } | TuneCacheResult::Pending => return cur,
@@ -298,8 +298,8 @@ impl<K: AutotuneKey> Tuner<K> {
             })
             .collect();
 
-        #[cfg(persistence)]
-        let checksum = tunables.compute_checksum();
+        // #[cfg(persistence)]
+        // let checksum = tunables.compute_checksum();
 
         // Fast path: single tunable, no benchmarking needed.
         if results.len() == 1 {
@@ -309,23 +309,23 @@ impl<K: AutotuneKey> Tuner<K> {
 
         // After the fast path: a key with one candidate is answered, not
         // tuned, and leaves nothing to record.
-        #[cfg(persistence)]
-        let mut recording =
-            crate::tune::record::TuneRecording::new(&self.cache.lock(), key, &checksum);
+        // #[cfg(persistence)]
+        // let mut recording =
+        //     crate::tune::record::TuneRecording::new(&self.cache.lock(), key, &checksum);
         // A recorded tune tracks its steps whether or not anything logs them:
         // the log context is what collects the record's trials.
-        #[cfg(persistence)]
-        if recording.is_open() {
-            log_context.get_or_insert_with(Default::default);
-        }
+        // #[cfg(persistence)]
+        // if recording.is_open() {
+        //     log_context.get_or_insert_with(Default::default);
+        // }
 
         let test_inputs = tunables.generate_inputs(key, inputs);
         let plan = tunables.plan(key);
-        #[cfg(persistence)]
-        if recording.is_open() {
-            let names: Vec<&str> = autotunables.iter().map(|tune| tune.name.as_str()).collect();
-            recording.plan(&plan, &names);
-        }
+        // #[cfg(persistence)]
+        // if recording.is_open() {
+        //     let names: Vec<&str> = autotunables.iter().map(|tune| tune.name.as_str()).collect();
+        //     recording.plan(&plan, &names);
+        // }
         let bounds = tunables.bounds(key, inputs);
         let limit = bounds.as_ref().and_then(|bounds| bounds.time_limit());
 
@@ -350,15 +350,15 @@ impl<K: AutotuneKey> Tuner<K> {
             results,
             #[cfg(any(not(target_family = "wasm"), persistence))]
             limit,
-            #[cfg(persistence)]
-            bounds,
+            // #[cfg(persistence)]
+            // bounds,
             #[cfg(not(target_family = "wasm"))]
             short_circuit,
-            #[cfg(persistence)]
-            checksum,
+            // #[cfg(persistence)]
+            // checksum,
             log_context,
-            #[cfg(persistence)]
-            recording,
+            // #[cfg(persistence)]
+            // recording,
         };
 
         #[cfg(not(target_family = "wasm"))]
@@ -600,17 +600,17 @@ async fn process_request<K: AutotuneKey>(
     let TuneRequest {
         key,
         mut results,
-        #[cfg(persistence)]
-        checksum,
+        // #[cfg(persistence)]
+        // checksum,
         mut log_context,
         pending,
         decided,
-        #[cfg(persistence)]
-        limit,
-        #[cfg(persistence)]
-        bounds,
-        #[cfg(persistence)]
-        recording,
+        // #[cfg(persistence)]
+        // limit,
+        // #[cfg(persistence)]
+        // bounds,
+        // #[cfg(persistence)]
+        // recording,
     } = request;
 
     // Resolved concurrently, and each benchmark timed individually rather than timing the loop:
@@ -643,8 +643,8 @@ async fn process_request<K: AutotuneKey>(
     // Read before the sort, which reorders `results` out of tunable order. A
     // decided candidate whose own outcome is an error is one `Schedule::run_plan`
     // picked with nothing measured — the tune executed but could not be timed.
-    #[cfg(persistence)]
-    let unmeasured = decided.is_some_and(|index| results[index].outcome.is_err());
+    // #[cfg(persistence)]
+    // let unmeasured = decided.is_some_and(|index| results[index].outcome.is_err());
 
     results.sort_by(|a, b| {
         let a = a
@@ -688,27 +688,27 @@ async fn process_request<K: AutotuneKey>(
         // transient. Persisting it would freeze the guess into every later
         // process and never measure the key again; letting it expire with this
         // one costs a re-tune and buys a real measurement.
-        #[cfg(persistence)]
-        let stored = !unmeasured
-            && cache.lock().persistent_cache_insert(
-                key,
-                checksum,
-                crate::tune::PersistentCacheValue {
-                    fastest_index,
-                    results,
-                    bounds,
-                    limit,
-                },
-            );
+        // #[cfg(persistence)]
+        // let stored = !unmeasured
+        //     && cache.lock().persistent_cache_insert(
+        //         key,
+        //         checksum,
+        //         crate::tune::PersistentCacheValue {
+        //             fastest_index,
+        //             results,
+        //             bounds,
+        //             limit,
+        //         },
+        //     );
 
-        #[cfg(persistence)]
-        recording.finish(
-            crate::tune::record::Answer {
-                winner: fastest_index,
-                stored,
-            },
-            log_context.as_ref(),
-        );
+        // #[cfg(persistence)]
+        // recording.finish(
+        //     crate::tune::record::Answer {
+        //         winner: fastest_index,
+        //         stored,
+        //     },
+        //     log_context.as_ref(),
+        // );
     }
 
     TuneCacheResult::Hit { fastest_index }

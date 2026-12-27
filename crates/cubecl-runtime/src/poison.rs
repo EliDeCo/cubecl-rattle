@@ -8,13 +8,13 @@ use thiserror::Error;
 /// device lost outright. Nothing on the device can be trusted afterwards, and
 /// every later call on it fails the same way until the process exits.
 #[derive(Error, Clone)]
-#[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 #[error("{reason}\nBacktrace:\n{backtrace}")]
 pub struct DevicePoison {
     /// The driver call that reported it.
     pub reason: String,
     /// The backtrace for this error.
-    #[cfg_attr(serializable, serde(skip))]
+    // #[cfg_attr(serializable, serde(skip))]
     pub backtrace: BackTrace,
 }
 

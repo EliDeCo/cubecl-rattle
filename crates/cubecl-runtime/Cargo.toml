@@ -17,7 +17,7 @@ workspace = true
 
 [features]
 autotune-checks = []
-persistence = ["std", "cubecl-environment/persistence"]
+# persistence = ["std", "cubecl-environment/persistence"]
 channel-cell = []
 channel-mpsc = []
 channel-mutex = []
@@ -26,12 +26,17 @@ default = [
     "channel-mutex",
     "channel-mpsc",
     "channel-cell",
-    "persistence",
+    # "persistence",
     "cubecl-common/default",
 ]
 exclusive-memory-only = []
 profile-tracy = ["dep:tracy-client"]
-std = ["cubecl-common/std", "cubecl-environment/std", "toml", "thiserror/std"]
+std = [
+    "cubecl-common/std",
+    "cubecl-environment/std",
+    # "toml",
+    "thiserror/std",
+]
 tokio = ["cubecl-environment/tokio"]
 
 tracing = ["dep:tracing", "cubecl-common/tracing", "cubecl-ir/tracing"]
@@ -47,27 +52,27 @@ cfg-if = { workspace = true }
 # compiler, PartialEq on BenchmarkComputations) — not just by the persistent
 # cache, so they can't live only in the desktop target section below.
 cubecl-common = { path = "../cubecl-common", version = "0.11.4", default-features = false, features = [
-    "serde",
+    # "serde",
     "hash",
 ] }
 cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", default-features = false }
 cubecl-ir = { path = "../cubecl-ir", version = "0.11.4", default-features = false, features = [
-    "serde",
+    # "serde",
 ] }
 cubecl-zspace = { path = "../cubecl-zspace", version = "0.11.4", default-features = false }
-cubecl-monitoring = { path = "../cubecl-monitoring", version = "0.11.4", default-features = false }
+# cubecl-monitoring = { path = "../cubecl-monitoring", version = "0.11.4", default-features = false }
 
 derive-new = { workspace = true }
 derive_more = { workspace = true, features = ["eq"] }
 hashbrown = { workspace = true }
 itertools = { workspace = true }
 pliron = { workspace = true }
-serde = { workspace = true, features = ["derive"] }
+# serde = { workspace = true, features = ["derive"] }
 smallvec = { workspace = true }
-toml = { workspace = true, optional = true }
+# toml = { workspace = true, optional = true }
 
 foldhash = { workspace = true }
-buildid = { workspace = true }
+# buildid = { workspace = true }
 thiserror = { workspace = true }
 
 futures-util = { workspace = true, default-features = false }
@@ -75,11 +80,11 @@ futures-util = { workspace = true, default-features = false }
 # Persistent cache deps - has to match the cfg(std_io) cfg.
 [target.'cfg(any(target_os = "windows", target_os = "linux", target_os = "macos", target_os = "android"))'.dependencies]
 cubecl-common = { path = "../cubecl-common", version = "0.11.4", default-features = false, features = [
-    "serde",
+    # "serde",
     "hash",
 ] }
 cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", default-features = false }
-serde_json = { workspace = true, features = ["std"] }
+# serde_json = { workspace = true, features = ["std"] }
 
 # Tracy if enabled.
 tracy-client = { workspace = true, optional = true }

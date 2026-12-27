@@ -5,7 +5,7 @@ use bytemuck::{Pod, Zeroable};
 /// [`Minifloat`]: https://en.wikipedia.org/wiki/Minifloat
 #[allow(non_camel_case_types)]
 #[repr(transparent)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Clone, Copy, Debug, Default, Zeroable, Pod, PartialEq, PartialOrd)]
 pub struct e2m3(u8);
 
@@ -14,7 +14,7 @@ pub struct e2m3(u8);
 /// [`Minifloat`]: https://en.wikipedia.org/wiki/Minifloat
 #[allow(non_camel_case_types)]
 #[repr(transparent)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Clone, Copy, Debug, Default, Zeroable, Pod, PartialEq, PartialOrd)]
 pub struct e3m2(u8);
 

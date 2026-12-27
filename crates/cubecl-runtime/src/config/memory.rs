@@ -5,32 +5,32 @@ use super::logger::{LogLevel, LoggerConfig};
 /// Unknown fields are rejected so a leftover `pools` entry — the pools are the
 /// memory management's to lay out, not a setting — or a misspelled option is a
 /// load error rather than a silently dropped setting.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Default)]
-#[serde(deny_unknown_fields)]
+#[derive(Clone, Debug, /* serde::Serialize, serde::Deserialize, */ Default)]
+// #[serde(deny_unknown_fields)]
 pub struct MemoryConfig {
     /// Logger configuration for memory-related logs, using specific log levels.
-    #[serde(default)]
+    // #[serde(default)]
     pub logger: LoggerConfig<MemoryLogLevel>,
     /// Configuration for persistent memory pools.
-    #[serde(default)]
+    // #[serde(default)]
     pub persistent_memory: PersistentMemory,
     /// CUDA-specific memory settings. Ignored by other backends.
-    #[serde(default)]
+    // #[serde(default)]
     pub cuda: CudaMemoryConfig,
 }
 
 /// Memory settings for the CUDA runtime (`[memory.cuda]` in `cubecl.toml`).
-#[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
-#[serde(deny_unknown_fields)]
+#[derive(Clone, Debug, Default /* , serde::Serialize, serde::Deserialize */)]
+// #[serde(deny_unknown_fields)]
 pub struct CudaMemoryConfig {
     /// Allocator backing `CubeCL`'s pools, selected when the runtime initializes.
-    #[serde(default)]
+    // #[serde(default)]
     pub allocator: CudaAllocator,
 }
 
 /// CUDA allocator used to obtain backing memory for `CubeCL`'s pools.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-#[serde(rename_all = "lowercase")]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq /* , serde::Serialize, serde::Deserialize */)]
+// #[serde(rename_all = "lowercase")]
 pub enum CudaAllocator {
     /// Allocate and free synchronously, avoiding an additional CUDA memory pool.
     /// Pool growth and cleanup may synchronize GPU work.
@@ -43,11 +43,11 @@ pub enum CudaAllocator {
 }
 
 /// Configuration options for persistent memory pools in `CubeCL` runtimes.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize, Default)]
+#[derive(Clone, Debug, /* serde::Serialize, serde::Deserialize, */ Default)]
 pub enum PersistentMemory {
     /// Persistent memory is enabled but used only when explicitly specified.
     #[default]
-    #[serde(rename = "enabled")]
+    // #[serde(rename = "enabled")]
     Enabled,
     /// Like `enabled`, and automatic allocations whose size matches an
     /// existing persistent bucket are also served from the persistent pool.
@@ -56,32 +56,32 @@ pub enum PersistentMemory {
     /// weight-shaped and updated within the same pool. Less suited to
     /// inference: activations that happen to match a weight size get pulled
     /// into exact-sized persistent slices.
-    #[serde(rename = "size-match")]
+    // #[serde(rename = "size-match")]
     SizeMatch,
     /// Persistent memory is disabled, allowing dynamic allocations.
-    #[serde(rename = "disabled")]
+    // #[serde(rename = "disabled")]
     Disabled,
     /// Persistent memory is enforced, preventing dynamic allocations.
     ///
     /// # Warning
     ///
     /// Enforcing persistent memory may cause out-of-memory errors if tensors of varying sizes are used.
-    #[serde(rename = "enforced")]
+    // #[serde(rename = "enforced")]
     Enforced,
 }
 
 /// Log levels for memory-related events in `CubeCL`.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum MemoryLogLevel {
     /// No memory-related logging.
     #[default]
-    #[serde(rename = "disabled")]
+    // #[serde(rename = "disabled")]
     Disabled,
     /// Logs basic memory events, such as creating memory pages and manually cleaning memory.
-    #[serde(rename = "basic")]
+    // #[serde(rename = "basic")]
     Basic,
     /// Logs detailed memory information.
-    #[serde(rename = "full")]
+    // #[serde(rename = "full")]
     Full,
 }
 

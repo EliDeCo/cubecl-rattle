@@ -10,7 +10,7 @@ use core::{
     ops::{Deref, DerefMut, Index, IndexMut, Range},
     slice::{Iter, IterMut, SliceIndex},
 };
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 use smallvec::{SmallVec, smallvec};
 
 pub use crate::errors::ExpressionError;
@@ -20,7 +20,7 @@ use crate::{
 };
 
 /// Shape of a tensor.
-#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, /* Serialize, Deserialize, */ Hash)]
 pub struct Shape {
     /// The dimensions of the tensor.
     dims: SmallVec<[usize; INLINE_DIMS]>,

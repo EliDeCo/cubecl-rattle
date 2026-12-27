@@ -3,7 +3,7 @@ use core::hash::Hash;
 use pliron::derive::format;
 
 use cubecl_ir::{ElemType, Scope, metadata::Info, pliron::value::Value, settings::KernelSettings};
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
 use crate::compiler::CompilationError;
 use crate::id::KernelId;
@@ -41,14 +41,14 @@ pub struct KernelArg {
     pub has_extended_meta: bool,
 }
 
-#[derive(Debug, PartialEq, Eq, Hash, Clone, Serialize, Deserialize)]
+#[derive(Debug, PartialEq, Eq, Hash, Clone /* , Serialize, Deserialize */)]
 #[allow(missing_docs)]
 pub struct ScalarKernelArg {
     pub ty: ElemType,
     pub count: usize,
 }
 
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Serialize, Deserialize, Hash)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy, /* Serialize, Deserialize, */ Hash)]
 #[allow(missing_docs)]
 #[format]
 pub enum Visibility {

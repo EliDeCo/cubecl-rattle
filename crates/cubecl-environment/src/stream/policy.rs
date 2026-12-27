@@ -6,8 +6,8 @@ use crate::sync::{AtomicU8, Ordering};
 /// or set programmatically with [`set_policy`]. An explicit [`set_policy`] call
 /// always wins over the configuration file.
 #[non_exhaustive]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default /* , serde::Serialize, serde::Deserialize */)]
+// #[serde(rename_all = "kebab-case")]
 pub enum StreamPolicy {
     /// One stream per OS thread (the historical behavior and the default).
     ///

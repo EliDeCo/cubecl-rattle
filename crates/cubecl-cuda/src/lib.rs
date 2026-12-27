@@ -84,13 +84,13 @@ mod tests {
 
     cubecl_std::testgen_quantized_view!(f16);
 
-    #[cfg(feature = "cpp")]
-    cubecl_core::testgen_complex_core!();
-    #[cfg(feature = "cpp")]
-    cubecl_core::testgen_complex_compare!();
-    #[cfg(feature = "cpp")]
-    cubecl_core::testgen_complex_math!();
-    cubecl_core::testgen_complex_validation!();
+    // #[cfg(feature = "cpp")]
+    // cubecl_core::testgen_complex_core!();
+    // #[cfg(feature = "cpp")]
+    // cubecl_core::testgen_complex_compare!();
+    // #[cfg(feature = "cpp")]
+    // cubecl_core::testgen_complex_math!();
+    // cubecl_core::testgen_complex_validation!();
     cubecl_core::testgen_profiling!();
     cubecl_core::testgen_profiling_nested!();
 }

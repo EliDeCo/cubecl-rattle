@@ -1,7 +1,7 @@
 use alloc::vec;
 use alloc::vec::Vec;
 use core::{default::Default, ops::Deref};
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
 /// Describes a quantization scheme/configuration.
 ///
@@ -28,7 +28,7 @@ use serde::{Deserialize, Serialize};
 /// block dtype can express is stored at that dtype's smallest value, far too coarse for it, and
 /// every value in the block quantizes to zero. [`ScaleDtype::UE4M3`] spans about 2^18 this way, so
 /// a tensor holding a genuine outlier can lose its ordinary values.
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord /* , Serialize, Deserialize */)]
 pub struct QuantScheme {
     /// The logical data type of quantized input values (e.g., [`QuantValue::Q8F`]).
     ///
@@ -188,7 +188,7 @@ impl QuantScheme {
 }
 
 /// The per-block scale level of a [`QuantScheme`]: one scale per block of values.
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord /* , Serialize, Deserialize */)]
 pub struct BlockScale {
     /// The block of values sharing one scale.
     pub size: BlockSize,
@@ -422,7 +422,7 @@ impl F32Grid {
 }
 
 /// Data type used to represent quantized values.
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord /* , Serialize, Deserialize */)]
 pub enum QuantValue {
     /// 8-bit quantization with full range.
     Q8F,
@@ -508,7 +508,7 @@ impl QuantStore {
 }
 
 /// Data type used to stored quantized values.
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord /* , Serialize, Deserialize */)]
 pub enum QuantStore {
     /// Native quantization doesn't require packing and unpacking.
     Native,
@@ -523,7 +523,7 @@ pub enum QuantStore {
 }
 
 /// Strategy used to quantize values.
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord /* , Serialize, Deserialize */)]
 pub enum QuantMode {
     /// Symmetric or scale quantization.
     Symmetric,
@@ -536,7 +536,7 @@ pub enum QuantMode {
 }
 
 /// The data type a scale level stores its scales in.
-#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, Hash, PartialEq, Eq, PartialOrd, Ord /* , Serialize, Deserialize */)]
 pub enum ScaleDtype {
     /// Full precision.
     F32,
@@ -553,7 +553,7 @@ pub enum ScaleDtype {
 const MAX_DIMS: usize = 5;
 
 /// Copyable block size, specialized version of `SmallVec`.
-#[derive(Clone, Copy, Hash, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Hash, PartialEq, Eq /* , Serialize, Deserialize */)]
 pub struct BlockSize {
     storage: [u8; MAX_DIMS],
     len: u8,

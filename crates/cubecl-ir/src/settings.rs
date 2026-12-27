@@ -3,7 +3,7 @@ use pliron::derive::format;
 
 use crate::AddressType;
 
-#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, PartialEq, Eq, Clone, Copy, Hash /* , serde::Serialize, serde::Deserialize */)]
 #[allow(missing_docs)]
 #[format("`(` $x `, ` $y `, ` $z `)`")]
 /// The number of units across all 3 axis totalling to the number of working units in a cube.
@@ -63,7 +63,7 @@ impl From<Dim3> for (u32, u32, u32) {
 
 /// The kind of execution to be performed.
 #[derive(
-    Default, Hash, PartialEq, Eq, Clone, Debug, Copy, serde::Serialize, serde::Deserialize,
+    Default, Hash, PartialEq, Eq, Clone, Debug, Copy, /* serde::Serialize, serde::Deserialize, */
 )]
 pub enum ExecutionMode {
     /// Checked kernels are safe.

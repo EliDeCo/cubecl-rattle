@@ -737,46 +737,46 @@ impl core::fmt::Debug for Bytes {
     }
 }
 
-impl serde::Serialize for Bytes {
-    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
-    where
-        S: serde::Serializer,
-    {
-        serde_bytes::serialize(self.deref(), serializer)
-    }
-}
+// impl serde::Serialize for Bytes {
+//     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+//     where
+//         S: serde::Serializer,
+//     {
+//         serde_bytes::serialize(self.deref(), serializer)
+//     }
+// }
 
-impl<'de> serde::Deserialize<'de> for Bytes {
-    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
-    where
-        D: serde::Deserializer<'de>,
-    {
-        #[cold]
-        fn too_large<E: serde::de::Error>(len: usize, align: usize) -> E {
-            // max_length = largest multiple of align that is <= isize::MAX
-            // align is a power of 2, hence a multiple has the lower bits unset. Mask them off to find the largest multiple
-            let max_length = (isize::MAX as usize) & !(align - 1);
-            E::custom(core::format_args!(
-                "length too large: {len}. Expected at most {max_length} bytes"
-            ))
-        }
+// impl<'de> serde::Deserialize<'de> for Bytes {
+//     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+//     where
+//         D: serde::Deserializer<'de>,
+//     {
+//         #[cold]
+//         fn too_large<E: serde::de::Error>(len: usize, align: usize) -> E {
+//             // max_length = largest multiple of align that is <= isize::MAX
+//             // align is a power of 2, hence a multiple has the lower bits unset. Mask them off to find the largest multiple
+//             let max_length = (isize::MAX as usize) & !(align - 1);
+//             E::custom(core::format_args!(
+//                 "length too large: {len}. Expected at most {max_length} bytes"
+//             ))
+//         }
 
-        // TODO: we can possibly avoid one copy here by deserializing into an existing, correctly aligned, slice of bytes.
-        // We might not be able to predict the length of the data, hence it's far more convenient to let `Vec` handle the growth and re-allocations.
-        // Further, on a lot of systems, the allocator naturally aligns data to some reasonably large alignment, where no further copy is then
-        // necessary.
-        let data: Vec<u8> = serde_bytes::deserialize(deserializer)?;
-        // When deserializing, we over-align the data. This saves us from having to encode the alignment (which is platform-dependent in any case).
-        // If we had more context information here, we could enforce some (smaller) alignment per data type. But this information is only available
-        // in `TensorData`. Moreover it depends on the Deserializer there whether the datatype or data comes first.
-        let align = default_controller::MAX_ALIGN;
-        let mut bytes = Self::from_elems(data);
-        bytes
-            .try_enforce_runtime_align(align)
-            .map_err(|_| too_large(bytes.len(), align))?;
-        Ok(bytes)
-    }
-}
+//         // TODO: we can possibly avoid one copy here by deserializing into an existing, correctly aligned, slice of bytes.
+//         // We might not be able to predict the length of the data, hence it's far more convenient to let `Vec` handle the growth and re-allocations.
+//         // Further, on a lot of systems, the allocator naturally aligns data to some reasonably large alignment, where no further copy is then
+//         // necessary.
+//         let data: Vec<u8> = serde_bytes::deserialize(deserializer)?;
+//         // When deserializing, we over-align the data. This saves us from having to encode the alignment (which is platform-dependent in any case).
+//         // If we had more context information here, we could enforce some (smaller) alignment per data type. But this information is only available
+//         // in `TensorData`. Moreover it depends on the Deserializer there whether the datatype or data comes first.
+//         let align = default_controller::MAX_ALIGN;
+//         let mut bytes = Self::from_elems(data);
+//         bytes
+//             .try_enforce_runtime_align(align)
+//             .map_err(|_| too_large(bytes.len(), align))?;
+//         Ok(bytes)
+//     }
+// }
 
 impl Clone for Bytes {
     fn clone(&self) -> Self {
@@ -813,22 +813,22 @@ mod tests {
         test_sync::<Bytes>();
     };
 
-    fn test_serialization_roundtrip(bytes: &Bytes) {
-        let mut serialized = Vec::new();
-        ciborium::ser::into_writer(bytes, &mut serialized).expect("serialization to succeed");
-        let roundtripped: Bytes = ciborium::de::from_reader(&mut serialized.as_slice())
-            .expect("deserialization to succeed");
-        assert_eq!(
-            bytes, &roundtripped,
-            "roundtripping through serialization didn't lead to equal Bytes"
-        );
-    }
+    // fn test_serialization_roundtrip(bytes: &Bytes) {
+    //     let mut serialized = Vec::new();
+    //     ciborium::ser::into_writer(bytes, &mut serialized).expect("serialization to succeed");
+    //     let roundtripped: Bytes = ciborium::de::from_reader(&mut serialized.as_slice())
+    //         .expect("deserialization to succeed");
+    //     assert_eq!(
+    //         bytes, &roundtripped,
+    //         "roundtripping through serialization didn't lead to equal Bytes"
+    //     );
+    // }
 
     #[test_log::test]
-    fn test_serialization() {
-        test_serialization_roundtrip(&Bytes::from_elems::<i32>(vec![]));
-        test_serialization_roundtrip(&Bytes::from_elems(vec![0xdead, 0xbeaf]));
-    }
+    // fn test_serialization() {
+    //     test_serialization_roundtrip(&Bytes::from_elems::<i32>(vec![]));
+    //     test_serialization_roundtrip(&Bytes::from_elems(vec![0xdead, 0xbeaf]));
+    // }
 
     #[test_log::test]
     fn test_into_vec() {

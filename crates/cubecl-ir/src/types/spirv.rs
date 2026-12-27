@@ -5,7 +5,7 @@ use pliron::derive::{format, pliron_type};
 
 use crate::aligned;
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[format]
 pub enum ClampMode {

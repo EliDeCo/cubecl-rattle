@@ -1,6 +1,6 @@
-#[cfg(backtrace)]
-type BacktraceState = backtrace_std::BacktraceState;
-#[cfg(not(backtrace))]
+// #[cfg(backtrace)]
+// type BacktraceState = backtrace_std::BacktraceState;
+// #[cfg(not(backtrace))]
 type BacktraceState = alloc::string::String;
 
 /// Contains the backtrace information if available.
@@ -37,69 +37,69 @@ impl BackTrace {
     /// It is quite cheap to create a backtrace, but quite expensive to display.
     pub fn capture() -> Self {
         Self {
-            #[cfg(backtrace)]
-            state: {
-                // We only resolve the backtrace when displaying the result.
-                //
-                // Making it cheaper to create.
-                //
-                // We capture the backtrace here to reduce the number of frames to ignore.
-                let backtrace = backtrace::Backtrace::new_unresolved();
-                Some(BacktraceState::new(backtrace))
-            },
-            #[cfg(not(backtrace))]
+            // #[cfg(backtrace)]
+            // state: {
+            //     // We only resolve the backtrace when displaying the result.
+            //     //
+            //     // Making it cheaper to create.
+            //     //
+            //     // We capture the backtrace here to reduce the number of frames to ignore.
+            //     let backtrace = backtrace::Backtrace::new_unresolved();
+            //     Some(BacktraceState::new(backtrace))
+            // },
+            // #[cfg(not(backtrace))]
             state: None,
         }
     }
 }
 
-#[cfg(backtrace)]
-mod backtrace_std {
-    use backtrace::BytesOrWideString;
-    use core::fmt::Display;
-    use std::sync::{Arc, Mutex};
+// #[cfg(backtrace)]
+// mod backtrace_std {
+//     use backtrace::BytesOrWideString;
+//     use core::fmt::Display;
+//     use std::sync::{Arc, Mutex};
 
-    /// A modified version of [backtrace::BacktraceFmt] to skip the first capture.
-    #[derive(Clone)]
-    pub struct BacktraceState {
-        backtrace: Arc<Mutex<backtrace::Backtrace>>,
-    }
+//     /// A modified version of [backtrace::BacktraceFmt] to skip the first capture.
+//     #[derive(Clone)]
+//     pub struct BacktraceState {
+//         backtrace: Arc<Mutex<backtrace::Backtrace>>,
+//     }
 
-    impl BacktraceState {
-        pub fn new(backtrace: backtrace::Backtrace) -> Self {
-            Self {
-                backtrace: Arc::new(Mutex::new(backtrace)),
-            }
-        }
-    }
+//     impl BacktraceState {
+//         pub fn new(backtrace: backtrace::Backtrace) -> Self {
+//             Self {
+//                 backtrace: Arc::new(Mutex::new(backtrace)),
+//             }
+//         }
+//     }
 
-    impl Display for BacktraceState {
-        fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-            let mut backtrace = self.backtrace.lock();
-            backtrace.resolve();
+//     impl Display for BacktraceState {
+//         fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+//             let mut backtrace = self.backtrace.lock();
+//             backtrace.resolve();
 
-            let cwd = std::env::current_dir();
+//             let cwd = std::env::current_dir();
 
-            let mut print_path =
-                move |fmt: &mut core::fmt::Formatter<'_>, path: BytesOrWideString<'_>| {
-                    let path = path.into_path_buf();
-                    if let Ok(cwd) = &cwd
-                        && let Ok(suffix) = path.strip_prefix(cwd)
-                    {
-                        return core::fmt::Display::fmt(&suffix.display(), fmt);
-                    }
+//             let mut print_path =
+//                 move |fmt: &mut core::fmt::Formatter<'_>, path: BytesOrWideString<'_>| {
+//                     let path = path.into_path_buf();
+//                     if let Ok(cwd) = &cwd
+//                         && let Ok(suffix) = path.strip_prefix(cwd)
+//                     {
+//                         return core::fmt::Display::fmt(&suffix.display(), fmt);
+//                     }
 
-                    core::fmt::Display::fmt(&path.display(), fmt)
-                };
+//                     core::fmt::Display::fmt(&path.display(), fmt)
+//                 };
 
-            let mut fmt =
-                backtrace::BacktraceFmt::new(f, backtrace::PrintFmt::Short, &mut print_path);
-            fmt.add_context()?;
-            for frame in backtrace.frames().iter().skip(1) {
-                fmt.frame().backtrace_frame(frame)?;
-            }
-            fmt.finish()?;
-            Ok(())
-        }
-    }
-}
+//             let mut fmt =
+//                 backtrace::BacktraceFmt::new(f, backtrace::PrintFmt::Short, &mut print_path);
+//             fmt.add_context()?;
+//             for frame in backtrace.frames().iter().skip(1) {
+//                 fmt.frame().backtrace_frame(frame)?;
+//             }
+//             fmt.finish()?;
+//             Ok(())
+//         }
+//     }
+// }

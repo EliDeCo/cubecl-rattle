@@ -23,7 +23,7 @@ use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
 /// See also the [minifloat overview](https://en.wikipedia.org/wiki/Minifloat).
 #[allow(non_camel_case_types)]
 #[repr(transparent)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(Clone, Copy, Default, Zeroable, Pod, PartialEq, PartialOrd)]
 pub struct e4m3(u8);
 

@@ -1,10 +1,10 @@
 use super::logger::{LogLevel, LoggerConfig};
 
 /// Configuration for autotuning in `CubeCL`.
-#[derive(Default, Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct AutotuneConfig {
     /// Logger configuration for autotune logs, using autotune-specific log levels.
-    #[serde(default)]
+    // #[serde(default)]
     pub logger: LoggerConfig<AutotuneLogLevel>,
 
     /// Where to write one [`AutotuneDecision`](crate::tune::AutotuneDecision) per tuning
@@ -15,26 +15,26 @@ pub struct AutotuneConfig {
     /// where to put the machine-readable account.
     ///
     /// Also read under `recorder`.
-    #[serde(default)]
-    #[serde(alias = "recorder")]
+    // #[serde(default)]
+    // #[serde(alias = "recorder")]
     pub decisions: LoggerConfig<DecisionLevel>,
 
     /// Autotune level, controlling the intensity of autotuning.
-    #[serde(default)]
+    // #[serde(default)]
     pub level: AutotuneLevel,
 
     /// Whether to disable the persistent cache of autotune results.
     ///
     /// The in-memory cache is unaffected: a key is still tuned only once per process.
-    #[serde(default)]
+    // #[serde(default)]
     pub disable_cache: bool,
 
     /// Whether to disable the short circuit logic during autotuning.
-    #[serde(default)]
+    // #[serde(default)]
     pub disable_short_circuit: bool,
 
     /// Sampling budget and elimination thresholds used while benchmarking candidates.
-    #[serde(default)]
+    // #[serde(default)]
     pub bench: BenchConfig,
 }
 
@@ -44,8 +44,8 @@ pub struct AutotuneConfig {
 /// fixed-count pass; the rest describe elimination, which only the adaptive scheduler performs.
 /// Each field says so, because a knob that silently does nothing on the strategy actually running
 /// is worse than no knob at all — and `adaptive` is native-only, so on wasm that is every run.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-#[serde(default)]
+#[derive(Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
+// #[serde(default)]
 pub struct BenchConfig {
     /// Samples every surviving candidate gets before any elimination happens.
     ///
@@ -114,20 +114,20 @@ impl BenchConfig {
 }
 
 /// Log levels for autotune logging in `CubeCL`.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum AutotuneLogLevel {
     /// Autotune logging is disabled.
-    #[serde(rename = "disabled")]
+    // #[serde(rename = "disabled")]
     Disabled,
 
     /// Minimal autotune information is logged such as the fastest kernel selected and a few
     /// statistics (default).
     #[default]
-    #[serde(rename = "minimal")]
+    // #[serde(rename = "minimal")]
     Minimal,
 
     /// Full autotune details are logged.
-    #[serde(rename = "full")]
+    // #[serde(rename = "full")]
     Full,
 }
 
@@ -139,7 +139,7 @@ impl LogLevel for AutotuneLogLevel {}
 /// shape, so there is no "how much" to choose. Decisions are written when they have a sink
 /// (see [`AutotuneConfig::decisions_enabled`]); this type exists only so it can reuse
 /// [`LoggerConfig`]'s sinks.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct DecisionLevel;
 
 impl LogLevel for DecisionLevel {}
@@ -157,23 +157,23 @@ impl AutotuneConfig {
 }
 
 /// Autotune levels controlling the intensity of autotuning.
-#[derive(Default, Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum AutotuneLevel {
     /// Minimal autotuning effort.
-    #[serde(rename = "minimal")]
+    // #[serde(rename = "minimal")]
     Minimal,
 
     /// Balanced autotuning effort (default).
     #[default]
-    #[serde(rename = "balanced")]
+    // #[serde(rename = "balanced")]
     Balanced,
 
     /// Increased autotuning effort.
-    #[serde(rename = "extensive")]
+    // #[serde(rename = "extensive")]
     Extensive,
 
     /// Maximum autotuning effort.
-    #[serde(rename = "full")]
+    // #[serde(rename = "full")]
     Full,
 }
 

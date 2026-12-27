@@ -20,10 +20,12 @@ workspace = true
 
 [features]
 amd = []
-default = ["serde"]
+default = [
+    # "serde",
+]
 nvidia = []
 
-serde = ["dep:serde", "hashbrown/serde"]
+# serde = ["dep:serde", "hashbrown/serde"]
 spirv = ["dep:pliron-spirv"]
 tracing = ["cubecl-common/tracing"]
 
@@ -46,12 +48,15 @@ derive_more = { workspace = true, features = ["from", "eq"] }
 float-ord = { workspace = true }
 foldhash = { workspace = true }
 half = { workspace = true }
-internment = { workspace = true, features = ["intern", "serde"] }
+internment = { workspace = true, features = [
+    "intern",
+    # "serde",
+] }
 itertools = { workspace = true }
 num-complex = { workspace = true }
 num-integer = { workspace = true }
 num-traits = { workspace = true }
-serde = { workspace = true, optional = true, features = ["rc"] }
+# serde = { workspace = true, optional = true, features = ["rc"] }
 smallvec = { workspace = true }
 spin = { workspace = true }
 thiserror = { workspace = true }

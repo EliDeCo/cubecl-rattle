@@ -4,9 +4,9 @@ use crate::{
 };
 use alloc::boxed::Box;
 use cubecl_zspace::Tiling;
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
-#[derive(Clone, PartialEq, Eq, Hash, Debug, Serialize, Deserialize)]
+#[derive(Clone, PartialEq, Eq, Hash, Debug /* , Serialize, Deserialize */)]
 pub struct BufferCompilationArg {
     pub inplace: Option<usize>,
 }

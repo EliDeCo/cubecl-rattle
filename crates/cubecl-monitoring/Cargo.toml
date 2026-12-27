@@ -44,7 +44,7 @@ nvml = ["std", "dep:nvml-wrapper"]
 
 [dependencies]
 cubecl-ir = { path = "../cubecl-ir", version = "0.11.4", default-features = false, features = [
-    "serde",
+    # "serde",
 ] }
 
 [target.'cfg(target_os = "linux")'.dependencies]

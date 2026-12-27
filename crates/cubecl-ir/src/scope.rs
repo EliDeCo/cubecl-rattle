@@ -393,7 +393,7 @@ impl Debug for GlobalState {
 }
 
 /// Modes set and reset during expansion
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, TypeHash)]
 pub struct InstructionModes {
     pub fp_math_mode: EnumSet<FastMath>,

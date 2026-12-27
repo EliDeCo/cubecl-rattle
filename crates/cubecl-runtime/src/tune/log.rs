@@ -1,7 +1,7 @@
 use crate::config::{Logger, autotune::AutotuneLogLevel};
 use crate::tune::{AutotuneKey, AutotuneOutcome, AutotuneResult};
-#[cfg(std_io)]
-use alloc::borrow::Cow;
+// #[cfg(std_io)]
+// use alloc::borrow::Cow;
 use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
@@ -9,7 +9,7 @@ use core::time::Duration;
 
 /// Events that occurred during autotuning, useful for observability and logging.
 #[derive(Debug, Clone)]
-#[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum AutotuneLogEvent {
     /// Tracks a tunable kernel that was executed during autotuning.
     TuningStep(String, Duration),
@@ -20,7 +20,7 @@ pub enum AutotuneLogEvent {
 
 /// The context containing bounds, limits, and events that happened during autotuning.
 #[derive(Debug, Clone, Default)]
-#[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub struct AutotuneLogContext {
     /// Calculated bounds for autotuning.
     pub bounds: Option<crate::tune::Bounds>,
@@ -137,28 +137,28 @@ macro_rules! impl_autotune_logger_ext {
 impl_autotune_logger_ext!(Option<AutotuneLogContext>, as_mut, as_ref);
 impl_autotune_logger_ext!(Option<&'_ mut AutotuneLogContext>, as_deref_mut, as_deref);
 
-/// The complete account of one tuning decision, written as JSON when autotune decisions have a
-/// sink configured. One entry per line, per decision, in a fixed schema for tools to read back.
-#[cfg(std_io)]
-#[derive(serde::Serialize, serde::Deserialize)]
-#[serde(bound(deserialize = "K: Clone + serde::Deserialize<'de>"))]
-pub struct AutotuneDecision<'a, K: Clone> {
-    /// The key for the autotuning job.
-    pub key: Cow<'a, K>,
-    /// The index of the fastest candidate.
-    pub fastest_index: usize,
-    /// The time taken by the fastest candidate.
-    pub fastest_time: Duration,
-    /// All benchmarking results.
-    pub results: Cow<'a, [AutotuneResult]>,
-    /// Logging context with bounds, limit, and events.
-    pub log_context: Option<Cow<'a, AutotuneLogContext>>,
-    /// Check results if autotune-checks is enabled else None.
-    pub checks: Option<Cow<'a, [CheckResult]>>,
-}
+// /// The complete account of one tuning decision, written as JSON when autotune decisions have a
+// /// sink configured. One entry per line, per decision, in a fixed schema for tools to read back.
+// #[cfg(std_io)]
+// #[derive(serde::Serialize, serde::Deserialize)]
+// // #[serde(bound(deserialize = "K: Clone + serde::Deserialize<'de>"))]
+// pub struct AutotuneDecision<'a, K: Clone> {
+//     /// The key for the autotuning job.
+//     pub key: Cow<'a, K>,
+//     /// The index of the fastest candidate.
+//     pub fastest_index: usize,
+//     /// The time taken by the fastest candidate.
+//     pub fastest_time: Duration,
+//     /// All benchmarking results.
+//     pub results: Cow<'a, [AutotuneResult]>,
+//     /// Logging context with bounds, limit, and events.
+//     pub log_context: Option<Cow<'a, AutotuneLogContext>>,
+//     /// Check results if autotune-checks is enabled else None.
+//     pub checks: Option<Cow<'a, [CheckResult]>>,
+// }
 
 /// The check result for a single benchmark.
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+#[derive(Debug, Clone /* , serde::Serialize, serde::Deserialize */)]
 pub struct CheckResult {
     /// The name of the benchmark.
     pub name: String,
@@ -200,7 +200,7 @@ fn log_result<K: AutotuneKey>(
 }
 
 /// The decision, for tools: one JSON object on the decisions' sink.
-#[cfg_attr(not(std_io), allow(unused_variables))]
+#[/* cfg_attr(not(std_io), */ allow(unused_variables)/* ) */]
 fn write_decision<K: AutotuneKey>(
     logger: &mut Logger,
     key: &K,
@@ -208,25 +208,25 @@ fn write_decision<K: AutotuneKey>(
     log_context: Option<&AutotuneLogContext>,
     fastest: &AutotuneOutcome,
 ) {
-    #[cfg(std_io)]
-    {
-        let decision = AutotuneDecision {
-            key: Cow::Borrowed(key),
-            fastest_index: fastest.index,
-            fastest_time: fastest.computation.median,
-            results: Cow::Borrowed(results),
-            log_context: log_context.map(Cow::Borrowed),
-            checks: log_context
-                .and_then(|c| c.checks.as_deref())
-                .map(Cow::Borrowed),
-        };
+    // #[cfg(std_io)]
+    // {
+    //     let decision = AutotuneDecision {
+    //         key: Cow::Borrowed(key),
+    //         fastest_index: fastest.index,
+    //         fastest_time: fastest.computation.median,
+    //         results: Cow::Borrowed(results),
+    //         log_context: log_context.map(Cow::Borrowed),
+    //         checks: log_context
+    //             .and_then(|c| c.checks.as_deref())
+    //             .map(Cow::Borrowed),
+    //     };
 
-        let msg = serde_json::to_string(&decision).unwrap_or_else(|err| {
-            format!("{{\"error\": \"Failed to serialize the autotune decision: {err}\"}}")
-        });
-        logger.log_autotune_decision(&msg);
-    }
-    #[cfg(not(std_io))]
+    //     let msg = serde_json::to_string(&decision).unwrap_or_else(|err| {
+    //         format!("{{\"error\": \"Failed to serialize the autotune decision: {err}\"}}")
+    //     });
+    //     logger.log_autotune_decision(&msg);
+    // }
+    // #[cfg(not(std_io))]
     {
         logger.log_autotune_decision(
             &"{\"error\": \"Writing autotune decisions is not available without std_io\"}",

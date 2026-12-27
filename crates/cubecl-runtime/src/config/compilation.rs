@@ -1,40 +1,40 @@
 use super::logger::{LogLevel, LoggerConfig};
 
 /// Configuration for compilation settings in `CubeCL`.
-#[derive(Default, Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct CompilationConfig {
     /// Logger configuration for compilation logs, using binary log levels.
-    #[serde(default)]
+    // #[serde(default)]
     pub logger: LoggerConfig<CompilationLogLevel>,
-    /// Whether compiled kernels are cached in the active environment.
-    #[serde(default)]
-    #[cfg(persistence)]
-    pub cache: bool,
+    // /// Whether compiled kernels are cached in the active environment.
+    // #[serde(default)]
+    // #[cfg(persistence)]
+    // pub cache: bool,
     /// Controls whether kernel launches enforce bounds checks.
-    #[serde(default)]
+    // #[serde(default)]
     pub check_mode: BoundsCheckMode,
     /// How far the CPU runtime carries an f16 intermediate in f32 before rounding it. `None`
     /// chooses by whether the host computes in f16 directly. Other runtimes ignore it.
-    #[serde(default)]
+    // #[serde(default)]
     pub f16_evaluation: Option<F16Evaluation>,
 }
 
 /// How far an f32 intermediate is allowed to travel before it is rounded back to f16.
-#[derive(Default, Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug, PartialEq, Eq /* , serde::Serialize, serde::Deserialize */)]
 pub enum F16Evaluation {
     /// Round after every operation, which is what a GPU does. Where f16 is not native it costs a
     /// convert pair per operation.
-    #[serde(rename = "per-operation")]
+    // #[serde(rename = "per-operation")]
     PerOperation,
     /// Round where a value is stored, a `let mut` included, or read by anything but arithmetic.
     /// The default where f16 is not native.
     #[default]
-    #[serde(rename = "chain")]
+    // #[serde(rename = "chain")]
     Chain,
     /// Also hold a private f16 variable in f32 where that removes more converts than it adds, so
     /// a running total read often enough inside its loop stays in f16. Costs vector registers, so
     /// a wide kernel may want a narrower line.
-    #[serde(rename = "accumulators")]
+    // #[serde(rename = "accumulators")]
     Accumulators,
 }
 
@@ -60,35 +60,35 @@ impl core::fmt::Display for F16Evaluation {
 }
 
 /// Bounds checks options.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum BoundsCheckMode {
-    #[serde(rename = "enforce")]
+    // #[serde(rename = "enforce")]
     /// Always enforce bounds checks on every kernel launch.
     Enforce,
-    #[serde(rename = "validate")]
+    // #[serde(rename = "validate")]
     /// Always enforce bounds checks on every kernel launch, and validate unchecked kernels for OOB.
     Validate,
     /// Enforce bounds checking on standard launches, but skip checks on
     /// explicitly unchecked launches for better performance.
     #[default]
-    #[serde(rename = "auto")]
+    // #[serde(rename = "auto")]
     Auto,
 }
 
 /// Log levels for compilation in `CubeCL`.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum CompilationLogLevel {
     /// Compilation logging is disabled.
     #[default]
-    #[serde(rename = "disabled")]
+    // #[serde(rename = "disabled")]
     Disabled,
 
     /// Basic compilation information is logged such as when kernels are compiled.
-    #[serde(rename = "basic")]
+    // #[serde(rename = "basic")]
     Basic,
 
     /// Full compilation details are logged including source code.
-    #[serde(rename = "full")]
+    // #[serde(rename = "full")]
     Full,
 }
 

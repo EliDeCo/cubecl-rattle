@@ -545,7 +545,7 @@ impl DeviceProperties {
 
 /// Unchecked optimizations for float operations. May cause precision differences, or undefined
 /// behaviour if the relevant conditions are not followed.
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, EnumSetType)]
 pub enum FastMath {
     /// Assume values are never `NaN`. If they are, the result is considered undefined behaviour.

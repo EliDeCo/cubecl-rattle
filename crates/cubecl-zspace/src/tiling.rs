@@ -19,7 +19,7 @@
 
 use alloc::format;
 
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 use smallvec::SmallVec;
 
 use crate::MetadataError;
@@ -34,7 +34,7 @@ pub const MAX_FRAGMENTS: usize = 16;
 ///
 /// `Default` is untiled, and so is `0`.
 #[derive(
-    Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize,
+    Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Hash, /* Serialize, Deserialize, */
 )]
 pub struct Tiling(u32);
 

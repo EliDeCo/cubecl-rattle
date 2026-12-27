@@ -4,7 +4,7 @@ use cubecl_ir::{
     dialect::general::ReadScalarOp,
     pliron::{builtin::op_interfaces::OneResultInterface, value::Value},
 };
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
 use crate::{
     self as cubecl, ScalarArgType, intrinsic,
@@ -162,7 +162,7 @@ impl LaunchArg for InputScalar {
     }
 }
 
-#[derive(Serialize, Deserialize, Clone, PartialEq, Eq, Hash, Debug)]
+#[derive(/* Serialize, Deserialize, */ Clone, PartialEq, Eq, Hash, Debug)]
 pub struct InputScalarCompilationArg {
     ty: ElemType,
 }

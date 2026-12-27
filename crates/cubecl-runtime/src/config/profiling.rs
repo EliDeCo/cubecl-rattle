@@ -1,35 +1,35 @@
 use super::logger::{LogLevel, LoggerConfig};
 
 /// Configuration for profiling settings in `CubeCL`.
-#[derive(Default, Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub struct ProfilingConfig {
     /// Logger configuration for profiling logs, using profiling-specific log levels.
-    #[serde(default)]
+    // #[serde(default)]
     pub logger: LoggerConfig<ProfilingLogLevel>,
 }
 
 /// Log levels for profiling in `CubeCL`.
-#[derive(Default, Clone, Copy, Debug, serde::Serialize, serde::Deserialize)]
+#[derive(Default, Clone, Copy, Debug /* , serde::Serialize, serde::Deserialize */)]
 pub enum ProfilingLogLevel {
     /// Profiling logging is disabled.
     #[default]
-    #[serde(rename = "disabled")]
+    // #[serde(rename = "disabled")]
     Disabled,
 
     /// Only the kernels that run are logged without timing.
-    #[serde(rename = "minimal")]
+    // #[serde(rename = "minimal")]
     Minimal,
 
     /// Basic profiling information is logged.
-    #[serde(rename = "basic")]
+    // #[serde(rename = "basic")]
     Basic,
 
     /// Medium level of profiling details is logged.
-    #[serde(rename = "medium")]
+    // #[serde(rename = "medium")]
     Medium,
 
     /// Full profiling details are logged.
-    #[serde(rename = "full")]
+    // #[serde(rename = "full")]
     Full,
 }
 

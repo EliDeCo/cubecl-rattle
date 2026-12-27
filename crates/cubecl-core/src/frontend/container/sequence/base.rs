@@ -1,6 +1,6 @@
 use alloc::vec::Vec;
 use cubecl_ir::Scope;
-use serde::{Deserialize, Serialize};
+// use serde::{Deserialize, Serialize};
 
 use crate::prelude::*;
 use core::ops::{Deref, Index, IndexMut};
@@ -12,7 +12,7 @@ use core::ops::{Deref, Index, IndexMut};
 /// All methods [push](Sequence::push), [index](Sequence::index) and
 /// [`into_iter`](Sequence::into_iter) are executed _during_ compilation and don't add any overhead
 /// on the generated kernel.
-#[derive(Debug, Clone, Hash, PartialEq, Eq, Serialize, Deserialize, PartialOrd, Ord)]
+#[derive(Debug, Clone, Hash, PartialEq, Eq, /* Serialize, Deserialize, */ PartialOrd, Ord)]
 pub struct Sequence<T: CubeType> {
     values: Vec<T>,
 }

@@ -12,7 +12,7 @@ use num_traits::{Num, NumCast, One, ParseFloatError, ToPrimitive, Zero};
 /// [`tfloat32`]: https://en.wikipedia.org/wiki/TensorFloat-32
 #[allow(non_camel_case_types)]
 #[repr(transparent)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Clone, Copy, Default, Zeroable, Pod, PartialEq, PartialOrd, Debug)]
 pub struct tf32(f32);
 

@@ -1,14 +1,14 @@
 /// Autotune config module.
 pub mod autotune;
-/// Cache config module, re-exported from `cubecl-environment`.
-#[cfg(std_io)]
-pub mod cache {
-    pub use cubecl_environment::persistence::CacheConfig;
-}
+// /// Cache config module, re-exported from `cubecl-environment`.
+// #[cfg(std_io)]
+// pub mod cache {
+//     pub use cubecl_environment::persistence::CacheConfig;
+// }
 /// Compilation config module.
 pub mod compilation;
-/// Which named environment the process warms into.
-pub mod environment;
+// /// Which named environment the process warms into.
+// pub mod environment;
 /// Memory config module.
 pub mod memory;
 /// Profiling config module.

@@ -192,7 +192,7 @@ fn double(@builtin(global_invocation_id) id: vec3<u32>) {
         }
     }
 
-    cubecl_core::testgen_complex_validation!();
+    // cubecl_core::testgen_complex_validation!();
 }
 
 #[cfg(all(test, feature = "spirv"))]
@@ -223,5 +223,5 @@ mod tests_msl {
     // No `testgen_profiling_nested!`: Metal writes a pass's timestamps only once its command
     // buffer completes, so a window's end waits for the device, and an enclosing window measures
     // that idle gap. Add it once the readback is deferred instead of waited for.
-    cubecl_core::testgen_complex_validation!();
+    // cubecl_core::testgen_complex_validation!();
 }

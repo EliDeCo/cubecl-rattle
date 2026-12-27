@@ -13,7 +13,7 @@ use crate::work::Work;
 pub use crate::profile::ProfileDuration;
 
 /// Results of a benchmark run.
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[derive(new, Debug, Clone)]
 pub struct BenchmarkDurations {
     /// How these durations were measured.
@@ -91,10 +91,10 @@ impl Display for BenchmarkDurations {
 }
 
 /// Computed values from benchmark durations.
-#[cfg_attr(
+#[/* cfg_attr(
     feature = "serde",
-    derive(serde::Serialize, serde::Deserialize, PartialEq, Eq)
-)]
+    */ derive(/* serde::Serialize, serde::Deserialize, */ PartialEq, Eq)
+/* ) */]
 #[derive(Debug, Default, Clone)]
 pub struct BenchmarkComputations {
     /// Mean of all the durations.

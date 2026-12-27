@@ -72,7 +72,7 @@ impl From<Value> for ExpandValue {
     }
 }
 
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord)]
 #[format]
 #[repr(u32)]
@@ -113,7 +113,7 @@ pub enum Builtin {
 /// The scalars are stored with the highest precision possible, but they might get reduced during
 /// compilation. For constant propagation, casts are always executed before converting back to the
 /// larger type to ensure deterministic output.
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+// #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 #[derive(Debug, Clone, Copy, TypeHash, PartialEq, PartialOrd, From)]
 #[allow(missing_docs, clippy::derive_ord_xor_partial_ord)]
 pub enum ConstantValue {
