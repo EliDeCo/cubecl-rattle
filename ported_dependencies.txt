@@ -4,3 +4,4 @@ replaced half with half for 16-bit floats (both the crate and seed have the same
 replaced float-ord with our own Rattle code for ordering and hashing floats (uses Rattle's built-in total_cmp, no seed)
 replaced hashbrown with our own Rust code for hash maps and sets (temporary: mirrors the HashMap in Rattle's standard library, to be swapped for it later, no seed)
 replaced itertools with our own Rust code for joining text (temporary: mirrors join in Rattle's standard library, to be swapped for it later, no seed)
+replaced smallvec with our own Rust code for short lists that stay off the heap (temporary: mirrors the smallvec seed, to be swapped for it later)

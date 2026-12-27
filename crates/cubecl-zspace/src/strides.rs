@@ -1,13 +1,15 @@
 use core::ops::{Deref, DerefMut};
 
 // use serde::{Deserialize, Serialize};
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::{INLINE_DIMS, MetadataError, indexing::AsSize};
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, /* Serialize, Deserialize, */ Hash)]
 pub struct Strides {
-    dims: SmallVec<[usize; INLINE_DIMS]>,
+    // dims: SmallVec<[usize; INLINE_DIMS]>,
+    dims: SmallVec<usize, INLINE_DIMS>,
 }
 
 impl Strides {
@@ -18,7 +20,8 @@ impl Strides {
         }
     }
 
-    pub fn new_raw(dims: SmallVec<[usize; INLINE_DIMS]>) -> Self {
+    // pub fn new_raw(dims: SmallVec<[usize; INLINE_DIMS]>) -> Self {
+    pub fn new_raw(dims: SmallVec<usize, INLINE_DIMS>) -> Self {
         Self { dims }
     }
 

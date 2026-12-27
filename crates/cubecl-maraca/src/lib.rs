@@ -15,3 +15,5 @@ pub mod hash;
 pub mod hashbrown;
 /// Joining the items of an iterator into text
 pub mod itertools;
+/// Lists that keep a few items in place
+pub mod smallvec;

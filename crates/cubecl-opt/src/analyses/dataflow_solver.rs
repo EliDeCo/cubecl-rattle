@@ -22,7 +22,8 @@ use pliron::{
     verify_err_noloc,
 };
 
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 pub use solver::*;
 
 pub mod control_flow_uniformity;
@@ -35,7 +36,8 @@ pub mod value_dependents;
 pub mod value_numbering;
 pub mod value_uniformity;
 
-pub type SmallPtrVec<T> = SmallVec<[T; 8]>;
+// pub type SmallPtrVec<T> = SmallVec<[T; 8]>;
+pub type SmallPtrVec<T> = SmallVec<T, 8>;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ChangeResult {

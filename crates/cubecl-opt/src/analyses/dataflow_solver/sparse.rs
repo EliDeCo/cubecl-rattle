@@ -22,7 +22,8 @@ use pliron::{
     utils::table::{ISet, SmallSet},
     value::Use,
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::{
     analyses::dataflow_solver::{
@@ -798,7 +799,8 @@ impl<T: SparseBackwardDataflowAnalysis> SparseBackward<T> {
         &self,
         solver: &'a DataflowSolver,
         values: impl IntoIterator<Item = Value>,
-    ) -> SmallVec<[WriteRef<'a, BwdLattice<T>>; 4]> {
+    // ) -> SmallVec<[WriteRef<'a, BwdLattice<T>>; 4]> {
+    ) -> SmallVec<WriteRef<'a, BwdLattice<T>>, 4> {
         values
             .into_iter()
             .map(|value| self.get_lattice_element_mut(solver, value))
@@ -827,7 +829,8 @@ impl<T: SparseBackwardDataflowAnalysis> SparseBackward<T> {
         solver: &'a DataflowSolver,
         point: ProgramPoint,
         values: impl IntoIterator<Item = Value>,
-    ) -> SmallVec<[ReadRef<'a, BwdLattice<T>>; 4]> {
+    // ) -> SmallVec<[ReadRef<'a, BwdLattice<T>>; 4]> {
+    ) -> SmallVec<ReadRef<'a, BwdLattice<T>>, 4> {
         values
             .into_iter()
             .map(|value| self.get_lattice_element_for(solver, point, value))

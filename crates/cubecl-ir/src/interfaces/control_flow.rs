@@ -12,7 +12,8 @@ use pliron::{
     utils::table::IMap,
     value::Use,
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
 pub enum RegionPredecessor {
@@ -354,7 +355,8 @@ pub trait RegionBranchOpInterface {
     }
 }
 
-type RegionBranchSuccessorMapping = IMap<Use<Value>, SmallVec<[Value; 4]>>;
+// type RegionBranchSuccessorMapping = IMap<Use<Value>, SmallVec<[Value; 4]>>;
+type RegionBranchSuccessorMapping = IMap<Use<Value>, SmallVec<Value, 4>>;
 
 impl dyn RegionBranchOpInterface {
     /// Return the successor operands from the source branch point to the

@@ -7,7 +7,8 @@ use pliron::{
     opts::constants::ConstFoldInterface,
     region::Region,
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::analyses::dataflow_solver::{
     DataflowSolver, SmallPtrVec, SolverConfig,
@@ -36,7 +37,8 @@ fn const_results(
     solver: &DataflowSolver,
     ctx: &Context,
     op: Ptr<Operation>,
-) -> SmallVec<[(Value, AttrObj); 4]> {
+// ) -> SmallVec<[(Value, AttrObj); 4]> {
+) -> SmallVec<(Value, AttrObj), 4> {
     let mut out = SmallVec::with_capacity(op.deref(ctx).get_num_operands());
     for result in op.deref(ctx).results() {
         let Some(value) = const_value(solver, result) else {

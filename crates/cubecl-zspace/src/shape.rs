@@ -11,7 +11,8 @@ use core::{
     slice::{Iter, IterMut, SliceIndex},
 };
 // use serde::{Deserialize, Serialize};
-use smallvec::{SmallVec, smallvec};
+// use smallvec::{SmallVec, smallvec};
+use cubecl_maraca::smallvec::{SmallVec, smallvec};
 
 pub use crate::errors::ExpressionError;
 use crate::{
@@ -23,7 +24,8 @@ use crate::{
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, /* Serialize, Deserialize, */ Hash)]
 pub struct Shape {
     /// The dimensions of the tensor.
-    dims: SmallVec<[usize; INLINE_DIMS]>,
+    // dims: SmallVec<[usize; INLINE_DIMS]>,
+    dims: SmallVec<usize, INLINE_DIMS>,
 }
 
 #[allow(missing_docs)]
@@ -64,7 +66,8 @@ impl Shape {
     }
 
     /// Constructs a new `Shape` from raw backing storage. Mainly intended for macro use.
-    pub fn new_raw(dims: SmallVec<[usize; INLINE_DIMS]>) -> Self {
+    // pub fn new_raw(dims: SmallVec<[usize; INLINE_DIMS]>) -> Self {
+    pub fn new_raw(dims: SmallVec<usize, INLINE_DIMS>) -> Self {
         Self { dims }
     }
 
@@ -556,7 +559,8 @@ impl FromStr for Shape {
                         source: source.to_string(),
                     })
             })
-            .collect::<Result<SmallVec<_>, ExpressionError>>()?;
+            // .collect::<Result<SmallVec<_>, ExpressionError>>()?;
+            .collect::<Result<SmallVec<_, _>, ExpressionError>>()?;
 
         if dims.is_empty() {
             unreachable!("Split should have returned at least one element");

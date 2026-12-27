@@ -128,7 +128,6 @@ serde_derive v1.0.229 - Macros 1.1 implementation of #[derive(Serialize, Deseria
 serde v1.0.229 - A generic serialization/deserialization framework
 slab v0.4.12 - Pre-allocated storage for a uniform data type
 slotmap v1.1.1 - Slotmap data structure
-smallvec v1.16.0 - 'Small vector' optimization: store up to a small number of items on the stack
 spin v0.12.3 - Spin-based synchronization primitives
 spirv v0.4.0+sdk-1.4.341.0 - Rust definition of SPIR-V structs and enums
 static_assertions v1.1.0 - Compile-time assertions to ensure that invariants are met.

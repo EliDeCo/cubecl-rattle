@@ -57,7 +57,7 @@ derive_more = { workspace = true, features = ["eq"] }
 # itertools = { workspace = true }
 pliron = { workspace = true }
 # serde = { workspace = true, features = ["derive"] }
-smallvec = { workspace = true }
+# smallvec = { workspace = true }
 
 # foldhash = { workspace = true }
 # buildid = { workspace = true }

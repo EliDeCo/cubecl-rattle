@@ -179,7 +179,8 @@ impl ScheduledWgpuBackend {
     }
 }
 
-pub type Addresses = SmallVec<[u64; 8]>;
+// pub type Addresses = SmallVec<[u64; 8]>;
+pub type Addresses = SmallVec<u64, 8>;
 
 impl BindingsResource {
     /// Converts metadata and scalar bindings into WGPU resources for a stream.

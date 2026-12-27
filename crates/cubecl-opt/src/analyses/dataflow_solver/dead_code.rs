@@ -29,7 +29,8 @@ use pliron::{
     symbol_table::SymbolTableCollection,
     utils::table::{ISet, SmallSet},
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::analyses::{
     dataflow_solver::{
@@ -487,7 +488,8 @@ impl DeadCodeAnalysis {
         solver: &DataflowSolver,
         ctx: &Context,
         op: Ptr<Operation>,
-    ) -> Option<SmallVec<[Option<AttrObj>; 8]>> {
+    // ) -> Option<SmallVec<[Option<AttrObj>; 8]>> {
+    ) -> Option<SmallVec<Option<AttrObj>, 8>> {
         let mut operands = SmallVec::with_capacity(op.deref(ctx).get_num_operands());
         for operand in op.deref(ctx).operands() {
             let cv = solver.get_or_create::<ConstantLattice>(operand);

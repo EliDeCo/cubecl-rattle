@@ -877,7 +877,6 @@ dependencies = [
  "pliron-spirv",
  "portable-atomic",
  "rustc_apfloat",
- "smallvec",
  "spin",
  "thiserror 2.0.20",
  "variadics_please",
@@ -991,7 +990,6 @@ dependencies = [
  "hi_sparse_bitset",
  "log",
  "pliron",
- "smallvec",
  "test-log",
  "thiserror 2.0.20",
 ]
@@ -1016,7 +1014,6 @@ dependencies = [
  "rand 0.10.2",
  "serde_json",
  "serial_test",
- "smallvec",
  "tempfile",
  "test-log",
  "thiserror 2.0.20",
@@ -1046,7 +1043,6 @@ dependencies = [
  "rand 0.10.2",
  "serde_json",
  "serial_test",
- "smallvec",
  "tempfile",
  "test-log",
  "thiserror 2.0.20",
@@ -1134,8 +1130,8 @@ dependencies = [
 name = "cubecl-zspace"
 version = "0.11.4"
 dependencies = [
+ "cubecl-maraca",
  "derive-new",
- "smallvec",
 ]
 
 [[package]]

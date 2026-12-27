@@ -1,5 +1,6 @@
 use pliron::builtin::ops::ConstantOp;
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::{
     PropagatesUniformity,
@@ -47,7 +48,8 @@ pub trait UniformRegionTerminatorOpInterface: RegionBranchTerminatorOpInterface 
             .deref(ctx)
             .operands()
             .map(|_| None)
-            .collect::<SmallVec<[_; 8]>>();
+            // .collect::<SmallVec<[_; 8]>>();
+            .collect::<SmallVec<_, 8>>();
         self.successor_regions(ctx, &operands)
     }
     fn successor_region_uniformity(

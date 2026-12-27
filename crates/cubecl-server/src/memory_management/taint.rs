@@ -20,23 +20,26 @@
 //! failure over one range, held for the length of a launch* — and behind a
 //! `Box<Vec<Vec<_>>>` that case cost three allocations and three frees per
 //! written buffer per launch. Inline capacity for one claim of one range
-//! makes it cost none, for about four words on a slice that already holds a
+//! makes it cost none, for about six words on a slice that already holds a
 //! storage handle, a memory handle, a cursor and its padding. A second
 //! failure, or a range a partial write split in two, spills to the heap as
 //! before.
 
 use super::{ErrorGraph, FailureId};
 use core::ops::Range;
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 /// The claims one allocation carries before spilling to the heap. One: a
 /// launch's write scope claims the whole binding under a single failure, and
 /// that is what every launch of a working program does.
-type Claims = SmallVec<[Tainted; 1]>;
+// type Claims = SmallVec<[Tainted; 1]>;
+type Claims = SmallVec<Tainted, 1>;
 
 /// The ranges one claim covers before spilling. One: a claim starts as the
 /// whole binding and only splits when a partial write lands inside it.
-type Ranges = SmallVec<[Range<u64>; 1]>;
+// type Ranges = SmallVec<[Range<u64>; 1]>;
+type Ranges = SmallVec<Range<u64>, 1>;
 
 /// The tainted regions of one allocation, refcounted into the device's
 /// [`ErrorGraph`].

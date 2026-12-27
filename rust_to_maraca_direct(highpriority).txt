@@ -10,5 +10,4 @@ num-integer v0.1.47 -> num_integer - Integer extras: averages, divisors, and roo
 num-traits v0.2.19 -> num_traits - Numeric traits: casts, operations, and conversions, proved
 oneshot v0.2.1 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
 rustc_apfloat v0.2.3+llvm-462a31f5a5ab -> rattle_float - Integer-only floating point for Rattle with eight binary and three decimal formats, converting in all 110 directions without heap or system calls
-smallvec v1.16.0 -> smallvec - Rust's smallvec rewritten in Rattle by jiayaoqijia (github.com/jiayaoqijia/smallvec-rattle): short vectors without an allocation, with machine-checked proofs of memory safety.
 thiserror v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.

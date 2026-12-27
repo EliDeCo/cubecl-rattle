@@ -889,7 +889,8 @@ impl CudaServer {
             (None, handle)
         };
 
-        let mut resources = SmallVec::<[_; 5]>::with_capacity(bindings.resources.len());
+        // let mut resources = SmallVec::<[_; 5]>::with_capacity(bindings.resources.len());
+        let mut resources = SmallVec::<_, 5>::with_capacity(bindings.resources.len());
         // Tensor maps are owned by the launch function, so they need to be kept around until CUDA
         // has read them. They're individually boxed to keep pointers stable, but we may need to
         // refine this to minimize allocations.

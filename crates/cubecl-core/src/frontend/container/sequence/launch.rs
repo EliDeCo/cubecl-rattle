@@ -10,7 +10,8 @@ use crate::{
 use super::{Sequence, SequenceExpand};
 
 pub struct SequenceArg<T: LaunchArg> {
-    pub values: SmallVec<[T::RuntimeArg; 5]>,
+    // pub values: SmallVec<[T::RuntimeArg; 5]>,
+    pub values: SmallVec<T::RuntimeArg, 5>,
 }
 
 impl<T: LaunchArg> Default for SequenceArg<T> {
@@ -31,7 +32,8 @@ impl<T: LaunchArg> SequenceArg<T> {
 }
 
 pub struct SequenceCompilationArg<C: LaunchArg> {
-    pub values: SmallVec<[C::CompilationArg; 5]>,
+    // pub values: SmallVec<[C::CompilationArg; 5]>,
+    pub values: SmallVec<C::CompilationArg, 5>,
 }
 
 impl<C: LaunchArg> Clone for SequenceCompilationArg<C> {

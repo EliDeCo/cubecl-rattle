@@ -15,7 +15,8 @@ use pliron::{
     printable::Printable,
     utils::table::{ISet, SmallSet},
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::analyses::dataflow_solver::{
     AnalysisState, ChangeResult, DataflowSolver, SmallPtrVec, SolverWorkItem,
@@ -236,7 +237,8 @@ impl BlockUniformityAnalysis {
         ctx: &Context,
         op: Ptr<Operation>,
         successors: impl Iterator<Item = (RegionSuccessor, Uniformity)>,
-    ) -> SmallVec<[(Option<Ptr<BasicBlock>>, Uniformity); 4]> {
+    // ) -> SmallVec<[(Option<Ptr<BasicBlock>>, Uniformity); 4]> {
+    ) -> SmallVec<(Option<Ptr<BasicBlock>>, Uniformity), 4> {
         successors
             .filter_map(|(successor, uniformity)| match successor {
                 RegionSuccessor::Region(region) => {

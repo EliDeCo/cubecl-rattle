@@ -28,7 +28,8 @@ use pliron::{
     r#type::TypeHandle,
     value::{Use, Value},
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 pub(crate) type SparseBitSet = hi_sparse_bitset::BitSet<hi_sparse_bitset::config::_128bit>;
 
@@ -74,7 +75,8 @@ pub(crate) fn operand_range_to_uses(
     ctx: &Context,
     op: Ptr<Operation>,
     range: Range<usize>,
-) -> SmallVec<[Use<Value>; 4]> {
+// ) -> SmallVec<[Use<Value>; 4]> {
+) -> SmallVec<Use<Value>, 4> {
     let op = op.deref(ctx);
     range.map(|idx| op.get_operand_as_use(idx)).collect()
 }

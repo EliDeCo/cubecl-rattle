@@ -20,7 +20,8 @@
 use alloc::format;
 
 // use serde::{Deserialize, Serialize};
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::MetadataError;
 
@@ -67,7 +68,8 @@ impl Tiling {
     }
 
     /// The number of fragments of each of `logical_rank` logical dims.
-    pub fn fragments(self, logical_rank: usize) -> SmallVec<[usize; MAX_LOGICAL_DIMS]> {
+    // pub fn fragments(self, logical_rank: usize) -> SmallVec<[usize; MAX_LOGICAL_DIMS]> {
+    pub fn fragments(self, logical_rank: usize) -> SmallVec<usize, MAX_LOGICAL_DIMS> {
         (0..logical_rank).map(|dim| self.levels(dim) + 1).collect()
     }
 

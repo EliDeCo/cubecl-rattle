@@ -1,5 +1,6 @@
 // use serde::{Deserialize, Serialize};
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::{
     INLINE_DIMS, MetadataError,
@@ -69,7 +70,8 @@ impl Metadata {
     /// When the tiling does not fit this rank: see [`Tiling::logical_rank`].
     pub fn logical_shape(&self) -> Result<Shape, MetadataError> {
         let fragments = self.tiling.fragments(self.logical_rank()?);
-        let mut extents = SmallVec::<[usize; INLINE_DIMS]>::from_elem(1, fragments.len());
+        // let mut extents = SmallVec::<[usize; INLINE_DIMS]>::from_elem(1, fragments.len());
+        let mut extents = SmallVec::<usize, INLINE_DIMS>::from_elem(1, fragments.len());
         // A dim's fragments are spread through the buffer rather than adjacent,
         // so walk the levels in the order the storage was laid out, coarsest
         // first, and each dim collects its own.

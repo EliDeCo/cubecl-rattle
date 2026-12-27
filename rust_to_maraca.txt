@@ -47,7 +47,6 @@ serde_core v1.0.229 -> solidcore_serde - solidcore-rattle's serialisation layer:
 serde v1.0.229 -> solidcore_serde - solidcore-rattle's serialisation layer: the part of serde's API that solidcore uses.
 slab v0.4.12 -> slab - Rust's slab rewritten in Rattle by jiayaoqijia (github.com/jiayaoqijia/slab-rattle): values under stable keys, with machine-checked proofs of memory safety and no unsafe code.
 slotmap v1.1.1 -> slotmap - Slot map data structure in Rattle
-smallvec v1.16.0 -> smallvec - Rust's smallvec rewritten in Rattle by jiayaoqijia (github.com/jiayaoqijia/smallvec-rattle): short vectors without an allocation, with machine-checked proofs of memory safety.
 strsim v0.11.1 -> strsim - String similarity metrics (Levenshtein, Hamming, Jaro-Winkler) proved correct (Rust crate strsim rewritten in Rattle)
 thiserror-impl v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.
 thiserror v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.

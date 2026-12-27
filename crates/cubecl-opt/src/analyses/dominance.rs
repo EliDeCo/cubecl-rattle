@@ -5,11 +5,13 @@ use pliron::{
     },
     utils::table::ISet,
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 pub struct DomFrontierCalculator<G: ControlFlowGraph<GraphContext>, GraphContext> {
     frontiers: DomFrontierMap<G, GraphContext>,
-    defining_blocks: SmallVec<[G::Node; 16]>,
+    // defining_blocks: SmallVec<[G::Node; 16]>,
+    defining_blocks: SmallVec<G::Node, 16>,
 }
 
 impl<G: ControlFlowGraph<GraphContext>, GraphContext> DomFrontierCalculator<G, GraphContext> {

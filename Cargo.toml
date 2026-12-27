@@ -75,11 +75,11 @@ variadics_please = "2"
 # no_std compatibility
 # foldhash = { version = "0.2", default-features = false }
 hashbrown = "0.17"
-smallvec = { version = "1", features = [
-    "union",
-    "const_generics",
-    "const_new",
-] }
+# smallvec = { version = "1", features = [
+#     "union",
+#     "const_generics",
+#     "const_new",
+# ] }
 spin = { version = "0.12.2", features = ["mutex", "spin_mutex", "lazylock"] }
 # xxhash-rust = { version = "0.8", default-features = false }
 

@@ -32,4 +32,5 @@ pub use strides::*;
 pub use tiling::{MAX_FRAGMENTS, MAX_LOGICAL_DIMS, Tiling};
 
 /// Reexport for use in macros
-pub use smallvec::{SmallVec, smallvec};
+// pub use smallvec::{SmallVec, smallvec};
+pub use cubecl_maraca::smallvec::{SmallVec, smallvec};

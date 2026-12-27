@@ -26,8 +26,9 @@ default = []
 std = []
 
 [dependencies]
-smallvec = { workspace = true, features = [
-    # "serde",
-] }
+cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
+# smallvec = { workspace = true, features = [
+#     # "serde",
+# ] }
 # serde = { workspace = true }
 derive-new = { workspace = true }

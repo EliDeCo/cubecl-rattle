@@ -19,7 +19,8 @@ use pliron::{
     printable::{self, Printable},
     utils::table::HMap,
 };
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::{
     BitSetExt, SparseBitSet,
@@ -281,11 +282,13 @@ pub(crate) fn collect_memory_kill_sets(
                 .deref(ctx)
                 .results()
                 .filter_map(|res| solver.lookup_state::<DependentsLattice>(res))
-                .collect::<SmallVec<[_; 4]>>();
+                // .collect::<SmallVec<[_; 4]>>();
+                .collect::<SmallVec<_, 4>>();
             let mut dependents = dependents
                 .iter()
                 .map(|it| Ref::map(it.deref(), |it| &it.value().0))
-                .collect::<SmallVec<[_; 4]>>();
+                // .collect::<SmallVec<[_; 4]>>();
+                .collect::<SmallVec<_, 4>>();
             dependents.push(Ref::map(computes.deref(), |it| &it.value().0));
 
             let dependents = hi_sparse_bitset::reduce(

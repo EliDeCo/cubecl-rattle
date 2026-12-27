@@ -1,6 +1,7 @@
 use cubecl_ir::prelude::*;
 use pliron::{attribute::AttrObj, opts::constants::ConstFoldInterface, printable::Printable};
-use smallvec::SmallVec;
+// use smallvec::SmallVec;
+use cubecl_maraca::smallvec::SmallVec;
 
 use crate::analyses::dataflow_solver::{
     DataflowSolver, ReadRef, WriteRef,
@@ -88,7 +89,8 @@ impl SparseForwardDataflowAnalysis for SparseConstantPropagation {
         };
 
         let mut constant_operands =
-            SmallVec::<[Option<AttrObj>; 8]>::with_capacity(op.deref(ctx).get_num_operands());
+            // SmallVec::<[Option<AttrObj>; 8]>::with_capacity(op.deref(ctx).get_num_operands());
+            SmallVec::<Option<AttrObj>, 8>::with_capacity(op.deref(ctx).get_num_operands());
         for operand_lattice in operands {
             match &operand_lattice.deref().value() {
                 ConstantValue::Uninitialized => {
