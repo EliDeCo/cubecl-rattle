@@ -17,4 +17,3 @@ cpu = ["cubecl/cpu"]
 
 [dependencies]
 cubecl = { path = "../../crates/cubecl", version = "0.11.4" }
-half = { workspace = true }

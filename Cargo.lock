@@ -946,16 +946,10 @@ name = "cubecl"
 version = "0.11.4"
 dependencies = [
  "cubecl-core",
- "cubecl-cpu",
- "cubecl-cuda",
- "cubecl-environment",
- "cubecl-hip",
  "cubecl-ir",
- "cubecl-metal",
  "cubecl-runtime",
  "cubecl-std",
  "cubecl-wgpu",
- "half",
 ]
 
 [[package]]
@@ -1626,7 +1620,6 @@ name = "device_sharing"
 version = "0.11.4"
 dependencies = [
  "cubecl",
- "half",
  "sum_things",
  "wgpu",
 ]
@@ -1987,7 +1980,6 @@ name = "fusing"
 version = "0.11.4"
 dependencies = [
  "cubecl",
- "half",
 ]
 
 [[package]]
@@ -2080,7 +2072,6 @@ name = "gelu"
 version = "0.11.4"
 dependencies = [
  "cubecl",
- "half",
 ]
 
 [[package]]
@@ -3202,7 +3193,6 @@ name = "normalization"
 version = "0.11.4"
 dependencies = [
  "cubecl",
- "half",
 ]
 
 [[package]]
@@ -4668,7 +4658,6 @@ name = "sum_things"
 version = "0.11.4"
 dependencies = [
  "cubecl",
- "half",
 ]
 
 [[package]]
@@ -4876,7 +4865,6 @@ name = "throughput"
 version = "0.11.4"
 dependencies = [
  "cubecl",
- "half",
 ]
 
 [[package]]

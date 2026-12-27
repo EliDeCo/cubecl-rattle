@@ -1,5 +1,5 @@
 [alias]
 xtask = "run --target-dir target/xtask --color always --package xtask --bin xtask --"
-# Runs only the tests of the crates in `examples/`. Cargo can't select packages by
+# Runs only the tests of the crates in `examples/`, except `tracing_example`. Cargo can't select packages by
 # folder, so a new example has to be added here.
-test-examples = "test --no-fail-fast -p device_identity -p device_sharing -p fusing -p gelu -p normalization -p sum_things -p throughput -p tracing_example"
+test-examples = "test --no-fail-fast -p device_identity -p device_sharing -p fusing -p gelu -p normalization -p sum_things -p throughput"

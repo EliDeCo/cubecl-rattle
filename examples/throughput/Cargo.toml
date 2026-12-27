@@ -30,4 +30,3 @@ metal-native = ["cubecl/metal-native"]
 
 [dependencies]
 cubecl = { path = "../../crates/cubecl", version = "0.11.4", features = ["stdlib"] }
-half = { workspace = true }

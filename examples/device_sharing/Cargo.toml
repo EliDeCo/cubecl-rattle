@@ -16,7 +16,6 @@ wgpu = ["cubecl/wgpu"]
 
 [dependencies]
 cubecl = { path = "../../crates/cubecl", version = "0.11.4" }
-half = { workspace = true }
 
 sum_things = { path = "../sum_things" }
 wgpu = { workspace = true, features = ["fragile-send-sync-non-atomic-wasm"] }
