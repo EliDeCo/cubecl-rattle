@@ -55,9 +55,10 @@ pub mod format;
 /// Various utilities to create ID's.
 extern crate alloc;
 
-/// Hashing helper for stable, collision resistant hashes
-#[cfg(feature = "hash")]
-pub mod hash;
+// Moved to the `cubecl-maraca` crate. The original is kept in `hash.rs` for reference.
+// /// Hashing helper for stable, collision resistant hashes
+// #[cfg(feature = "hash")]
+// pub mod hash;
 
 /// Custom float implementations
 mod float;

@@ -73,7 +73,7 @@ toml = "1"
 variadics_please = "2"
 
 # no_std compatibility
-foldhash = { version = "0.2", default-features = false }
+# foldhash = { version = "0.2", default-features = false }
 hashbrown = "0.17"
 smallvec = { version = "1", features = [
     "union",

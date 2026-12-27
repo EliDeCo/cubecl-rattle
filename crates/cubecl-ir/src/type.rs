@@ -882,7 +882,8 @@ impl_into_value!(
 mod tests {
     use super::*;
     use core::hash::Hash;
-    use cubecl_common::hash::{StableHash, StableHasher};
+    // use cubecl_common::hash::{StableHash, StableHasher};
+    use cubecl_maraca::hash::{StableHash, StableHasher};
 
     fn hash(ty: Type) -> StableHash {
         let mut hasher = StableHasher::new();

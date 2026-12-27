@@ -59,6 +59,7 @@ cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", defau
 cubecl-ir = { path = "../cubecl-ir", version = "0.11.4", default-features = false, features = [
     # "serde",
 ] }
+cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 cubecl-zspace = { path = "../cubecl-zspace", version = "0.11.4", default-features = false }
 # cubecl-monitoring = { path = "../cubecl-monitoring", version = "0.11.4", default-features = false }
 
@@ -71,7 +72,7 @@ pliron = { workspace = true }
 smallvec = { workspace = true }
 # toml = { workspace = true, optional = true }
 
-foldhash = { workspace = true }
+# foldhash = { workspace = true }
 # buildid = { workspace = true }
 thiserror = { workspace = true }
 

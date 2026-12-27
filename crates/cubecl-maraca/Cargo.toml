@@ -1,0 +1,19 @@
+[package]
+categories = ["science", "mathematics", "algorithms"]
+description = "Access point for the parts of CubeCL that are written in Rattle"
+keywords = []
+name = "cubecl-maraca"
+
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+
+[lints]
+workspace = true
+
+
+# Keep this empty, so that every other crate can depend on this one.
+[dependencies]

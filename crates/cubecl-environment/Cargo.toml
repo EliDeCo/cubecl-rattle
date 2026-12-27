@@ -50,13 +50,15 @@ tracing = ["dep:tracing"]
 
 
 [dependencies]
+cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
+
 log = { workspace = true }
 tracing = { workspace = true, features = ["attributes"], optional = true }
 
 # ** Please make sure all dependencies support no_std when std is disabled **
 bytemuck = { workspace = true, features = ["derive"] }
 cfg-if = { workspace = true }
-foldhash = { workspace = true }
+# foldhash = { workspace = true }
 hashbrown = { workspace = true }
 # rand = { workspace = true }
 # serde = { workspace = true }

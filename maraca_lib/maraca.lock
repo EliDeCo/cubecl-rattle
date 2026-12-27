@@ -7,6 +7,17 @@ rattle_version = "0.1.0"
 compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
 
 [[package]]
+name = "foldhash"
+version = "0.1.0"
+source = "registry+https://maraca.dev"
+checksum = "1736857c3a5824e71e3074b1efe1a02d4115e77bc81e94c615355e351f5934aa"
+proved = true
+axioms = 0
+proof_holes = 0
+compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+dependencies = []
+
+[[package]]
 name = "xxhash_rust"
 version = "0.1.0"
 source = "registry+https://maraca.dev"

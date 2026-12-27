@@ -128,9 +128,11 @@ impl StreamId {
     fn per_task() -> Self {
         match tokio::task::try_id() {
             Some(id) => {
-                use core::hash::BuildHasher;
+                // use core::hash::BuildHasher;
+                use cubecl_maraca::hash::Foldhash;
 
-                let hash = foldhash::fast::FixedState::default().hash_one(id);
+                // let hash = foldhash::fast::FixedState::default().hash_one(id);
+                let hash = Foldhash::hash_one(&id);
 
                 // The high bit namespaces task-derived ids away from the
                 // counter-based thread and manual ids. A hash collision or a

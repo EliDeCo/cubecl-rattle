@@ -1,7 +1,8 @@
 use crate::EnumSetType;
 use alloc::borrow::ToOwned;
 use core::hash::Hasher;
-use cubecl_common::hash::{StableHash, StableHasher};
+// use cubecl_common::hash::{StableHash, StableHasher};
+use cubecl_maraca::hash::{StableHash, StableHasher};
 
 /// A hash of a type's structure
 pub trait TypeHash {

@@ -1,3 +1,5 @@
+use foldhash::SharedSeed;
+use foldhash::fast::{FixedState, FoldHasher};
 use xxhash_rust::xxh3::Xxh3Default;
 
 pub type StableHash = u128;
@@ -28,6 +30,45 @@ pub extern "C" fn stable_hasher_write(state_low: u64, state_high: u64, bytes: &[
     let mut hasher = StableHasher::new();
     hasher.write(&state_low.to_le_bytes());
     hasher.write(&state_high.to_le_bytes());
+    hasher.write(bytes);
+    hasher.finalize()
+}
+
+/// Fast 64-bit hasher: the same bytes always give the same hash.
+#[derive(Drop)]
+pub struct Foldhash {
+    inner: FoldHasher<'static>,
+}
+
+impl Foldhash {
+    pub fn new() -> Foldhash {
+        Foldhash { inner: FixedState::default().build_hasher() }
+    }
+
+    /// Continues from the hash so far.
+    pub fn resume(state: u64) -> Foldhash {
+        Foldhash { inner: FoldHasher::with_seed(state, SharedSeed::global_fixed()) }
+    }
+
+    pub fn write(&mut self, bytes: &[u8]) {
+        self.inner.write(bytes);
+    }
+
+    pub fn finalize(&self) -> u64 {
+        self.inner.finish()
+    }
+}
+
+/// Temporary, like `stable_hasher_write`. The hash before anything is written.
+#[unsafe(no_mangle)]
+pub extern "C" fn foldhash_new() -> u64 {
+    Foldhash::new().finalize()
+}
+
+/// Temporary, like `stable_hasher_write`. Mixes `bytes` into the hash so far.
+#[unsafe(no_mangle)]
+pub extern "C" fn foldhash_write(state: u64, bytes: &[u8]) -> u64 {
+    let mut hasher = Foldhash::resume(state);
     hasher.write(bytes);
     hasher.finalize()
 }

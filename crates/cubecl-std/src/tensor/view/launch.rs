@@ -13,9 +13,10 @@ mod layout {
     use cubecl_core::{
         self as cubecl,
         format::DebugRaw,
-        hash::{StableHash, StableHasher},
+        // hash::{StableHash, StableHasher},
         zspace::{Shape, Strides, metadata::Metadata},
     };
+    use cubecl_maraca::hash::{StableHash, StableHasher};
 
     use crate::tensor::layout::LayoutExpand;
 

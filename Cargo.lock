@@ -796,9 +796,9 @@ dependencies = [
  "cfg-if",
  "cfg_aliases",
  "criterion",
+ "cubecl-maraca",
  "embassy-futures",
  "embassy-time",
- "foldhash 0.2.0",
  "futures-lite",
  "hashbrown 0.17.1",
  "js-sys",
@@ -869,10 +869,10 @@ dependencies = [
  "cubecl-common",
  "cubecl-environment",
  "cubecl-macros-internal",
+ "cubecl-maraca",
  "derive-new",
  "derive_more",
  "float-ord",
- "foldhash 0.2.0",
  "half",
  "hashbrown 0.17.1",
  "internment",
@@ -936,6 +936,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "cubecl-maraca"
+version = "0.11.4"
+
+[[package]]
 name = "cubecl-metal"
 version = "0.11.4"
 dependencies = [
@@ -982,12 +986,12 @@ dependencies = [
  "cubecl-core",
  "cubecl-environment",
  "cubecl-ir",
+ "cubecl-maraca",
  "derive-new",
  "derive_more",
  "downcast-rs",
  "env_logger",
  "expect-test",
- "foldhash 0.2.0",
  "hashbrown 0.17.1",
  "hi_sparse_bitset",
  "itertools 0.15.0",
@@ -1008,10 +1012,10 @@ dependencies = [
  "cubecl-common",
  "cubecl-environment",
  "cubecl-ir",
+ "cubecl-maraca",
  "cubecl-zspace",
  "derive-new",
  "derive_more",
- "foldhash 0.2.0",
  "futures-util",
  "hashbrown 0.17.1",
  "itertools 0.15.0",
@@ -1039,11 +1043,11 @@ dependencies = [
  "cubecl-common",
  "cubecl-environment",
  "cubecl-ir",
+ "cubecl-maraca",
  "cubecl-runtime",
  "cubecl-zspace",
  "derive-new",
  "derive_more",
- "foldhash 0.2.0",
  "futures-util",
  "hashbrown 0.17.1",
  "itertools 0.15.0",
@@ -1089,6 +1093,7 @@ dependencies = [
  "cubecl-common",
  "cubecl-core",
  "cubecl-environment",
+ "cubecl-maraca",
  "cubecl-runtime",
  "half",
  "num-traits",

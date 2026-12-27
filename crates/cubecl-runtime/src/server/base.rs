@@ -22,7 +22,7 @@ use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::{
     fmt::{Debug, Display},
-    hash::{BuildHasher, Hash},
+    hash::{/* BuildHasher, */ Hash},
 };
 use cubecl_common::{
     bytes::Bytes,
@@ -35,9 +35,10 @@ use cubecl_environment::future::DynFut;
 use cubecl_environment::stream::StreamId;
 use cubecl_environment::sync::RwLock;
 use cubecl_ir::{DeviceProperties, ElemType, TargetProperties, settings::Dim3};
+use cubecl_maraca::hash::Foldhash;
 use cubecl_zspace::{Shape, Strides, metadata::Metadata};
 use derive_more::{Deref, DerefMut, From};
-use foldhash::fast::FixedState;
+// use foldhash::fast::FixedState;
 use itertools::Itertools;
 use thiserror::Error;
 
@@ -868,7 +869,8 @@ impl From<Vec<DeviceId>> for CommunicationId {
         // Make sure that device ids are sorted so that any combination of the same devices uses the same communicator.
         value.sort();
         CommunicationId {
-            id: FixedState::default().hash_one(value),
+            // id: FixedState::default().hash_one(value),
+            id: Foldhash::hash_one(&value),
         }
     }
 }

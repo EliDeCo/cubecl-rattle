@@ -194,8 +194,9 @@ mod launch {
 
     use cubecl_core::{
         format::DebugRaw,
-        hash::{StableHash, StableHasher},
+        // hash::{StableHash, StableHasher},
     };
+    use cubecl_maraca::hash::{StableHash, StableHasher};
 
     use super::*;
 

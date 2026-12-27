@@ -4,7 +4,8 @@ use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::fmt::{Debug, Display};
 use core::hash::Hash;
-use cubecl_common::hash::StableHasher;
+// use cubecl_common::hash::StableHasher;
+use cubecl_maraca::hash::StableHasher;
 
 use alloc::format;
 

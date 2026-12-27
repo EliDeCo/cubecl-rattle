@@ -1,7 +1,7 @@
 use core::{
     any::{TypeId, type_name},
     cell::RefCell,
-    hash::{BuildHasher, Hash, Hasher},
+    hash::{/* BuildHasher, */ Hash, Hasher},
     marker::PhantomData,
     ops::BitOrAssign,
 };
@@ -9,8 +9,9 @@ use core::{
 use alloc::{boxed::Box, collections::VecDeque, rc::Rc, vec::Vec};
 use cubecl_environment::collections::HashMap;
 use cubecl_ir::prelude::*;
+use cubecl_maraca::hash::Foldhash;
 use downcast_rs::{Downcast, impl_downcast};
-use foldhash::fast::FixedState;
+// use foldhash::fast::FixedState;
 use pliron::{
     basic_block::BasicBlock,
     graph::HasLabel,
@@ -122,7 +123,7 @@ mod solver {
     pub struct DataflowSolver {
         child_analyses: IMap<TypeId, Box<dyn DataflowAnalysis>>,
         worklist: RefCell<VecDeque<SolverWorkItem>>,
-        anchor_hash: FixedState,
+        // anchor_hash: FixedState,
         analysis_states: RefCell<AnalysisStates>,
         /// Non-solver analyses
         analysis_cache: RefCell<AnalysisManager>,
@@ -134,7 +135,7 @@ mod solver {
             Self {
                 child_analyses: Default::default(),
                 worklist: Default::default(),
-                anchor_hash: Default::default(),
+                // anchor_hash: Default::default(),
                 analysis_states: Default::default(),
                 analysis_cache: RefCell::new(AnalysisManager::default()),
                 config,
@@ -318,7 +319,8 @@ mod solver {
         // Includes `TypeID` so different anchor types hash to different values even if the inner data
         // is the same.
         fn hash_anchor<T: Clone + Printable + Hash + 'static>(&self, anchor: &T) -> u64 {
-            let mut hasher = self.anchor_hash.build_hasher();
+            // let mut hasher = self.anchor_hash.build_hasher();
+            let mut hasher = Foldhash::new();
             TypeId::of::<T>().hash(&mut hasher);
             anchor.hash(&mut hasher);
             hasher.finish()

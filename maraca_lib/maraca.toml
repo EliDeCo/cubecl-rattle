@@ -13,4 +13,5 @@ rattle = "0.1.0"
 require_proved = true
 
 [dependencies]
+foldhash = "0.1.0"
 xxhash_rust = "0.1.0"

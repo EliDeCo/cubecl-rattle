@@ -14,9 +14,10 @@
 //! pays one relaxed atomic load.
 
 use crate::id::KernelId;
-use cubecl_common::hash::StableHash;
+// use cubecl_common::hash::StableHash;
 use cubecl_environment::collections::{HashMap, HashSet};
 use cubecl_environment::sync::{AtomicUsize, LazyLock, Mutex, Ordering};
+use cubecl_maraca::hash::StableHash;
 
 /// How many collections are open: what a launch reads before it takes the
 /// lock, so one outside every collection pays a relaxed load and nothing more.

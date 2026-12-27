@@ -1,7 +1,7 @@
 use alloc::string::String;
 use core::{
     fmt,
-    hash::{BuildHasher, Hash, Hasher},
+    hash::{/* BuildHasher, */ Hash, Hasher},
     str::FromStr,
 };
 
@@ -11,6 +11,7 @@ use crate::{
     features::{AtomicUsage, ComplexUsage, Features, TypeUsage},
 };
 use cubecl_common::profile::TimingMethod;
+use cubecl_maraca::hash::Foldhash;
 
 /// Properties of the device related to the accelerator hardware.
 ///
@@ -530,8 +531,9 @@ impl DeviceProperties {
     /// Create a stable hash of all device properties relevant to kernel compilation. Can be used
     /// as a stable checksum for a compilation cache.
     pub fn checksum(&self) -> u64 {
-        let state = foldhash::fast::FixedState::default();
-        let mut hasher = state.build_hasher();
+        // let state = foldhash::fast::FixedState::default();
+        // let mut hasher = state.build_hasher();
+        let mut hasher = Foldhash::new();
         self.features.hash(&mut hasher);
         self.hardware.hash(&mut hasher);
         hasher.finish()

@@ -8,12 +8,13 @@ use core::{
 };
 use cubecl_common::{
     format::{DebugRaw, format_str},
-    hash::{StableHash, StableHasher},
+    // hash::{StableHash, StableHasher},
 };
 use cubecl_ir::{
     AddressType,
     settings::{Dim3, ExecutionMode},
 };
+use cubecl_maraca::hash::{StableHash, StableHasher};
 use derive_more::{Eq, PartialEq};
 
 #[macro_export(local_inner_macros)]

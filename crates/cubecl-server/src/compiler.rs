@@ -6,8 +6,9 @@ pub use cubecl_runtime::compiler::*;
 
 use crate::id::KernelId;
 use core::hash::Hash;
-use cubecl_common::hash::{StableHash /* , StableHasher */};
+// use cubecl_common::hash::{StableHash /* , StableHasher */};
 use cubecl_environment::collections::HashMap;
+use cubecl_maraca::hash::{StableHash /* , StableHasher */};
 // #[cfg(compilation_cache)]
 // use cubecl_environment::persistence::{CacheOption, Namespace, StoreOptions};
 // use cubecl_environment::persistence::{Store, StoreKey, StoreValue};

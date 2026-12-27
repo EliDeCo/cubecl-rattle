@@ -1,7 +1,6 @@
 async-channel v2.5.0 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
 embassy-futures v0.1.2 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 float-ord v0.3.2 -> ordered_float - ordered_float - Rattle port
-foldhash v0.2.0 -> foldhash - A fast, non-cryptographic hasher, proved correct in Rattle
 futures-lite v2.6.1 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 futures-util v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 half v2.7.1 -> half - Half-precision floats f16/bf16 in Rattle, with proofs (upstream Rust crate half)
