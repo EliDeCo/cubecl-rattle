@@ -1,0 +1,33 @@
+use xxhash_rust::xxh3::Xxh3Default;
+
+pub type StableHash = u128;
+
+/// Stable hasher: the same bytes always give the same hash.
+#[derive(Drop)]
+pub struct StableHasher {
+    inner: Xxh3Default,
+}
+
+impl StableHasher {
+    pub fn new() -> StableHasher {
+        StableHasher { inner: Xxh3Default::new() }
+    }
+
+    pub fn write(&mut self, bytes: &[u8]) {
+        self.inner.update(bytes);
+    }
+
+    pub fn finalize(&self) -> StableHash {
+        self.inner.digest128()
+    }
+}
+
+/// Temporary, until the types being hashed are in Rattle too. Mixes `bytes` into the hash so far.
+#[unsafe(no_mangle)]
+pub extern "C" fn stable_hasher_write(state_low: u64, state_high: u64, bytes: &[u8]) -> u128 {
+    let mut hasher = StableHasher::new();
+    hasher.write(&state_low.to_le_bytes());
+    hasher.write(&state_high.to_le_bytes());
+    hasher.write(bytes);
+    hasher.finalize()
+}

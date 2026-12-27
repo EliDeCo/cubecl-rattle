@@ -22,7 +22,7 @@ workspace = true
 default = ["std"]
 fp4 = ["float4"]
 fp8 = ["float8"]
-hash = ["xxhash-rust"]
+hash = [] # ["xxhash-rust"]
 # serde = []
 shared-bytes = ["cubecl-environment/shared-bytes"]
 std = ["cubecl-environment/std"]
@@ -58,10 +58,10 @@ num-traits = { workspace = true }
 
 
 # Hash
-xxhash-rust = { workspace = true, features = [
-    "xxh3",
-    "const_xxh3",
-], optional = true }
+# xxhash-rust = { workspace = true, features = [
+#     "xxh3",
+#     "const_xxh3",
+# ], optional = true }
 
 [target.'cfg(target_has_atomic = "ptr")'.dependencies]
 spin = { workspace = true, features = ["mutex", "spin_mutex"] }

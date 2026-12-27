@@ -1,6 +1,22 @@
 use std::collections::BTreeMap;
+use std::{env, process::Command};
 
 fn main() {
+    //rattle changes
+    println!("cargo::rerun-if-changed=../../link_maraca.sh");
+    println!("cargo::rerun-if-changed=../../maraca_lib/src");
+    println!("cargo::rerun-if-changed=../../maraca_lib/maraca.toml");
+
+    let out = env::var("OUT_DIR").unwrap();
+    let status = Command::new("sh").args(["../../link_maraca.sh", &out]).status().unwrap();
+    assert!(status.success(), "building link_maraca failed");
+
+    println!("cargo::rustc-link-search=native={out}");
+    println!("cargo::rustc-link-lib=dylib=maraca_lib");
+    println!("cargo::rustc-link-arg=-Wl,-rpath,{out}");
+
+
+    //original
     let enable_runtime = cfg!(feature = "test-runtime");
 
     println!("cargo:rustc-check-cfg=cfg(any_runtime)");

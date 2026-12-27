@@ -1,0 +1,19 @@
+async-channel v2.5.0 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
+embassy-futures v0.1.2 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
+float-ord v0.3.2 -> ordered_float - ordered_float - Rattle port
+foldhash v0.2.0 -> foldhash - A fast, non-cryptographic hasher, proved correct in Rattle
+futures-lite v2.6.1 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
+futures-util v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
+half v2.7.1 -> half - Half-precision floats f16/bf16 in Rattle, with proofs (upstream Rust crate half)
+hashbrown v0.17.1 -> hashbrown - Hash table / HashMap of the Rust crate hashbrown, in Rattle, with proofs
+hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
+ident_case v1.0.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
+inflections v1.1.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
+itertools v0.15.0 -> itertools - Faithful community mirror of jiayaoqijia/itertools-rattle: iterator adaptors and methods, as in the Rust crate itertools, with proofs.
+log v0.4.34 -> rattle_log - Structured logging for Rattle: levels, fields, logfmt and JSON lines, redaction, no log injection
+num-integer v0.1.47 -> num_integer - Integer extras: averages, divisors, and roots, proved, with the interface of the Rust crate num-integer
+num-traits v0.2.19 -> num_traits - Numeric traits: casts, operations, and conversions, proved
+oneshot v0.2.1 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
+rustc_apfloat v0.2.3+llvm-462a31f5a5ab -> rattle_float - Integer-only floating point for Rattle with eight binary and three decimal formats, converting in all 110 directions without heap or system calls
+smallvec v1.16.0 -> smallvec - Rust's smallvec rewritten in Rattle by jiayaoqijia (github.com/jiayaoqijia/smallvec-rattle): short vectors without an allocation, with machine-checked proofs of memory safety.
+thiserror v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.
