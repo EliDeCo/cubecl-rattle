@@ -10,7 +10,8 @@ use crate::{
 use super::{ElemType, Type, UIntKind};
 use cubecl_common::{e2m1, e4m3, e5m2, ue8m0};
 use derive_more::From;
-use float_ord::FloatOrd;
+// use float_ord::FloatOrd;
+use cubecl_maraca::float::FloatOrd;
 use pliron::{
     attribute::{AttrObj, boxed_attr_cast},
     builtin::{attributes::IntegerAttr, ops::ConstantOp},

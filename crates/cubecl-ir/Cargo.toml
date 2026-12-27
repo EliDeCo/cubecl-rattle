@@ -46,7 +46,7 @@ rustc_apfloat = { workspace = true }
 bumpalo = { workspace = true }
 derive-new = { workspace = true }
 derive_more = { workspace = true, features = ["from", "eq"] }
-float-ord = { workspace = true }
+# float-ord = { workspace = true }
 # foldhash = { workspace = true }
 # half = { workspace = true }
 internment = { workspace = true, features = [

@@ -1,6 +1,7 @@
 use core::{
     cmp::Ordering,
     fmt::{Debug, Display, Formatter},
+    hash::{Hash, Hasher},
     num::FpCategory,
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign},
 };
@@ -49,6 +50,10 @@ unsafe extern "C" {
     safe fn float_atan2(value: u32, other: u32) -> u32;
     safe fn float_powi(value: u32, exponent: i32) -> u32;
     safe fn float_mul_add(value: u32, factor: u32, term: u32) -> u32;
+
+    // These take the bits of an `f64`.
+    safe fn float_ord_compare(a: u64, b: u64) -> u32;
+    safe fn float_ord_key(value: u64) -> u64;
 }
 
 macro_rules! unary {
@@ -568,5 +573,40 @@ half_float! {
         MIN_EXP: i32 = -125;
         /// Base of the exponent
         RADIX: u32 = 2;
+    }
+}
+
+/// An [`prim@f64`] with a total order and a hash. -0 is below 0, and a `NaN` is beyond the infinity
+/// of its sign.
+#[derive(Clone, Copy, Debug)]
+pub struct FloatOrd(pub f64);
+
+impl PartialEq for FloatOrd {
+    fn eq(&self, other: &Self) -> bool {
+        self.cmp(other) == Ordering::Equal
+    }
+}
+
+impl Eq for FloatOrd {}
+
+impl PartialOrd for FloatOrd {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
+    }
+}
+
+impl Ord for FloatOrd {
+    fn cmp(&self, other: &Self) -> Ordering {
+        match float_ord_compare(self.0.to_bits(), other.0.to_bits()) {
+            0 => Ordering::Less,
+            1 => Ordering::Equal,
+            _ => Ordering::Greater,
+        }
+    }
+}
+
+impl Hash for FloatOrd {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        float_ord_key(self.0.to_bits()).hash(state);
     }
 }

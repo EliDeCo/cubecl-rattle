@@ -1,4 +1,4 @@
-//! 16-bit floats, for the Rust types in `crates/cubecl-maraca/src/float.rs`.
+//! 16-bit floats, and an order for `f64`, for the Rust types in `crates/cubecl-maraca/src/float.rs`.
 //!
 //! Every export is temporary, until the code that uses these types is in Rattle too. Floats cross as their bits.
 //! A result of 16 bits crosses as a `u32`, so that nothing depends on what the upper bits of its register hold.
@@ -204,6 +204,25 @@ pub extern "C" fn float_mul_add(value: u32, factor: u32, term: u32) -> u32 {
     f32::from_bits(value).mul_add(f32::from_bits(factor), f32::from_bits(term)).to_bits()
 }
 
+// A total order for `f64`:
+// NaN with a minus sign, -infinity, negative numbers, -0, 0, positive numbers, infinity, NaN
+
+/// 0 if `a` is less, 1 if they are equal, 2 if `a` is greater.
+#[unsafe(no_mangle)]
+pub extern "C" fn float_ord_compare(a: u64, b: u64) -> u32 {
+    match f64::from_bits(a).total_cmp(&f64::from_bits(b)) {
+        Ordering::Less => 0,
+        Ordering::Equal => 1,
+        Ordering::Greater => 2,
+    }
+}
+
+/// A number to hash. It is in the same order as the floats, and equal only for the same bits.
+#[unsafe(no_mangle)]
+pub extern "C" fn float_ord_key(value: u64) -> u64 {
+    if value >> 63 == 0 { value | (1 << 63) } else { !value }
+}
+
 #[test]
 pub fn test_conversions() {
     // 1, the least subnormal, and 65520, which is halfway between the largest `f16` and infinity.
@@ -253,4 +272,26 @@ pub fn test_maths() {
     // sqrt(4) = 2, and 2 ^ -1 = 0.5.
     assert_eq!(float_sqrt(0x4080_0000), 0x4000_0000);
     assert_eq!(float_powi(0x4000_0000, -1), 0x3F00_0000);
+}
+
+#[test]
+pub fn test_float_ord() {
+    // NaN with a minus sign, -infinity, -2, -1, -0, 0, 1, 2, infinity, NaN.
+    assert_eq!(float_ord_compare(0xFFF8_0000_0000_0000, 0xFFF0_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0xFFF0_0000_0000_0000, 0xC000_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0xC000_0000_0000_0000, 0xBFF0_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0xBFF0_0000_0000_0000, 0x8000_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0x8000_0000_0000_0000, 0x0000_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0x0000_0000_0000_0000, 0x3FF0_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0x3FF0_0000_0000_0000, 0x4000_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0x4000_0000_0000_0000, 0x7FF0_0000_0000_0000), 0);
+    assert_eq!(float_ord_compare(0x7FF0_0000_0000_0000, 0x7FF8_0000_0000_0000), 0);
+    // The other way round, and a NaN with itself.
+    assert_eq!(float_ord_compare(0x3FF0_0000_0000_0000, 0xBFF0_0000_0000_0000), 2);
+    assert_eq!(float_ord_compare(0x7FF8_0000_0000_0000, 0x7FF8_0000_0000_0000), 1);
+    // What the Rust crate `float-ord` hashes for -0, 0, 1 and -1.
+    assert_eq!(float_ord_key(0x8000_0000_0000_0000), 0x7FFF_FFFF_FFFF_FFFF);
+    assert_eq!(float_ord_key(0x0000_0000_0000_0000), 0x8000_0000_0000_0000);
+    assert_eq!(float_ord_key(0x3FF0_0000_0000_0000), 0xBFF0_0000_0000_0000);
+    assert_eq!(float_ord_key(0xBFF0_0000_0000_0000), 0x400F_FFFF_FFFF_FFFF);
 }
