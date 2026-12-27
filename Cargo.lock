@@ -676,11 +676,11 @@ dependencies = [
  "cfg_aliases",
  "criterion",
  "cubecl-environment",
+ "cubecl-maraca",
  "derive-new",
  "derive_more",
  "float4",
  "float8",
- "half",
  "hashbrown 0.17.1",
  "log",
  "num-traits",
@@ -701,12 +701,12 @@ dependencies = [
  "cubecl-environment",
  "cubecl-ir",
  "cubecl-macros",
+ "cubecl-maraca",
  "cubecl-runtime",
  "cubecl-zspace",
  "derive-new",
  "derive_more",
  "float-ord",
- "half",
  "log",
  "num-traits",
  "paste",
@@ -873,7 +873,6 @@ dependencies = [
  "derive-new",
  "derive_more",
  "float-ord",
- "half",
  "hashbrown 0.17.1",
  "internment",
  "itertools 0.15.0",
@@ -938,6 +937,10 @@ dependencies = [
 [[package]]
 name = "cubecl-maraca"
 version = "0.11.4"
+dependencies = [
+ "bytemuck",
+ "num-traits",
+]
 
 [[package]]
 name = "cubecl-metal"
@@ -1095,7 +1098,6 @@ dependencies = [
  "cubecl-environment",
  "cubecl-maraca",
  "cubecl-runtime",
- "half",
  "num-traits",
  "paste",
  "spin",
@@ -1116,13 +1118,13 @@ dependencies = [
  "cubecl-cpp",
  "cubecl-environment",
  "cubecl-ir",
+ "cubecl-maraca",
  "cubecl-opt",
  "cubecl-server",
  "cubecl-spirv",
  "cubecl-std",
  "derive-new",
  "derive_more",
- "half",
  "hashbrown 0.17.1",
  "itertools 0.15.0",
  "log",
@@ -1870,7 +1872,6 @@ version = "2.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ea2d84b969582b4b1864a92dc5d27cd2b77b622a8d79306834f1be5ba20d84b"
 dependencies = [
- "bytemuck",
  "cfg-if",
  "crunchy",
  "num-traits",

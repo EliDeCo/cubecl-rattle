@@ -1,4 +1,6 @@
 #![targets("x86_64-linux")]
 
+mod floats;
 mod hashes;
+pub use floats::*;
 pub use hashes::*;

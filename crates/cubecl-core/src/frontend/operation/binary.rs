@@ -13,7 +13,8 @@ use cubecl_ir::dialect::{
     math::*,
     vector::{FDotOp, SDotOp, UDotOp},
 };
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 
 pub mod sub {
     use cubecl_ir::{ConstantValue, ExpandValue};

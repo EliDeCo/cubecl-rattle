@@ -556,7 +556,8 @@ const LANES_PER_WORD: usize = (u32::BITS / u8::BITS) as usize;
 /// boundaries only an `f32` can express. Padded to the vector size the kernel launches at.
 fn fp8_encode_inputs(vector_size: VectorSize) -> Vec<f32> {
     let mut values: Vec<f32> = (0..=u16::MAX)
-        .map(|bits| half::f16::from_bits(bits).to_f32())
+        // .map(|bits| half::f16::from_bits(bits).to_f32())
+        .map(|bits| cubecl_maraca::float::f16::from_bits(bits).to_f32())
         .collect();
     values.extend(fp8_encode_edges());
     values.resize(values.len().next_multiple_of(vector_size), 0.0);

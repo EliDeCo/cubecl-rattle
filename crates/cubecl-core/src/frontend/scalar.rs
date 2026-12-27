@@ -84,8 +84,10 @@ impl InputScalar {
                 "Index is not supported as a scalar storage type. Use the address type's `unsigned_type()` instead."
             ),
             ElemType::Float(float_kind) => match float_kind {
-                FloatKind::F16 => write::<half::f16>(val, &mut out.data),
-                FloatKind::BF16 => write::<half::bf16>(val, &mut out.data),
+                // FloatKind::F16 => write::<half::f16>(val, &mut out.data),
+                FloatKind::F16 => write::<cubecl_maraca::float::f16>(val, &mut out.data),
+                // FloatKind::BF16 => write::<half::bf16>(val, &mut out.data),
+                FloatKind::BF16 => write::<cubecl_maraca::float::bf16>(val, &mut out.data),
                 FloatKind::Flex32 | FloatKind::F32 | FloatKind::TF32 => {
                     write::<f32>(val, &mut out.data)
                 }

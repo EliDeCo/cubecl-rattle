@@ -15,7 +15,8 @@ macro_rules! testgen {
     () => {
         mod test_cubecl_std {
             use super::*;
-            use half::{bf16, f16};
+            // use half::{bf16, f16};
+            use cubecl_maraca::float::{bf16, f16};
 
             cubecl_std::testgen_reinterpret_slice!();
             cubecl_std::testgen_trigonometry!();

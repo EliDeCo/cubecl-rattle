@@ -3,7 +3,8 @@ use cubecl_core as cubecl;
 use cubecl_runtime::runtime::Runtime;
 
 use crate::{ReinterpretSlice, ReinterpretSliceMut};
-use half::f16;
+// use half::f16;
+use cubecl_maraca::float::f16;
 
 #[cube(launch_unchecked)]
 fn kernel_read_global<N: Size>(input: &[Vector<i8, N>], output: &mut [f16]) {

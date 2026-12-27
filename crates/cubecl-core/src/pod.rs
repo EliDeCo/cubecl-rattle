@@ -243,7 +243,8 @@ impl CubeElement for f32 {
     }
 }
 
-impl CubeElement for half::f16 {
+// impl CubeElement for half::f16 {
+impl CubeElement for cubecl_maraca::float::f16 {
     fn type_name() -> &'static str {
         "f16"
     }
@@ -257,14 +258,17 @@ impl CubeElement for half::f16 {
         ElemType::Float(FloatKind::F16)
     }
     fn maximum_value() -> Self {
-        half::f16::MAX
+        // half::f16::MAX
+        cubecl_maraca::float::f16::MAX
     }
     fn minimum_value() -> Self {
-        half::f16::MIN
+        // half::f16::MIN
+        cubecl_maraca::float::f16::MIN
     }
 }
 
-impl CubeElement for half::bf16 {
+// impl CubeElement for half::bf16 {
+impl CubeElement for cubecl_maraca::float::bf16 {
     fn type_name() -> &'static str {
         "bf16"
     }
@@ -278,10 +282,12 @@ impl CubeElement for half::bf16 {
         ElemType::Float(FloatKind::BF16)
     }
     fn maximum_value() -> Self {
-        half::bf16::MAX
+        // half::bf16::MAX
+        cubecl_maraca::float::bf16::MAX
     }
     fn minimum_value() -> Self {
-        half::bf16::MIN
+        // half::bf16::MIN
+        cubecl_maraca::float::bf16::MIN
     }
 }
 

@@ -1,7 +1,8 @@
 use core::ops::{Div, Neg, Not};
 use cubecl_common::{e2m1, e2m1x2, e4m3, e5m2, ue8m0};
 use cubecl_ir::dialect::{bitwise::*, general::BoolNotOp, math::*, vector::*};
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 
 use crate::{
     flex32,

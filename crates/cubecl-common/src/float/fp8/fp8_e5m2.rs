@@ -44,7 +44,7 @@ impl e5m2 {
     pub const DIGITS: u32 = F8E5M2::DIGITS;
     /// Number of mantissa digits, the 2 stored bits plus the implicit leading one.
     ///
-    /// `F8E5M2::MANTISSA_DIGITS` counts only the stored bits, where [`f32`] and [`half::f16`] both
+    /// `F8E5M2::MANTISSA_DIGITS` counts only the stored bits, where [`f32`] and [`cubecl_maraca::float::f16`] both
     /// count the implicit one.
     pub const MANTISSA_DIGITS: u32 = 3;
     /// Maximum possible normal power of 10 exponent
@@ -52,7 +52,7 @@ impl e5m2 {
     /// One greater than the maximum possible normal power of 2 exponent, matching [`f32::MAX_EXP`].
     ///
     /// [`MAX`](Self::MAX) is 1.75 * 2^15, so this is 16. `F8E5M2::MAX_EXP` is 15, not adding the one
-    /// that [`f32`] and [`half::f16`] do.
+    /// that [`f32`] and [`cubecl_maraca::float::f16`] do.
     pub const MAX_EXP: i32 = 16;
     /// Minimum possible normal power of 10 exponent
     pub const MIN_10_EXP: i32 = F8E5M2::MIN_10_EXP;

@@ -17,14 +17,11 @@ embassy-futures v0.1.2 -> by77er_async_kit - Executor-agnostic async primitives 
 event-listener v5.4.2 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
 fastrand v2.5.0 -> fastrand_rattle - A small, fast random number generator whose every number is a theorem; smol-rs fastrand rewritten in Rattle.
 float-ord v0.3.2 -> ordered_float - ordered_float - Rattle port
-foldhash v0.1.5 -> foldhash - A fast, non-cryptographic hasher, proved correct in Rattle
-foldhash v0.2.0 -> foldhash - A fast, non-cryptographic hasher, proved correct in Rattle
 futures-core v0.3.34 -> rattle_async_core - Runtime-agnostic async traits, pin combinators, and AnTT-verified task lifecycle, ring, and timer-wheel laws for Rattle.
 futures-io v0.3.34 -> rattle_async_io - Buffered async I/O (BufReader, BufWriter, read_until, read_line_bytes), stream copy helpers, and LengthDelimitedCodec.
 futures-lite v2.6.1 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 futures-task v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 futures-util v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
-half v2.7.1 -> half - Half-precision floats f16/bf16 in Rattle, with proofs (upstream Rust crate half)
 hashbrown v0.15.5 -> hashbrown - Hash table / HashMap of the Rust crate hashbrown, in Rattle, with proofs
 hashbrown v0.16.1 -> hashbrown - Hash table / HashMap of the Rust crate hashbrown, in Rattle, with proofs
 hashbrown v0.17.1 -> hashbrown - Hash table / HashMap of the Rust crate hashbrown, in Rattle, with proofs

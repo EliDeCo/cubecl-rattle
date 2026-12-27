@@ -12,7 +12,8 @@ use cubecl_common::{
 };
 use cubecl_macros_internal::TypeHash;
 use derive_more::{Display, From};
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 
 pub use internment::Intern;
 use pliron::{
@@ -225,8 +226,10 @@ impl ElemType {
                 | FloatKind::E4M3
                 | FloatKind::E5M2
                 | FloatKind::UE8M0 => core::mem::size_of::<u8>(),
-                FloatKind::F16 => core::mem::size_of::<half::f16>(),
-                FloatKind::BF16 => core::mem::size_of::<half::bf16>(),
+                // FloatKind::F16 => core::mem::size_of::<half::f16>(),
+                FloatKind::F16 => core::mem::size_of::<cubecl_maraca::float::f16>(),
+                // FloatKind::BF16 => core::mem::size_of::<half::bf16>(),
+                FloatKind::BF16 => core::mem::size_of::<cubecl_maraca::float::bf16>(),
                 FloatKind::F32 => core::mem::size_of::<f32>(),
                 FloatKind::F64 => core::mem::size_of::<f64>(),
                 FloatKind::Flex32 => core::mem::size_of::<f32>(),
@@ -338,8 +341,10 @@ impl ElemType {
                 FloatKind::E4M3 => e4m3::MAX.to_f64(),
                 FloatKind::E5M2 => e5m2::MAX.to_f64(),
                 FloatKind::UE8M0 => ue8m0::MAX.to_f64(),
-                FloatKind::F16 => half::f16::MAX.to_f64(),
-                FloatKind::BF16 => half::bf16::MAX.to_f64(),
+                // FloatKind::F16 => half::f16::MAX.to_f64(),
+                FloatKind::F16 => cubecl_maraca::float::f16::MAX.to_f64(),
+                // FloatKind::BF16 => half::bf16::MAX.to_f64(),
+                FloatKind::BF16 => cubecl_maraca::float::bf16::MAX.to_f64(),
                 FloatKind::Flex32 | FloatKind::TF32 | FloatKind::F32 => f32::MAX as f64,
                 FloatKind::F64 => f64::MAX,
             }
@@ -376,8 +381,10 @@ impl ElemType {
                 FloatKind::E4M3 => e4m3::MIN.to_f64(),
                 FloatKind::E5M2 => e5m2::MIN.to_f64(),
                 FloatKind::UE8M0 => ue8m0::MIN.to_f64(),
-                FloatKind::F16 => half::f16::MIN.to_f64(),
-                FloatKind::BF16 => half::bf16::MIN.to_f64(),
+                // FloatKind::F16 => half::f16::MIN.to_f64(),
+                FloatKind::F16 => cubecl_maraca::float::f16::MIN.to_f64(),
+                // FloatKind::BF16 => half::bf16::MIN.to_f64(),
+                FloatKind::BF16 => cubecl_maraca::float::bf16::MIN.to_f64(),
                 FloatKind::Flex32 | FloatKind::TF32 | FloatKind::F32 => f32::MIN as f64,
                 FloatKind::F64 => f64::MIN,
             }
@@ -413,7 +420,8 @@ impl ElemType {
                 FloatKind::E4M3 => 0.5 * (e4m3::MAX.to_f64() - e4m3::MIN.to_f64()),
                 FloatKind::E5M2 => 0.5 * (e5m2::MAX.to_f64() - e5m2::MIN.to_f64()),
                 FloatKind::UE8M0 => 0.5 * (ue8m0::MAX.to_f64() - ue8m0::MIN.to_f64()),
-                FloatKind::F16 => half::f16::EPSILON.to_f64(),
+                // FloatKind::F16 => half::f16::EPSILON.to_f64(),
+                FloatKind::F16 => cubecl_maraca::float::f16::EPSILON.to_f64(),
                 FloatKind::BF16 => 0.0078125, // bf16 epsilon ≈ 2^-7
                 FloatKind::Flex32 | FloatKind::F32 | FloatKind::TF32 => f32::EPSILON.into(),
                 FloatKind::F64 => f64::EPSILON,
@@ -790,14 +798,18 @@ impl From<ue8m0> for ConstantValue {
     }
 }
 
-impl From<half::f16> for ConstantValue {
-    fn from(value: half::f16) -> Self {
+// impl From<half::f16> for ConstantValue {
+impl From<cubecl_maraca::float::f16> for ConstantValue {
+    // fn from(value: half::f16) -> Self {
+    fn from(value: cubecl_maraca::float::f16) -> Self {
         ConstantValue::Float(value.to_f64())
     }
 }
 
-impl From<half::bf16> for ConstantValue {
-    fn from(value: half::bf16) -> Self {
+// impl From<half::bf16> for ConstantValue {
+impl From<cubecl_maraca::float::bf16> for ConstantValue {
+    // fn from(value: half::bf16) -> Self {
+    fn from(value: cubecl_maraca::float::bf16) -> Self {
         ConstantValue::Float(value.to_f64())
     }
 }

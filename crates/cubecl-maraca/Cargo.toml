@@ -15,5 +15,7 @@ version.workspace = true
 workspace = true
 
 
-# Keep this empty, so that every other crate can depend on this one.
+# Keep other CubeCL crates out of here, so that all of them can depend on this one.
 [dependencies]
+bytemuck = { workspace = true, features = ["derive"] }
+num-traits = { workspace = true }

@@ -59,7 +59,8 @@ impl NativeAssign for flex32 {}
 impl Float for flex32 {
     const DIGITS: u32 = 32;
 
-    const EPSILON: Self = flex32::from_f32(half::f16::EPSILON.to_f32_const());
+    // const EPSILON: Self = flex32::from_f32(half::f16::EPSILON.to_f32_const());
+    const EPSILON: Self = flex32::from_f32(cubecl_maraca::float::f16::EPSILON_F64 as f32);
 
     const INFINITY: Self = flex32::from_f32(f32::INFINITY);
 

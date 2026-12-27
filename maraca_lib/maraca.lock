@@ -18,6 +18,17 @@ compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc3574
 dependencies = []
 
 [[package]]
+name = "half"
+version = "0.1.0"
+source = "registry+https://maraca.dev"
+checksum = "8ec3b8d1133f38c26e50c7491aa73ead79b911db552054ff51fc66c9cd23cedd"
+proved = true
+axioms = 0
+proof_holes = 0
+compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+dependencies = []
+
+[[package]]
 name = "xxhash_rust"
 version = "0.1.0"
 source = "registry+https://maraca.dev"

@@ -42,8 +42,10 @@ macro_rules! impl_float_bits {
 
 impl_float_bits!(f32, u32);
 impl_float_bits!(f64, u64);
-impl_float_bits!(half::f16, u16);
-impl_float_bits!(half::bf16, u16);
+// impl_float_bits!(half::f16, u16);
+impl_float_bits!(cubecl_maraca::float::f16, u16);
+// impl_float_bits!(half::bf16, u16);
+impl_float_bits!(cubecl_maraca::float::bf16, u16);
 
 /// A finite float usable as a comptime kernel parameter.
 ///

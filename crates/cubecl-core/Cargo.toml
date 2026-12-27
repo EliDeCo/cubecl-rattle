@@ -54,11 +54,12 @@ cubecl-zspace = { path = "../cubecl-zspace", version = "0.11.4" }
 bytemuck = { workspace = true }
 cubecl-common = { path = "../cubecl-common", version = "0.11.4", default-features = false }
 cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", default-features = false }
+cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 cubecl-macros = { path = "../cubecl-macros", version = "0.11.4", default-features = false }
 derive-new = { workspace = true }
 derive_more = { workspace = true }
 float-ord = { workspace = true }
-half = { workspace = true, features = ["bytemuck"] }
+# half = { workspace = true, features = ["bytemuck"] }
 # hashbrown = { workspace = true }
 # num-complex = { workspace = true }
 # itertools = { workspace = true }

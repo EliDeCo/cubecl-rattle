@@ -14,4 +14,5 @@ require_proved = true
 
 [dependencies]
 foldhash = "0.1.0"
+half = "0.1.0"
 xxhash_rust = "0.1.0"

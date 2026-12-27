@@ -1,5 +1,6 @@
 use cubecl_ir::ExpandValue;
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 
 use super::{CubePrimitive, Vector};
 use crate::prelude::*;

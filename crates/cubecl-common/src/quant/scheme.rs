@@ -208,8 +208,10 @@ impl ScaleDtype {
     pub fn max_representable(&self) -> f32 {
         match self {
             ScaleDtype::F32 => f32::MAX,
-            ScaleDtype::F16 => half::f16::MAX.to_f32(),
-            ScaleDtype::BF16 => half::bf16::MAX.to_f32(),
+            // ScaleDtype::F16 => half::f16::MAX.to_f32(),
+            ScaleDtype::F16 => cubecl_maraca::float::f16::MAX.to_f32(),
+            // ScaleDtype::BF16 => half::bf16::MAX.to_f32(),
+            ScaleDtype::BF16 => cubecl_maraca::float::bf16::MAX.to_f32(),
             // Spelled out because `ue8m0` and `e4m3` sit behind the `fp8` feature and this
             // function is not gated. The tests check both against those types when it is on.
             ScaleDtype::UE8M0 => f32::from_bits(0x7F00_0000), // 2^127
@@ -287,14 +289,18 @@ impl ScaleDtype {
 
         match self {
             ScaleDtype::F16 => F32Grid {
-                bit_step: bit_step(half::f16::MANTISSA_DIGITS),
+                // bit_step: bit_step(half::f16::MANTISSA_DIGITS),
+                bit_step: bit_step(cubecl_maraca::float::f16::MANTISSA_DIGITS),
                 subnormals: Some(SubnormalRange {
-                    min_normal: half::f16::MIN_POSITIVE.to_f32(),
-                    spacing: half::f16::MIN_POSITIVE_SUBNORMAL.to_f32(),
+                    // min_normal: half::f16::MIN_POSITIVE.to_f32(),
+                    min_normal: cubecl_maraca::float::f16::MIN_POSITIVE.to_f32(),
+                    // spacing: half::f16::MIN_POSITIVE_SUBNORMAL.to_f32(),
+                    spacing: cubecl_maraca::float::f16::MIN_POSITIVE_SUBNORMAL.to_f32(),
                 }),
             },
             ScaleDtype::BF16 => F32Grid {
-                bit_step: bit_step(half::bf16::MANTISSA_DIGITS),
+                // bit_step: bit_step(half::bf16::MANTISSA_DIGITS),
+                bit_step: bit_step(cubecl_maraca::float::bf16::MANTISSA_DIGITS),
                 subnormals: None,
             },
             // Spelled out rather than read off `e4m3`, which sits behind the `fp8` feature while
@@ -1051,12 +1057,16 @@ mod tests {
         /// test.
         fn step(dtype: ScaleDtype, value: f32, offset: i32) -> f32 {
             match dtype {
-                ScaleDtype::F16 => half::f16::from_bits(
-                    (half::f16::from_f32(value).to_bits() as i32 + offset) as u16,
+                // ScaleDtype::F16 => half::f16::from_bits(
+                ScaleDtype::F16 => cubecl_maraca::float::f16::from_bits(
+                    // (half::f16::from_f32(value).to_bits() as i32 + offset) as u16,
+                    (cubecl_maraca::float::f16::from_f32(value).to_bits() as i32 + offset) as u16,
                 )
                 .to_f32(),
-                ScaleDtype::BF16 => half::bf16::from_bits(
-                    (half::bf16::from_f32(value).to_bits() as i32 + offset) as u16,
+                // ScaleDtype::BF16 => half::bf16::from_bits(
+                ScaleDtype::BF16 => cubecl_maraca::float::bf16::from_bits(
+                    // (half::bf16::from_f32(value).to_bits() as i32 + offset) as u16,
+                    (cubecl_maraca::float::bf16::from_f32(value).to_bits() as i32 + offset) as u16,
                 )
                 .to_f32(),
                 ScaleDtype::UE4M3 => crate::e4m3::from_bits(
@@ -1069,8 +1079,10 @@ mod tests {
 
         fn min_normal(dtype: ScaleDtype) -> f32 {
             match dtype {
-                ScaleDtype::F16 => half::f16::MIN_POSITIVE.to_f32(),
-                ScaleDtype::BF16 => half::bf16::MIN_POSITIVE.to_f32(),
+                // ScaleDtype::F16 => half::f16::MIN_POSITIVE.to_f32(),
+                ScaleDtype::F16 => cubecl_maraca::float::f16::MIN_POSITIVE.to_f32(),
+                // ScaleDtype::BF16 => half::bf16::MIN_POSITIVE.to_f32(),
+                ScaleDtype::BF16 => cubecl_maraca::float::bf16::MIN_POSITIVE.to_f32(),
                 ScaleDtype::UE4M3 => crate::e4m3::MIN_POSITIVE.to_f32(),
                 ScaleDtype::F32 | ScaleDtype::UE8M0 => unreachable!(),
             }

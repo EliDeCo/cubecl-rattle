@@ -1,6 +1,7 @@
 use cubecl_ir::{ConstantValue, ExpandValue, dialect::atomic::*, types::AtomicType};
 use cubecl_macros::intrinsic;
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 use pliron::{
     builtin::op_interfaces::OneResultInterface, context::Context, op::Op, r#type::TypeHandle,
     value::Value,

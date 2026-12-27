@@ -1,6 +1,7 @@
 use core::cmp::Ordering;
 use cubecl_common::*;
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 
 use cubecl_ir::{ExpandValue, dialect::cmp::*};
 

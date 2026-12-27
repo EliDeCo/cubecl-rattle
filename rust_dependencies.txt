@@ -60,8 +60,6 @@ fastrand v2.5.0 - A simple and fast random number generator
 float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
 float8 v0.7.0 - 8-bit floating point types for Rust
 float-ord v0.3.2 - A total ordering for floating-point numbers
-foldhash v0.1.5 - A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.
-foldhash v0.2.0 - A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.
 fusing v0.11.4 -
 futures-core v0.3.34 - The core traits and types in for the `futures` library.
 futures-io v0.3.34 - The `AsyncRead`, `AsyncWrite`, `AsyncSeek`, and `AsyncBufRead` traits for the futures-rs library.
@@ -71,7 +69,6 @@ futures-util v0.3.34 - Common utilities and extension traits for the futures-rs 
 gelu v0.11.4 -
 glow v0.17.0 - GL on Whatever: a set of bindings to run GL (Open GL, OpenGL ES, and WebGL) anywhere, and avoid target-specific code.
 gpu-allocator v0.28.0 - Memory allocator for GPU memory in Vulkan and DirectX 12
-half v2.7.1 - Half-precision floating point f16 and bf16 types for Rust implementing the IEEE 754-2008 standard binary16 and bfloat16 types.
 hashbrown v0.15.5 - A Rust port of Google's SwissTable hash map
 hashbrown v0.16.1 - A Rust port of Google's SwissTable hash map
 hashbrown v0.17.1 - A Rust port of Google's SwissTable hash map

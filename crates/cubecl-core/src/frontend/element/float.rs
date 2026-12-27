@@ -2,7 +2,8 @@ use cubecl_ir::{
     ConstantValue, ElemType, Scope,
     types::scalar::{BFloat16Type, Float16Type, Float32Type, Float64Type},
 };
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 use pliron::r#type::TypeHandle;
 
 use crate::{self as cubecl, ir::FloatKind, prelude::*};

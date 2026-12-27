@@ -19,7 +19,8 @@ use cubecl_ir::{
     prelude::*,
     types::scalar::Float4E2M1x2Type,
 };
-use half::f16;
+// use half::f16;
+use cubecl_maraca::float::f16;
 use pliron::r#type::TypeHandle;
 
 use crate::post_processing::minifloat::Fp8Container;

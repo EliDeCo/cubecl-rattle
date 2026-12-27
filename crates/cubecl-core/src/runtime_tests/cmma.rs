@@ -18,7 +18,8 @@ use cubecl_ir::{
     features::{MmaConfig, ScaledMmaConfig},
     types::{MatrixIdent, MatrixLayout},
 };
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 use num_traits::NumCast;
 
 #[cube(launch)]
@@ -138,7 +139,8 @@ pub fn kernel_simple_2(lhs: &[f16], rhs: &[f16], out: &mut [f16]) {
         8usize,
         8usize,
         cmma::MatrixLayout::Undefined,
-        half::f16::from_int(0),
+        // half::f16::from_int(0),
+        cubecl_maraca::float::f16::from_int(0),
     );
 
     cmma::execute(&a, &b, &c, &c);
@@ -1831,7 +1833,8 @@ macro_rules! testgen_cmma {
         fn test_cmma_simple_1_bf16() {
             let client = TestRuntime::client(&Default::default());
             let cube_dimensions = cube_dim::<TestRuntime>(&client);
-            cubecl_core::runtime_tests::cmma::test_simple_1_typed::<TestRuntime, half::bf16, f32>(
+            // cubecl_core::runtime_tests::cmma::test_simple_1_typed::<TestRuntime, half::bf16, f32>(
+            cubecl_core::runtime_tests::cmma::test_simple_1_typed::<TestRuntime, cubecl_maraca::float::bf16, f32>(
                 client,
                 cube_dimensions,
             );
@@ -1843,8 +1846,10 @@ macro_rules! testgen_cmma {
             let cube_dimensions = cube_dim::<TestRuntime>(&client);
             cubecl_core::runtime_tests::cmma::test_simple_1_typed::<
                 TestRuntime,
-                half::bf16,
-                half::bf16,
+                // half::bf16,
+                cubecl_maraca::float::bf16,
+                // half::bf16,
+                cubecl_maraca::float::bf16,
             >(client, cube_dimensions);
         }
 
@@ -1962,7 +1967,8 @@ macro_rules! testgen_cmma {
         fn test_cmma_manual() {
             use cubecl_common::*;
             use cubecl_core::num_traits::cast::NumCast;
-            use half::{bf16, f16};
+            // use half::{bf16, f16};
+            use cubecl_maraca::float::{bf16, f16};
 
             fn test<
                 A: CubeElement + Scalar + NumCast,
@@ -2004,7 +2010,8 @@ macro_rules! testgen_cmma {
         #[$crate::runtime_tests::test_log::test]
         fn test_cmma_manual_ldmatrix() {
             use cubecl_common::*;
-            use half::{bf16, f16};
+            // use half::{bf16, f16};
+            use cubecl_maraca::float::{bf16, f16};
 
             fn test<AB: CubeElement + Numeric, CD: CubeElement + Numeric>(
                 m: usize,

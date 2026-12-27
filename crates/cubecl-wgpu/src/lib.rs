@@ -28,7 +28,8 @@ pub use backend::metal;
 #[allow(unexpected_cfgs)]
 mod tests {
     pub type TestRuntime = crate::WgpuRuntime;
-    use half::f16;
+    // use half::f16;
+    use cubecl_maraca::float::f16;
 
     // Include 64-bit types (i64, u64) for WGSL as wgpu supports them. These don't exist on
     // native WebGPU however.
@@ -200,7 +201,8 @@ fn double(@builtin(global_invocation_id) id: vec3<u32>) {
 mod tests_spirv {
     pub type TestRuntime = crate::WgpuRuntime;
     use cubecl_core::flex32;
-    use half::f16;
+    // use half::f16;
+    use cubecl_maraca::float::f16;
 
     cubecl_core::testgen_all!(f32: [f16, flex32, f32], i32: [i8, i16, i32, i64], u32: [u8, u16, u32, u64]);
     cubecl_std::testgen!();
@@ -213,7 +215,8 @@ mod tests_spirv {
 #[allow(unexpected_cfgs)]
 mod tests_msl {
     pub type TestRuntime = crate::WgpuRuntime;
-    use half::{bf16, f16};
+    // use half::{bf16, f16};
+    use cubecl_maraca::float::{bf16, f16};
 
     cubecl_core::testgen_all!(f32: [f16, bf16, f32], i32: [i8, i16, i32, i64], u32: [u8, u16, u32, u64]);
     cubecl_std::testgen!();

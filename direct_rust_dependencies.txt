@@ -11,10 +11,8 @@ embassy-futures v0.1.2 - no-std, no-alloc utilities for working with futures
 float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
 float8 v0.7.0 - 8-bit floating point types for Rust
 float-ord v0.3.2 - A total ordering for floating-point numbers
-foldhash v0.2.0 - A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.
 futures-lite v2.6.1 - Futures, streams, and async I/O combinators
 futures-util v0.3.34 - Common utilities and extension traits for the futures-rs library.
-half v2.7.1 - Half-precision floating point f16 and bf16 types for Rust implementing the IEEE 754-2008 standard binary16 and bfloat16 types.
 hashbrown v0.17.1 - A Rust port of Google's SwissTable hash map
 hi_sparse_bitset v0.9.0 - Hierarchical sparse bitset. Incredibly high performance. Compact memory usage.
 ident_case v1.0.1 - Utility for applying case rules to Rust identifiers.

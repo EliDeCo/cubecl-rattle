@@ -75,7 +75,7 @@ cubecl-opt = { path = "../cubecl-opt", version = "0.11.4", default-features = fa
 # ] }
 cubecl-server = { path = "../cubecl-server", version = "0.11.4", default-features = false }
 derive_more = { workspace = true }
-half = { workspace = true }
+# half = { workspace = true }
 itertools = { workspace = true }
 pliron = { workspace = true }
 sanitize-filename = { workspace = true, optional = true }
@@ -132,10 +132,11 @@ objc2-metal = { version = "0.3", features = ["MTLDevice", "MTLLibrary"] }
 cubecl-core = { path = "../cubecl-core", version = "0.11.4", features = [
     "export_tests",
 ] }
+cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 cubecl-std = { path = "../cubecl-std", version = "0.11.4", features = [
     "export_tests",
 ] }
-half = { workspace = true }
+# half = { workspace = true }
 paste = { workspace = true }
 test-log = { workspace = true, features = ["trace"] }
 

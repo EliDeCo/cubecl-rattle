@@ -374,7 +374,8 @@ impl ConstantValue {
                 FloatKind::E4M3 => e4m3::from_f64(real.as_f64()).to_f64(),
                 FloatKind::E5M2 => e5m2::from_f64(real.as_f64()).to_f64(),
                 FloatKind::UE8M0 => ue8m0::from_f64(real.as_f64()).to_f64(),
-                FloatKind::F16 => half::f16::from_f64(real.as_f64()).to_f64(),
+                // FloatKind::F16 => half::f16::from_f64(real.as_f64()).to_f64(),
+                FloatKind::F16 => cubecl_maraca::float::f16::from_f64(real.as_f64()).to_f64(),
                 FloatKind::BF16 => bf16_rounded_once(real).to_f64(),
                 FloatKind::Flex32 | FloatKind::TF32 | FloatKind::F32 => real.as_f64() as f32 as f64,
                 FloatKind::F64 => real.as_f64(),
@@ -451,7 +452,8 @@ impl From<&ExpandValue> for ExpandValue {
 /// `f32` instead leaves the last rounding exact. This is the host twin of the conversion
 /// `cubecl_core::post_processing::bf16` lowers on the device, so a folded constant and the same
 /// cast at runtime agree.
-fn bf16_rounded_once(value: ConstantValue) -> half::bf16 {
+// fn bf16_rounded_once(value: ConstantValue) -> half::bf16 {
+fn bf16_rounded_once(value: ConstantValue) -> cubecl_maraca::float::bf16 {
     let odd = match value {
         ConstantValue::Int(value) => {
             let magnitude = u64_to_f32_round_to_odd(value.unsigned_abs());
@@ -460,7 +462,8 @@ fn bf16_rounded_once(value: ConstantValue) -> half::bf16 {
         ConstantValue::UInt(value) => u64_to_f32_round_to_odd(value),
         value => f64_to_f32_round_to_odd(value.as_f64()),
     };
-    half::bf16::from_f32(odd)
+    // half::bf16::from_f32(odd)
+    cubecl_maraca::float::bf16::from_f32(odd)
 }
 
 /// The nearest `f32`, or when inexact the one beside it toward zero with its low bit set.
@@ -513,7 +516,8 @@ mod tests {
     #[test]
     fn bf16_constants_round_once() {
         let bf16 = |value: ConstantValue| match value.cast_to(FloatKind::BF16) {
-            ConstantValue::Float(value) => half::bf16::from_f64(value).to_bits(),
+            // ConstantValue::Float(value) => half::bf16::from_f64(value).to_bits(),
+            ConstantValue::Float(value) => cubecl_maraca::float::bf16::from_f64(value).to_bits(),
             other => panic!("a bf16 constant is a float, got {other:?}"),
         };
         // 2^31 + 2^23 + 2^7, and its negation shifted down one.
@@ -529,6 +533,7 @@ mod tests {
         assert_eq!(bf16(ConstantValue::Int(i64::MIN)), 0xDF00);
         assert_eq!(bf16(ConstantValue::Float(f64::INFINITY)), 0x7F80);
         assert_eq!(bf16(ConstantValue::Float(-0.0)), 0x8000);
-        assert!(half::bf16::from_bits(bf16(ConstantValue::Float(f64::NAN))).is_nan());
+        // assert!(half::bf16::from_bits(bf16(ConstantValue::Float(f64::NAN))).is_nan());
+        assert!(cubecl_maraca::float::bf16::from_bits(bf16(ConstantValue::Float(f64::NAN))).is_nan());
     }
 }

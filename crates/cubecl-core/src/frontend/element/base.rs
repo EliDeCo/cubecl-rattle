@@ -13,7 +13,8 @@ use cubecl_ir::{
     pliron::{printable::Printable, r#type::Typed, value::Value},
     types::PointerType,
 };
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 use pliron::{builtin::given_names::set_operation_result_name, r#type::TypeHandle};
 use variadics_please::{all_tuples, all_tuples_enumerated};
 

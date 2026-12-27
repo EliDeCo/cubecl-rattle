@@ -7,7 +7,7 @@ use num_traits::{Num, NumCast, One, ParseFloatError, ToPrimitive, Zero};
 ///
 /// The [`tfloat32`] floating point format is a truncated 19-bit version of the IEEE 754 standard
 /// `binary32`, a.k.a [`f32`]. [`tfloat32`] has approximately the same dynamic range as [`f32`] but a
-/// a lower precision equal to [`f16`][half::f16].
+/// a lower precision equal to [`f16`][cubecl_maraca::float::f16].
 ///
 /// [`tfloat32`]: https://en.wikipedia.org/wiki/TensorFloat-32
 #[allow(non_camel_case_types)]

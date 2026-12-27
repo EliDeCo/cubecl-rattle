@@ -764,7 +764,8 @@ impl<Marker: 'static> Int for DynamicScalar<Marker> {
 
 impl<Marker: 'static> Float for DynamicScalar<Marker> {
     const DIGITS: u32 = 32;
-    const EPSILON: Self = DynamicScalar::from_f64(half::f16::EPSILON.to_f64_const());
+    // const EPSILON: Self = DynamicScalar::from_f64(half::f16::EPSILON.to_f64_const());
+    const EPSILON: Self = DynamicScalar::from_f64(cubecl_maraca::float::f16::EPSILON_F64);
 
     const INFINITY: Self = DynamicScalar::from_f64(f64::INFINITY);
 
@@ -781,7 +782,8 @@ impl<Marker: 'static> Float for DynamicScalar<Marker> {
     /// One greater than the minimum possible normal [`cubecl_common::tf32`] power of 2 exponent
     const MIN_EXP: i32 = f32::MIN_EXP;
 
-    const MIN_POSITIVE: Self = DynamicScalar::from_f64(half::bf16::MIN_POSITIVE.to_f64_const());
+    // const MIN_POSITIVE: Self = DynamicScalar::from_f64(half::bf16::MIN_POSITIVE.to_f64_const());
+    const MIN_POSITIVE: Self = DynamicScalar::from_f64(cubecl_maraca::float::bf16::MIN_POSITIVE_F64);
 
     const NAN: Self = DynamicScalar::from_f64(f64::NAN);
 

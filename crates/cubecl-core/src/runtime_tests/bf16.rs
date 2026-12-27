@@ -3,7 +3,8 @@
 
 use alloc::vec::Vec;
 use cubecl_runtime::runtime::Runtime;
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 use std::println;
 
 use crate::{self as cubecl};

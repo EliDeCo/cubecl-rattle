@@ -495,8 +495,10 @@ literal!(u16, IntegerType, |it| it.width() == 16);
 literal!(u32, IntegerType, |it| it.width() == 32);
 literal!(u64, IntegerType, |it| it.width() == 64);
 
-literal!(half::f16, Float16Type);
-literal!(half::bf16, BFloat16Type);
+// literal!(half::f16, Float16Type);
+literal!(cubecl_maraca::float::f16, Float16Type);
+// literal!(half::bf16, BFloat16Type);
+literal!(cubecl_maraca::float::bf16, BFloat16Type);
 literal!(f32, Float32Type);
 literal!(f64, Float64Type);
 

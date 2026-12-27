@@ -48,7 +48,7 @@ derive-new = { workspace = true }
 derive_more = { workspace = true, features = ["from", "eq"] }
 float-ord = { workspace = true }
 # foldhash = { workspace = true }
-half = { workspace = true }
+# half = { workspace = true }
 internment = { workspace = true, features = [
     "intern",
     # "serde",

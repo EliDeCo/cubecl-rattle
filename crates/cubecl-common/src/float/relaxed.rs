@@ -41,7 +41,8 @@ pub struct flex32(f32);
 
 impl flex32 {
     /// Minimum positive flex32 value
-    pub const MIN_POSITIVE: Self = Self(half::f16::MIN_POSITIVE.to_f32_const());
+    // pub const MIN_POSITIVE: Self = Self(half::f16::MIN_POSITIVE.to_f32_const());
+    pub const MIN_POSITIVE: Self = Self(cubecl_maraca::float::f16::MIN_POSITIVE_F64 as f32);
 
     /// Create a `flex32` from [`prim@f32`]
     pub const fn from_f32(val: f32) -> Self {
@@ -381,7 +382,8 @@ impl num_traits::Float for flex32 {
     }
 
     fn epsilon() -> Self {
-        Self::from_f32(half::f16::EPSILON.to_f32())
+        // Self::from_f32(half::f16::EPSILON.to_f32())
+        Self::from_f32(cubecl_maraca::float::f16::EPSILON.to_f32())
     }
 }
 

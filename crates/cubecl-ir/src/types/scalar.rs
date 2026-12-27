@@ -2,7 +2,8 @@ use alloc::string::{String, ToString};
 use core::fmt;
 
 use cubecl_common::{e2m1, e4m3, e5m2, flex32, tf32, ue8m0};
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 use pliron::{
     builtin::{
         type_interfaces::FloatTypeInterface,

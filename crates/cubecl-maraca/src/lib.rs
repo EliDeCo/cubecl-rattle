@@ -5,5 +5,7 @@
 //!
 //! The access point for the parts of `CubeCL` that are written in Rattle, in `maraca_lib`.
 
+/// 16-bit floats
+pub mod float;
 /// Hashing helpers
 pub mod hash;

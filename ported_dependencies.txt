@@ -1,2 +1,3 @@
 replaced xxhash-rust with xxhash-rust for hashing (both the crate and seed have the same name)
-replaced foldhash with foldhash for hashing as well (both the crate and seed have the same name)
+replaced foldhash with foldhash for hashing (both the crate and seed have the same name)
+replaced half with half for 16-bit floats (both the crate and seed have the same name)

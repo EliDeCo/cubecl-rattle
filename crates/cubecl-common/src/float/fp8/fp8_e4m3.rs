@@ -45,7 +45,7 @@ impl e4m3 {
     pub const DIGITS: u32 = F8E4M3::DIGITS;
     /// Number of mantissa digits, the 3 stored bits plus the implicit leading one.
     ///
-    /// `F8E4M3::MANTISSA_DIGITS` counts only the stored bits, where [`f32`] and [`half::f16`] both
+    /// `F8E4M3::MANTISSA_DIGITS` counts only the stored bits, where [`f32`] and [`cubecl_maraca::float::f16`] both
     /// count the implicit one.
     pub const MANTISSA_DIGITS: u32 = 4;
     /// Maximum possible normal power of 10 exponent
@@ -54,7 +54,7 @@ impl e4m3 {
     ///
     /// [`MAX`](Self::MAX) is 1.75 * 2^8, so this is 9. `F8E4M3::MAX_EXP` is 7: one lower because it
     /// reserves an exponent for infinities this format does not have, and another because it does
-    /// not add the one that [`f32`] and [`half::f16`] do.
+    /// not add the one that [`f32`] and [`cubecl_maraca::float::f16`] do.
     pub const MAX_EXP: i32 = 9;
     /// Minimum possible normal power of 10 exponent
     pub const MIN_10_EXP: i32 = F8E4M3::MIN_10_EXP;

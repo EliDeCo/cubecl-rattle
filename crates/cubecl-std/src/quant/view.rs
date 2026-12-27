@@ -18,7 +18,8 @@ use cubecl_core::{
     prelude::barrier::Barrier,
     unexpanded,
 };
-use half::{bf16, f16};
+// use half::{bf16, f16};
+use cubecl_maraca::float::{bf16, f16};
 
 /// The part of each read's scale the caller already knew when it built the view, held in one
 /// register rather than read per position; whatever is not known up front is read through the
