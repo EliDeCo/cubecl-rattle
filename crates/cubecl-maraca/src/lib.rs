@@ -6,7 +6,10 @@
 //! The access point for the parts of `CubeCL` that are written in Rattle, in `maraca_lib`.
 
 extern crate alloc;
+extern crate std;
 
+/// Waiting for futures, and channels between them
+pub mod r#async;
 /// 16-bit floats, and a total order for [`prim@f64`]
 pub mod float;
 /// Hashing helpers

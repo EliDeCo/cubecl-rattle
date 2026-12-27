@@ -7,7 +7,8 @@ use alloc::format;
 use alloc::string::String;
 use alloc::string::ToString;
 use cubecl_common::profile::ProfileDuration;
-use cubecl_environment::future::channel::{Receiver, Sender};
+// use cubecl_environment::future::channel::{Receiver, Sender};
+use cubecl_environment::future::channel::{UnboundedReceiver, UnboundedSender};
 use cubecl_environment::future::spawn_detached;
 
 use super::{ProfileLevel, Profiled};
@@ -28,7 +29,8 @@ pub struct ServerLogger {
     log_compile_info: bool,
     log_compile_source: bool,
     log_streaming: StreamingLogLevel,
-    log_channel: Option<Sender<LogMessage>>,
+    // log_channel: Option<Sender<LogMessage>>,
+    log_channel: Option<UnboundedSender<LogMessage>>,
     log_memory: MemoryLogLevel,
 }
 
@@ -78,7 +80,8 @@ impl Default for ServerLogger {
         let log_streaming = logger.config.streaming.logger.level;
         let log_memory = logger.config.memory.logger.level;
 
-        let (send, rec) = cubecl_environment::future::channel::unbounded();
+        // let (send, rec) = cubecl_environment::future::channel::unbounded();
+        let (send, rec) = cubecl_environment::future::channel::unbounded_channel();
 
         // Spawn the logger as a detached task.
         let async_logger = AsyncLogger {
@@ -129,7 +132,8 @@ impl ServerLogger {
             && self.log_compile_info
         {
             // Channel will never be full, don't care if it's closed.
-            let _ = channel.try_send(LogMessage::Compilation(arg.to_string()));
+            // let _ = channel.try_send(LogMessage::Compilation(arg.to_string()));
+            let _ = channel.send(LogMessage::Compilation(arg.to_string()));
         }
     }
 
@@ -143,7 +147,8 @@ impl ServerLogger {
             && cond(self.log_streaming)
         {
             // Channel will never be full, don't care if it's closed.
-            let _ = channel.try_send(LogMessage::Streaming(format()));
+            // let _ = channel.try_send(LogMessage::Streaming(format()));
+            let _ = channel.send(LogMessage::Streaming(format()));
         }
     }
 
@@ -157,7 +162,8 @@ impl ServerLogger {
             && cond(self.log_memory)
         {
             // Channel will never be full, don't care if it's closed.
-            let _ = channel.try_send(LogMessage::Memory(format()));
+            // let _ = channel.try_send(LogMessage::Memory(format()));
+            let _ = channel.send(LogMessage::Memory(format()));
         }
     }
 
@@ -179,7 +185,8 @@ impl ServerLogger {
             && matches!(self.profile_level, Some(ProfileLevel::ExecutionOnly))
         {
             // Channel will never be full, don't care if it's closed.
-            let _ = channel.try_send(LogMessage::Execution(name.to_string()));
+            // let _ = channel.try_send(LogMessage::Execution(name.to_string()));
+            let _ = channel.send(LogMessage::Execution(name.to_string()));
         }
     }
 
@@ -189,7 +196,8 @@ impl ServerLogger {
             && self.profile_level.is_some()
         {
             // Channel will never be full, don't care if it's closed.
-            let _ = channel.try_send(LogMessage::Profile(name.to_string(), duration));
+            // let _ = channel.try_send(LogMessage::Profile(name.to_string(), duration));
+            let _ = channel.send(LogMessage::Profile(name.to_string(), duration));
         }
     }
 
@@ -199,20 +207,23 @@ impl ServerLogger {
             && self.profile_level.is_some()
         {
             // Channel will never be full, don't care if it's closed.
-            let _ = channel.try_send(LogMessage::ProfileSummary);
+            // let _ = channel.try_send(LogMessage::ProfileSummary);
+            let _ = channel.send(LogMessage::ProfileSummary);
         }
     }
 }
 
 struct AsyncLogger {
-    message: Receiver<LogMessage>,
+    // message: Receiver<LogMessage>,
+    message: UnboundedReceiver<LogMessage>,
     logger: Logger,
     profiled: Profiled,
 }
 
 impl AsyncLogger {
     async fn process(mut self) {
-        while let Ok(msg) = self.message.recv().await {
+        // while let Ok(msg) = self.message.recv().await {
+        while let Some(msg) = self.message.recv().await {
             match msg {
                 LogMessage::Compilation(msg) => {
                     self.logger.log_compilation(&msg);

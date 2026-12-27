@@ -3,7 +3,7 @@ use crate::device::{
     handle::{CallError, DeviceHandleSpec, ServiceCreationError},
 };
 use core::time::Duration;
-use cubecl_environment::future::channel::oneshot;
+// use cubecl_environment::future::channel::oneshot;
 use cubecl_environment::stream::StreamId;
 // use hashbrown::{HashMap, HashSet};
 use cubecl_maraca::hashbrown::{HashMap, HashSet};
@@ -12,6 +12,7 @@ use std::{
     boxed::Box,
     cell::RefCell,
     panic::{AssertUnwindSafe, catch_unwind},
+    sync::mpsc::{SyncSender, sync_channel},
     vec::Vec,
 };
 
@@ -136,7 +137,8 @@ impl ChannelDeviceHandle {
         /// as the call holding them runs, so sending any earlier would let the
         /// caller pop that frame while a protector is still live.
         fn create_shim<R: Send, F: FnOnce() -> R + Send>(
-            slot: &mut Option<(F, oneshot::Sender<Outcome<R>>)>,
+            // slot: &mut Option<(F, oneshot::Sender<Outcome<R>>)>,
+            slot: &mut Option<(F, SyncSender<Outcome<R>>)>,
         ) -> impl FnOnce() + Send + 'static {
             // `*mut ()` so the shim is `'static`.
             struct Ptr(*mut ());
@@ -154,7 +156,8 @@ impl ChannelDeviceHandle {
                 // `Option::take` flips `*slot` to `None`, keeping drop
                 // correct if the shim ran, panicked, or was never enqueued.
                 let (task, sender) = unsafe {
-                    (*(ptr.0 as *mut Option<(F, oneshot::Sender<Outcome<R>>)>))
+                    // (*(ptr.0 as *mut Option<(F, oneshot::Sender<Outcome<R>>)>))
+                    (*(ptr.0 as *mut Option<(F, SyncSender<Outcome<R>>)>))
                         .take()
                         .unwrap_unchecked()
                 };
@@ -163,7 +166,8 @@ impl ChannelDeviceHandle {
             }
         }
 
-        let (sender, recv) = oneshot::channel();
+        // let (sender, recv) = oneshot::channel();
+        let (sender, recv) = sync_channel(1);
         let mut slot = Some((task, sender));
         // Send the erased shim to the device thread.
         self.send::<_, SEND_FLUSH>(create_shim(&mut slot))?;
@@ -366,7 +370,8 @@ impl ChannelDeviceState {
                 .clone()
         };
 
-        let (callback, recv) = oneshot::channel();
+        // let (callback, recv) = oneshot::channel();
+        let (callback, recv) = sync_channel(1);
 
         // The service initialization function.
         let initialize_service = move || {
@@ -451,7 +456,8 @@ impl DeviceRunner {
     /// Spawns a new thread, marks it with the `device_id`, and returns the
     /// client together with the thread's join handle.
     pub fn start(runner_id: RunnerId) -> RunnerEntry {
-        let (sender_init, recv_init) = oneshot::channel();
+        // let (sender_init, recv_init) = oneshot::channel();
+        let (sender_init, recv_init) = sync_channel(1);
         let (client, thread) = DeviceClient::new(runner_id, move || {
             SERVER_THREAD.with_borrow_mut(|cell| *cell = Some(runner_id));
             sender_init.send(()).unwrap();
@@ -1310,7 +1316,8 @@ mod tests {
     #[test]
     fn test_manual_flush_for_partial_buffer() {
         let handle = mock_fixture();
-        let (tx, rx) = oneshot::channel();
+        // let (tx, rx) = oneshot::channel();
+        let (tx, rx) = sync_channel(1);
 
         // Send only 1 task (buffer is not full)
         handle.submit(move |_| {

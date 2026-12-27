@@ -433,14 +433,16 @@ impl WgpuStream {
 
         for entry in staging_info.iter() {
             if let Some((staging, _binding, _size)) = entry {
-                let (sender, receiver) = cubecl_environment::future::channel::bounded(1);
+                // let (sender, receiver) = cubecl_environment::future::channel::bounded(1);
+                let (sender, receiver) = cubecl_environment::future::channel::oneshot();
                 staging
                     .buffer
                     .slice(..)
                     .map_async(wgpu::MapMode::Read, move |v| {
                         // This might fail if the channel is closed (eg. the future is dropped).
                         // This is fine, just means results aren't needed anymore.
-                        let _ = sender.try_send(v);
+                        // let _ = sender.try_send(v);
+                        let _ = sender.send(v);
                     });
 
                 callbacks.push(Some(receiver));
@@ -453,8 +455,10 @@ impl WgpuStream {
         let poison = self.poison.clone();
 
         Box::pin(async move {
-            for receiver in callbacks.iter().flatten() {
-                let mapped = receiver.recv().await;
+            // for receiver in callbacks.iter().flatten() {
+                // let mapped = receiver.recv().await;
+            for receiver in callbacks.iter_mut().flatten() {
+                let mapped = receiver.await;
                 // The device can be poisoned while the copy is in flight.
                 poison.check()?;
                 match mapped {
@@ -672,13 +676,16 @@ impl WgpuStream {
         let poison = self.poison.clone();
 
         Box::pin(async move {
-            let (sender, receiver) = cubecl_environment::future::channel::bounded::<()>(1);
+            // let (sender, receiver) = cubecl_environment::future::channel::bounded::<()>(1);
+            let (sender, receiver) = cubecl_environment::future::channel::oneshot::<()>();
             queue.on_submitted_work_done(move || {
                 // Signal that we're done.
-                let _ = sender.try_send(());
+                // let _ = sender.try_send(());
+                let _ = sender.send(());
                 core::mem::drop(poll);
             });
-            let _ = receiver.recv().await;
+            // let _ = receiver.recv().await;
+            let _ = receiver.await;
 
             poison.check()?;
 

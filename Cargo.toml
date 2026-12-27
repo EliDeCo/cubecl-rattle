@@ -42,7 +42,7 @@ derive_more = { version = "2", default-features = false, features = [
     "from",
     "into",
 ] }
-oneshot = { version = "0.2.1", default-features = false }
+# oneshot = { version = "0.2.1", default-features = false }
 tynm = { version = "0.2" }
 
 clap = { version = "4.6" }
@@ -89,7 +89,7 @@ rand = { version = "0.10.0", default-features = false, features = [
     "std_rng",
 ] } # std_rng is for no_std
 
-async-channel = { version = "2.3", default-features = false }
+# async-channel = { version = "2.3", default-features = false }
 backtrace = { version = "0.3", default-features = false }
 embassy-time = { version = "0.5", default-features = false }
 etcetera = "0.11.0"
@@ -155,11 +155,11 @@ portable-atomic = { version = "1.14", default-features = false, features = [
 portable-atomic-util = { version = "0.2.4", features = ["alloc"] }
 
 # Async
-embassy-futures = { version = "0.1.1" } # for no-std
-futures-lite = { version = "2.3.0", default-features = false }
-futures-util = { version = "0.3.32", default-features = false, features = [
-    "alloc",
-] }
+# embassy-futures = { version = "0.1.1" } # for no-std
+# futures-lite = { version = "2.3.0", default-features = false }
+# futures-util = { version = "0.3.32", default-features = false, features = [
+#     "alloc",
+# ] }
 
 # CubeCL-CPU
 libc = "^0.2.186"

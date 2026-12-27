@@ -201,7 +201,8 @@ impl Schedule<'_> {
             // concurrently, so the round's wall clock cannot be split across candidates, but the
             // wait for one candidate's own readback can.
             let (slots, profiles): (Vec<_>, Vec<_>) = pending.into_iter().unzip();
-            let resolved = futures_util::future::join_all(profiles.into_iter().map(
+            // let resolved = futures_util::future::join_all(profiles.into_iter().map(
+            let resolved = cubecl_maraca::r#async::join_all(profiles.into_iter().map(
                 |profile: ProfileDuration| async {
                     let started = Instant::now();
                     let ticks = profile.resolve().await;

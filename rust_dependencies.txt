@@ -2,7 +2,6 @@ aho-corasick v1.1.5 - Fast multiple substring searching.
 allocator-api2 v0.2.21 - Mirror of Rust's allocator API
 arrayvec v0.7.8 - A vector with fixed capacity, backed by an array (it can be stored on the stack too). Implements fixed capacity ArrayVec and ArrayString.
 ash v0.38.0+1.3.281 - Vulkan bindings for Rust
-async-channel v2.5.0 - Async multi-producer multi-consumer channel
 autocfg v1.5.1 - Automatic cfg for Rust compiler features
 awint_core v0.19.0 - Core no-std and no-alloc `awint` functionality
 awint_ext v0.19.0 - Externally allocating `awint` functionality
@@ -21,11 +20,9 @@ cfg_aliases v0.2.2 - A tiny utility to help save you a lot of effort with long w
 cfg-if v1.0.4 - A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured like an if-else chain, the first matching branch is the item that gets emitted.
 codespan-reporting v0.13.1 - Beautiful diagnostic reporting for text-based programming languages
 combine v4.6.8 - Fast parser combinators on arbitrary streams with zero-copy support.
-concurrent-queue v2.5.0 - Concurrent multi-producer multi-consumer queue
 const_fn v0.4.12 - A lightweight attribute for easy generation of const functions with conditional compilations.
 convert_case v0.10.0 - Convert strings into any case
 convert_case v0.11.0 - Convert strings into any case
-crossbeam-utils v0.8.22 - Utilities for concurrent programming
 cubecl-common v0.11.4 - Common crate for CubeCL
 cubecl-core v0.11.4 - CubeCL core create
 cubecl-environment v0.11.4 - Environment compatibility layer for CubeCL: sync primitives, futures, streams, config and persistence across std, no-std, wasm and tokio
@@ -51,20 +48,10 @@ dlib v0.5.3 - Helper macros for handling manually loading optional system librar
 document-features v0.2.12 - Extract documentation for the feature flags from comments in Cargo.toml
 downcast-rs v2.0.2 - Trait object downcasting support using only safe Rust. It supports type parameters, associated types, and type constraints.
 dyn-clone v1.0.20 - Clone trait that is dyn-compatible
-either v1.18.0 - The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
-embassy-futures v0.1.2 - no-std, no-alloc utilities for working with futures
 equivalent v1.0.2 - Traits for key comparison in maps.
-event-listener-strategy v0.5.4 - Block or poll on event_listener easily
-event-listener v5.4.2 - Notify async tasks or threads
-fastrand v2.5.0 - A simple and fast random number generator
 float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
 float8 v0.7.0 - 8-bit floating point types for Rust
 fusing v0.11.4 -
-futures-core v0.3.34 - The core traits and types in for the `futures` library.
-futures-io v0.3.34 - The `AsyncRead`, `AsyncWrite`, `AsyncSeek`, and `AsyncBufRead` traits for the futures-rs library.
-futures-lite v2.6.1 - Futures, streams, and async I/O combinators
-futures-task v0.3.34 - Tools for working with tasks.
-futures-util v0.3.34 - Common utilities and extension traits for the futures-rs library.
 gelu v0.11.4 -
 glow v0.17.0 - GL on Whatever: a set of bindings to run GL (Open GL, OpenGL ES, and WebGL) anywhere, and avoid target-specific code.
 gpu-allocator v0.28.0 - Memory allocator for GPU memory in Vulkan and DirectX 12
@@ -92,13 +79,10 @@ num-complex v0.4.6 - Complex numbers implementation for Rust
 num-traits v0.2.19 - Numeric traits for generic mathematics
 once_cell v1.21.4 - Single assignment cells and lazy values.
 once_vec v0.4.0 - Safe grow-only vector based on OnceCell
-oneshot v0.2.1 - Oneshot spsc channel with (potentially) lock-free non-blocking send, and a receiver supporting both thread blocking receive operations as well as Future based async polling.
 ordered-float v5.5.0 - Wrappers for total ordering on floats
 parking_lot_core v0.9.12 - An advanced API for creating custom synchronization primitives.
 parking_lot v0.12.5 - More compact and efficient implementations of the standard synchronization primitives.
-parking v2.2.1 - Thread parking and unparking
 paste v1.0.15 - Macros for all your token pasting needs
-pin-project-lite v0.2.17 - A lightweight version of pin-project written with declarative macros.
 pkg-config v0.3.34 - A library to run the pkg-config system tool at build time in order to be used in Cargo build scripts.
 pliron-derive v0.19.0 - Derive macros for pliron
 pliron v0.19.0 - Programming Languages Intermediate RepresentatiON
@@ -123,9 +107,7 @@ sanitize-filename v0.6.0 - A simple filename sanitizer, based on Node's sanitize
 scopeguard v1.2.0 - A RAII scope guard that will run a given closure when it goes out of scope, even if the code between panics (assuming unwinding panic). Defines the macros `defer!`, `defer_on_unwind!`, `defer_on_success!` as shorthands for guards with one of the implemented strategies.
 semver v1.0.28 - Parser and evaluator for Cargo's flavor of Semantic Versioning
 serde_core v1.0.229 - Serde traits only, with no support for derive -- use the `serde` crate instead
-serde_derive v1.0.229 - Macros 1.1 implementation of #[derive(Serialize, Deserialize)]
 serde v1.0.229 - A generic serialization/deserialization framework
-slab v0.4.12 - Pre-allocated storage for a uniform data type
 slotmap v1.1.1 - Slotmap data structure
 spin v0.12.3 - Spin-based synchronization primitives
 spirv v0.4.0+sdk-1.4.341.0 - Rust definition of SPIR-V structs and enums

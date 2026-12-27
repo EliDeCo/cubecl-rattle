@@ -6,3 +6,8 @@ replaced hashbrown with our own Rust code for hash maps and sets (temporary: mir
 replaced itertools with our own Rust code for joining text (temporary: mirrors join in Rattle's standard library, to be swapped for it later, no seed)
 replaced smallvec with our own Rust code for short lists that stay off the heap (temporary: mirrors the smallvec seed, to be swapped for it later)
 replaced num-integer with num_integer for floored remainders of integers
+replaced async-channel with our own Rust code for channels between async tasks (temporary: mirrors the rattle_async_sync seed, to be swapped for it later)
+replaced oneshot with std::sync::mpsc for blocking on an answer from the device thread (Rattle's standard library has the same one, no seed)
+replaced futures-lite with our own Rust code for blocking on a future (temporary: mirrors wait in the by77er_async_kit seed, to be swapped for it later)
+replaced embassy-futures with our own Rust code for polling a future once (temporary: mirrors Rattle's standard library, to be swapped for it later, no seed)
+replaced futures-util with our own Rust code for running a list of futures at once (temporary: extends join in the by77er_async_kit seed, which only takes two)

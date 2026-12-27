@@ -570,7 +570,8 @@ async fn resolve_bench(bench: PendingBench) -> AutotuneResult {
     // sample does. Dropping it and averaging the rest would let a candidate
     // whose window went untimed be judged on its remaining runs.
     let Some(durations) =
-        futures_util::future::join_all(profiles.into_iter().map(ProfileDuration::resolve))
+        // futures_util::future::join_all(profiles.into_iter().map(ProfileDuration::resolve))
+        cubecl_maraca::r#async::join_all(profiles.into_iter().map(ProfileDuration::resolve))
             .await
             .into_iter()
             .map(|ticks| ticks.map(|ticks| ticks.duration()))
@@ -617,7 +618,8 @@ async fn process_request<K: AutotuneKey>(
     // the profiles were all queued before any of them was polled, so awaiting them in turn would
     // charge the first benchmark for draining the whole device queue and report the rest as
     // free.
-    let resolved = futures_util::future::join_all(pending.into_iter().map(|bench| {
+    // let resolved = futures_util::future::join_all(pending.into_iter().map(|bench| {
+    let resolved = cubecl_maraca::r#async::join_all(pending.into_iter().map(|bench| {
         let index = bench.index;
         let name = bench.name.clone();
         let launch = bench.launch;

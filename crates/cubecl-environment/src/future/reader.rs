@@ -18,7 +18,8 @@ pub fn try_read_sync<F: Future<Output = T>, T>(f: F) -> Option<T> {
     {
         use core::task::Poll;
 
-        match embassy_futures::poll_once(f) {
+        // match embassy_futures::poll_once(f) {
+        match cubecl_maraca::r#async::poll_once(f) {
             Poll::Ready(output) => Some(output),
             _ => None,
         }

@@ -29,13 +29,17 @@ pub fn block_on<O>(fut: impl Future<Output = O>) -> O {
         super::reader::read_sync(fut)
     }
 
-    #[cfg(all(not(target_family = "wasm"), not(feature = "std")))]
-    {
-        embassy_futures::block_on(fut)
-    }
+    // #[cfg(all(not(target_family = "wasm"), not(feature = "std")))]
+    // {
+        // embassy_futures::block_on(fut)
+    // }
 
-    #[cfg(all(not(target_family = "wasm"), feature = "std"))]
+    // #[cfg(all(not(target_family = "wasm"), feature = "std"))]
+    // {
+        // futures_lite::future::block_on(fut)
+    // }
+    #[cfg(not(target_family = "wasm"))]
     {
-        futures_lite::future::block_on(fut)
+        cubecl_maraca::r#async::wait(fut)
     }
 }

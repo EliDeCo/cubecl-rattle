@@ -35,14 +35,14 @@ std = [
     # "rand/thread_rng",
     # "serde_json/std",
     # "ciborium/std",
-    "dep:futures-lite",
+    # "dep:futures-lite",
     "dep:parking_lot",
     # "dep:backtrace",
     # `CacheConfig` resolves a cache root whenever there is a file system,
     # independently of which persistence backend is compiled in.
     # "dep:etcetera",
-    "oneshot/std",
-    "async-channel/std",
+    # "oneshot/std",
+    # "async-channel/std",
     # "dep:toml",
 ]
 tokio = ["std", "dep:tokio"]
@@ -75,11 +75,11 @@ bytes = { workspace = true, optional = true }
 # toml = { workspace = true, optional = true }
 
 # Async
-async-channel = { workspace = true, default-features = false }
-embassy-futures = { workspace = true }
-futures-lite = { workspace = true, features = [
-    "std",
-], default-features = false, optional = true }
+# async-channel = { workspace = true, default-features = false }
+# embassy-futures = { workspace = true }
+# futures-lite = { workspace = true, features = [
+#     "std",
+# ], default-features = false, optional = true }
 
 # backtrace = { workspace = true, optional = true, features = ["std"] }
 parking_lot = { workspace = true, optional = true }
@@ -89,7 +89,7 @@ parking_lot = { workspace = true, optional = true }
 # absence (it has no `portable-atomic` option), so it is only available where
 # the target has it. Everything that uses it needs `std` or the browser anyway,
 # and neither exists on a target without CAS.
-oneshot = { workspace = true, default-features = false }
+# oneshot = { workspace = true, default-features = false }
 spin = { workspace = true, features = ["mutex", "spin_mutex"] }
 
 [target.'cfg(not(target_has_atomic = "ptr"))'.dependencies]
@@ -106,9 +106,9 @@ bytes = { workspace = true, features = ["extra-platforms"], optional = true }
 # `portable_atomic_unsafe_assume_single_core` cfg, which is what burn's no-std
 # CI passes for this target. Neither is selected here — picking one would take
 # the other away from every downstream build.
-async-channel = { workspace = true, default-features = false, features = [
-    "portable-atomic",
-] }
+# async-channel = { workspace = true, default-features = false, features = [
+#     "portable-atomic",
+# ] }
 # `fallback` provides the widths the target lacks natively (the workspace turns
 # default features off, and that is where it lives).
 portable-atomic = { workspace = true, features = ["fallback"] }

@@ -1,6 +1,5 @@
 aho-corasick v1.1.5 -> aho_corasick_rattle - The aho-corasick multiple-pattern string matcher, built with Rattle with soundness proofs.
 arrayvec v0.7.8 -> arrayvec - A vector and a string with fixed capacity, proved correct (Rust crate arrayvec rewritten in Rattle)
-async-channel v2.5.0 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
 awint_core v0.19.0 -> digits - Numbers of any size as base-2^64 digit slices, with the proved loops that calculate with them; the substrate of the num_bigint_rattle seed.
 awint_ext v0.19.0 -> num_bigint_rattle - Arbitrary-size integers in Rattle with machine-checked proofs: a port of the Rust crate num-bigint (BigUint/BigInt), tested against num-bigint 0.4.8 in 200,000 randomized cases (by jiayaoqijia, github.com/jiayaoqijia/num-bigint-rattle).
 awint v0.19.0 -> num_bigint_rattle - Arbitrary-size integers in Rattle with machine-checked proofs: a port of the Rust crate num-bigint (BigUint/BigInt), tested against num-bigint 0.4.8 in 200,000 randomized cases (by jiayaoqijia, github.com/jiayaoqijia/num-bigint-rattle).
@@ -12,15 +11,6 @@ combine v4.6.8 -> winnow - Parser combinators in Rattle with proofs
 convert_case v0.10.0 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 convert_case v0.11.0 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 cubecl-zspace v0.11.4 -> rattle_tensor_shapes - Shapes of row-major arrays (count, plane, extent math) for rattle-tensor, mirrored from upstream v0.6.0.
-either v1.18.0 -> either - The Either type, a union of two possible types, proved correct in Rattle
-embassy-futures v0.1.2 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
-event-listener v5.4.2 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
-fastrand v2.5.0 -> fastrand_rattle - A small, fast random number generator whose every number is a theorem; smol-rs fastrand rewritten in Rattle.
-futures-core v0.3.34 -> rattle_async_core - Runtime-agnostic async traits, pin combinators, and AnTT-verified task lifecycle, ring, and timer-wheel laws for Rattle.
-futures-io v0.3.34 -> rattle_async_io - Buffered async I/O (BufReader, BufWriter, read_until, read_line_bytes), stream copy helpers, and LengthDelimitedCodec.
-futures-lite v2.6.1 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
-futures-task v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
-futures-util v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
 ident_case v1.0.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 indexmap v2.14.1 -> indexmap - A hash table that keeps insertion order, proved correct in Rattle
@@ -32,7 +22,6 @@ naga v30.0.1 -> rattlegpu - wgpu validation core ported to Rattle: parser, shade
 nom v8.0.0 -> winnow - Parser combinators in Rattle with proofs
 num-traits v0.2.19 -> num_traits - Numeric traits: casts, operations, and conversions, proved
 once_cell v1.21.4 -> once_cell - once_cell in Rattle: write-once cells and lazy values with AnTT formal proofs.
-oneshot v0.2.1 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.
 ordered-float v5.5.0 -> ordered_float - ordered_float - Rattle port
 regex-automata v0.4.18 -> regex_automata - Regular expression matchers with automata-based implementation
 regex-syntax v0.8.11 -> regex_syntax - Regular expression syntax trees, proved, with the interface of the Rust crate regex-syntax
@@ -44,7 +33,6 @@ scopeguard v1.2.0 -> scopeguard - Defer cleanup until scope exit in Rattle. Hand
 semver v1.0.28 -> semver - 100% mathematically spec-verified SemVer 2.0 parser, formatter, lexicographic comparator, and Cargo-style requirement matcher (4/4 full_spec).
 serde_core v1.0.229 -> solidcore_serde - solidcore-rattle's serialisation layer: the part of serde's API that solidcore uses.
 serde v1.0.229 -> solidcore_serde - solidcore-rattle's serialisation layer: the part of serde's API that solidcore uses.
-slab v0.4.12 -> slab - Rust's slab rewritten in Rattle by jiayaoqijia (github.com/jiayaoqijia/slab-rattle): values under stable keys, with machine-checked proofs of memory safety and no unsafe code.
 slotmap v1.1.1 -> slotmap - Slot map data structure in Rattle
 strsim v0.11.1 -> strsim - String similarity metrics (Levenshtein, Hamming, Jaro-Winkler) proved correct (Rust crate strsim rewritten in Rattle)
 thiserror-impl v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.

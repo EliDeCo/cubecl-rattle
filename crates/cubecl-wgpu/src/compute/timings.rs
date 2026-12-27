@@ -493,19 +493,22 @@ impl QueryProfiler {
             // keeps the poll thread spinning on an idle queue with no map to
             // drive. A map that never completes still releases it: dropping the
             // buffer aborts the map and calls this back.
-            let (sender, rec) = cubecl_environment::future::channel::bounded(1);
+            // let (sender, rec) = cubecl_environment::future::channel::bounded(1);
+            let (sender, rec) = cubecl_environment::future::channel::oneshot();
             map_buffer
                 .slice(..)
                 .map_async(wgpu::MapMode::Read, move |v| {
                     core::mem::drop(poll_signal);
                     // This might fail if the channel is closed (eg. the future is dropped).
                     // This is fine, just means results aren't needed anymore.
-                    let _ = sender.try_send(v);
+                    // let _ = sender.try_send(v);
+                    let _ = sender.send(v);
                 });
 
             Ok(ProfileDuration::new_device_time_maybe(async move {
-                rec.recv()
-                    .await
+                // rec.recv()
+                    // .await
+                rec.await
                     .expect("Unable to receive buffer slice result.")
                     .expect("Failed to map buffer");
 
