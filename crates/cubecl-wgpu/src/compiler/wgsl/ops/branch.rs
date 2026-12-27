@@ -1,5 +1,6 @@
 use cubecl_ir::dialect::branch::*;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::r#type::Typed;
 
 use crate::compiler::wgsl::{

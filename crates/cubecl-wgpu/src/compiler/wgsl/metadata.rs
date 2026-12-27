@@ -14,7 +14,8 @@ use cubecl_ir::{
     try_cast_ty,
     types::{ArrayType, RuntimeArrayType, scalar::IndexType},
 };
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     attribute::AttrObj,
     builtin::{attributes::VecAttr, ops::FuncOp},

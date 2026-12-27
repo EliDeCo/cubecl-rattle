@@ -9,7 +9,8 @@ use crate::{
 };
 use alloc::string::ToString;
 use derive_new::new;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     alloc::vec::Vec,
     attribute::{AttrObj, AttributeDict},

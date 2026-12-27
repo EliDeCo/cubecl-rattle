@@ -8,7 +8,8 @@
 
 use alloc::string::{String, ToString};
 use core::fmt::{self, Formatter};
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 
 use cubecl_ir::{
     interfaces::{memory_slot::MemoryValue, side_effects::MemoryEffectsOp},

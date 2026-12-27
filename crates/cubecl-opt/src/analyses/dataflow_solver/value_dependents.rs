@@ -5,7 +5,8 @@ use core::fmt;
 use alloc::format;
 use cubecl_ir::prelude::{Operation, Result, Use, Value, *};
 use derive_more::{Deref, DerefMut};
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::printable::{self, Printable};
 
 use crate::{

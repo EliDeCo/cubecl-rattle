@@ -25,7 +25,6 @@ hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved
 ident_case v1.0.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 indexmap v2.14.1 -> indexmap - A hash table that keeps insertion order, proved correct in Rattle
 inflections v1.1.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
-itertools v0.15.0 -> itertools - Faithful community mirror of jiayaoqijia/itertools-rattle: iterator adaptors and methods, as in the Rust crate itertools, with proofs.
 libm v0.2.16 -> libm - The math functions of musl for programs without std, forty-two of them proved bit for bit
 log v0.4.34 -> rattle_log - Structured logging for Rattle: levels, fields, logfmt and JSON lines, redaction, no log injection
 memchr v2.8.3 -> memchr_rattle_jiayaoqijia - A Rattle port of the memchr crate providing verified byte-string searching functions.

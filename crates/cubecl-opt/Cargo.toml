@@ -37,7 +37,7 @@ downcast-rs = { workspace = true }
 # foldhash = { workspace = true }
 # hashbrown = { workspace = true }
 hi_sparse_bitset = { workspace = true }
-itertools = { workspace = true }
+# itertools = { workspace = true }
 log = { workspace = true }
 smallvec = { workspace = true }
 thiserror = { workspace = true }

@@ -1,6 +1,7 @@
 use cubecl_core::{self as cubecl, prelude::*};
 use cubecl_ir::{dialect::vector::*, interfaces::TypedExt, prelude::*};
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 
 use crate::compiler::wgsl::{
     lower::lower_unop,

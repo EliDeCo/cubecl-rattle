@@ -13,3 +13,5 @@ pub mod float;
 pub mod hash;
 /// Hash maps and sets
 pub mod hashbrown;
+/// Joining the items of an iterator into text
+pub mod itertools;

@@ -16,7 +16,6 @@ hi_sparse_bitset v0.9.0 - Hierarchical sparse bitset. Incredibly high performanc
 ident_case v1.0.1 - Utility for applying case rules to Rust identifiers.
 inflections v1.1.1 - High performance inflection transformation library for changing properties of words like the case.
 internment v0.8.6 - Easy interning of data
-itertools v0.15.0 - Extra iterator adaptors, iterator methods, free functions, and macros.
 log v0.4.34 - A lightweight logging facade for Rust
 num-complex v0.4.6 - Complex numbers implementation for Rust
 num-integer v0.1.47 - Integer traits and functions

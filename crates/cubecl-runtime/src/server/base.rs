@@ -39,7 +39,8 @@ use cubecl_maraca::hash::Foldhash;
 use cubecl_zspace::{Shape, Strides, metadata::Metadata};
 use derive_more::{Deref, DerefMut, From};
 // use foldhash::fast::FixedState;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use thiserror::Error;
 
 #[derive(Error, Clone)]

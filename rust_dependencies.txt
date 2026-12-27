@@ -73,7 +73,6 @@ ident_case v1.0.1 - Utility for applying case rules to Rust identifiers.
 indexmap v2.14.1 - A hash table with consistent order and fast iteration.
 inflections v1.1.1 - High performance inflection transformation library for changing properties of words like the case.
 internment v0.8.6 - Easy interning of data
-itertools v0.15.0 - Extra iterator adaptors, iterator methods, free functions, and macros.
 khronos-egl v6.0.0 - Rust bindings for EGL
 libc v0.2.189 - Raw FFI bindings to platform libraries like libc.
 libloading v0.8.9 - Bindings around the platform's dynamic library loading primitives with greatly improved memory safety.

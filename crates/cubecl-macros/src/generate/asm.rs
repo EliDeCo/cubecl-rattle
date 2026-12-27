@@ -1,4 +1,4 @@
-use itertools::Itertools;
+// use itertools::Itertools;
 use proc_macro2::TokenStream;
 use quote::{ToTokens, quote};
 
@@ -89,7 +89,8 @@ impl AsmArgs {
         let registers = self.registers();
         let num_out = self.out_registers().count();
 
-        let mut formats = self.formats.iter().map(|it| match &it.format {
+        // let mut formats = self.formats.iter().map(|it| match &it.format {
+        let formats = self.formats.iter().map(|it| match &it.format {
             FormatString::Lit(lit_str) => lit_str.value(),
             FormatString::Macro(_) => unreachable!(),
         });
@@ -99,7 +100,8 @@ impl AsmArgs {
         let mut out_idx = 0;
         let mut in_idx = num_out;
 
-        let fmt_str = formats.join("\n");
+        // let fmt_str = formats.join("\n");
+        let fmt_str = formats.collect::<Vec<_>>().join("\n");
         let mut fmt_args = vec![];
 
         for reg in registers {

@@ -20,7 +20,8 @@ use cubecl_ir::{
 };
 use derive_more::From;
 use derive_new::new;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     basic_block::BasicBlock,
     graph::{

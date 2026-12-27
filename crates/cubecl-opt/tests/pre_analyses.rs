@@ -10,7 +10,8 @@ use cubecl_opt::analyses::dataflow_solver::{
     pre::{AnticipatedExpressions, AvailableExpressions, Computes, compute_lcm_analyses},
 };
 use expect_test::expect;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     graph::HasLabel,
     init_env_logger_for_tests,

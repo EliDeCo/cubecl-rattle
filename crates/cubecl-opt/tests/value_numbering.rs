@@ -11,7 +11,8 @@ use cubecl_opt::analyses::dataflow_solver::{
     value_numbering::{ValueClassAnalysis, ValueNumberLattice, ValueNumberingAnalysis},
 };
 use expect_test::expect;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     common_traits::Named, init_env_logger_for_tests, irfmt::parsers::spaced,
     operation::verify_operation, parsable::parse_from_str, printable::Printable, result::ExpectOk,

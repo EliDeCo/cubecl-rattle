@@ -6,7 +6,8 @@
 //! All terminators are reused from `branch`.
 
 use cubecl_macros_internal::NamedRewrite;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     attribute::AttrObj,
     basic_block::BasicBlock,

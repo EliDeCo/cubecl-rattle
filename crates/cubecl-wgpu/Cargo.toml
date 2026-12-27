@@ -77,7 +77,7 @@ cubecl-opt = { path = "../cubecl-opt", version = "0.11.4", default-features = fa
 cubecl-server = { path = "../cubecl-server", version = "0.11.4", default-features = false }
 derive_more = { workspace = true }
 # half = { workspace = true }
-itertools = { workspace = true }
+# itertools = { workspace = true }
 pliron = { workspace = true }
 sanitize-filename = { workspace = true, optional = true }
 thiserror = { workspace = true }

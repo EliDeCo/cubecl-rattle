@@ -5,7 +5,8 @@ use alloc::{format, string::ToString, vec::Vec};
 use cubecl_macros_internal::cube_op;
 use derive_more::{Deref, From};
 use derive_new::new;
-use itertools::Itertools;
+// use itertools::Itertools;
+use cubecl_maraca::itertools::Itertools;
 use pliron::{
     builtin::{
         attributes::IdentifierAttr,
