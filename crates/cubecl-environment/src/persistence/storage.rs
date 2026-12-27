@@ -2,7 +2,8 @@ use alloc::boxed::Box;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 
 use crate::bytes::Bytes;
 use crate::sync::{Arc, LazyLock, Mutex};

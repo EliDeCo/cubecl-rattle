@@ -2,7 +2,8 @@ use alloc::boxed::Box;
 use core::any::{Any, TypeId};
 use core::cell::{Cell, RefCell};
 use cubecl_environment::sync::reentrant::{ReentrantMutex, ReentrantMutexGuard};
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 use std::sync::Arc;
 
 use crate::device::handle::{DeviceHandleSpec, ServerUtilitiesHandle, ServiceCreationError};

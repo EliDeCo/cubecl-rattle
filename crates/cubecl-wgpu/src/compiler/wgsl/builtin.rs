@@ -15,7 +15,8 @@ use cubecl_ir::{
     types::VectorType,
 };
 use derive_more::{Display, From};
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 
 use crate::compiler::wgsl::{KernelInfo, to_wgsl::wgsl_op_with_out};
 

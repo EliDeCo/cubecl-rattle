@@ -59,7 +59,7 @@ tracing = { workspace = true, features = ["attributes"], optional = true }
 bytemuck = { workspace = true, features = ["derive"] }
 cfg-if = { workspace = true }
 # foldhash = { workspace = true }
-hashbrown = { workspace = true }
+# hashbrown = { workspace = true }
 # rand = { workspace = true }
 # serde = { workspace = true }
 # serde_bytes = { workspace = true, features = ["alloc"] }

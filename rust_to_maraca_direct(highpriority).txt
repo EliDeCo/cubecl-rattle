@@ -2,7 +2,6 @@ async-channel v2.5.0 -> rattle_async_sync - Async synchronization primitives (on
 embassy-futures v0.1.2 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 futures-lite v2.6.1 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
 futures-util v0.3.34 -> by77er_async_kit - Executor-agnostic async primitives for Rattle with wakers, threads, channels, and select
-hashbrown v0.17.1 -> hashbrown - Hash table / HashMap of the Rust crate hashbrown, in Rattle, with proofs
 hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
 ident_case v1.0.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 inflections v1.1.1 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)

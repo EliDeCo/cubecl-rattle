@@ -22,7 +22,8 @@ use alloc::sync::Arc;
 use alloc::vec::Vec;
 use core::future::Future;
 
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 use turso::transaction::TransactionBehavior;
 
 use super::{InsertSummary, Insertion, NamespaceSummary, Origin, Storage};

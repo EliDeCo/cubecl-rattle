@@ -15,7 +15,8 @@ use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::sync::Arc;
 
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 use turso::core::io::FileSyncType;
 use turso::core::{
     Buffer, Clock, Completion, File, IO, MonotonicInstant, OpenFlags, WallClockInstant,

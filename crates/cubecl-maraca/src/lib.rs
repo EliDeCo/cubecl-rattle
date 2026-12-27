@@ -5,7 +5,11 @@
 //!
 //! The access point for the parts of `CubeCL` that are written in Rattle, in `maraca_lib`.
 
+extern crate alloc;
+
 /// 16-bit floats, and a total order for [`prim@f64`]
 pub mod float;
 /// Hashing helpers
 pub mod hash;
+/// Hash maps and sets
+pub mod hashbrown;

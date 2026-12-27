@@ -63,5 +63,5 @@ spin = { workspace = true }
 thiserror = { workspace = true }
 variadics_please = { workspace = true }
 
-hashbrown = { workspace = true }
+# hashbrown = { workspace = true }
 portable-atomic = { workspace = true }

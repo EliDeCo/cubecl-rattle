@@ -5,7 +5,8 @@ use crate::device::{
 use core::time::Duration;
 use cubecl_environment::future::channel::oneshot;
 use cubecl_environment::stream::StreamId;
-use hashbrown::{HashMap, HashSet};
+// use hashbrown::{HashMap, HashSet};
+use cubecl_maraca::hashbrown::{HashMap, HashSet};
 use std::{
     any::{Any, TypeId},
     boxed::Box,

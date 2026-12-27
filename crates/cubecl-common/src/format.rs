@@ -114,7 +114,8 @@ pub fn type_name_sanitized<T>() -> String {
 #[cfg(feature = "std")]
 mod tests {
     use alloc::string::ToString;
-    use hashbrown::HashMap;
+    // use hashbrown::HashMap;
+    use cubecl_maraca::hashbrown::HashMap;
 
     use super::*;
 

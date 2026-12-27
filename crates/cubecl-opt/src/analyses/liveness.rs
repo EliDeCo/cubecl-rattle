@@ -1,4 +1,5 @@
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 
 /// Shared memory liveness analysis and allocation
 pub mod shared {

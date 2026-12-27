@@ -1,7 +1,8 @@
 use alloc::string::ToString;
 use alloc::vec::Vec;
 use core::fmt::Display;
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 // use serde::Serialize;
 // use serde::de::DeserializeOwned;
 

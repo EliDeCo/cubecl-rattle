@@ -12,7 +12,8 @@ use cubecl_ir::{
     interfaces::TypedExt,
     prelude::*,
 };
-use hashbrown::HashSet;
+// use hashbrown::HashSet;
+use cubecl_maraca::hashbrown::HashSet;
 use itertools::Itertools;
 use pliron::{
     basic_block::BasicBlock,

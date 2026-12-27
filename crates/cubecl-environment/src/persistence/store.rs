@@ -4,7 +4,8 @@ use alloc::boxed::Box;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-use hashbrown::{HashMap, HashSet};
+// use hashbrown::{HashMap, HashSet};
+use cubecl_maraca::hashbrown::{HashMap, HashSet};
 use serde::{Serialize, de::DeserializeOwned};
 
 use super::namespace::Namespace;

@@ -1,4 +1,5 @@
-use core::hash::Hasher;
+// use core::hash::Hasher;
+use core::hash::{BuildHasher, Hasher};
 
 pub use u128 as StableHash;
 
@@ -81,5 +82,18 @@ impl Hasher for Foldhash {
 
     fn write(&mut self, bytes: &[u8]) {
         self.0 = foldhash_write(self.0, bytes);
+    }
+}
+
+/// The default hasher of [`HashMap`](crate::hashbrown::HashMap) and
+/// [`HashSet`](crate::hashbrown::HashSet). It has no seed, so a key always has the same hash.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct FoldState;
+
+impl BuildHasher for FoldState {
+    type Hasher = Foldhash;
+
+    fn build_hasher(&self) -> Foldhash {
+        Foldhash::new()
     }
 }

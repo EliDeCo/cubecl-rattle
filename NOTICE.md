@@ -38,6 +38,15 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
+## Rattle's standard library
+
+The hash map and set in `crates/cubecl-maraca/src/hashbrown.rs` follow the interface of Rattle's standard
+library, whose own map derives in part from <https://github.com/rust-lang/hashbrown> and from Rust's standard library.
+
+- Rattle's standard library: Apache License 2.0, Copyright 2026 Anthropic PBC
+- hashbrown: MIT OR Apache-2.0, Copyright (c) 2016 Amanieu d'Antras
+- Rust's standard library: MIT OR Apache-2.0, Copyright (c) The Rust Project Contributors
+
 ## type_hash
 
 The IR type hashing code is derived from <https://github.com/peterjoel/type_hash>.

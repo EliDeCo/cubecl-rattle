@@ -3,6 +3,8 @@ use alloc::borrow::ToOwned;
 use core::hash::Hasher;
 // use cubecl_common::hash::{StableHash, StableHasher};
 use cubecl_maraca::hash::{StableHash, StableHasher};
+// `impl_type_hash` hashes the path as written, so the types below keep the name `hashbrown`.
+use cubecl_maraca::hashbrown;
 
 /// A hash of a type's structure
 pub trait TypeHash {

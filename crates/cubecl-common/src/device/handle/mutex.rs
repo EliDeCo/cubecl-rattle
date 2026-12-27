@@ -6,7 +6,8 @@ use alloc::boxed::Box;
 use core::any::{Any, TypeId};
 use cubecl_environment::stream::StreamId;
 use cubecl_environment::sync::{Arc, Mutex, RwLock};
-use hashbrown::HashMap;
+// use hashbrown::HashMap;
+use cubecl_maraca::hashbrown::HashMap;
 
 /// A handle to a specific device context (no-std version).
 pub struct MutexDeviceHandle {
