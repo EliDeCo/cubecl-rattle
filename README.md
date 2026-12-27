@@ -9,7 +9,7 @@
 [![Minimum Supported Rust Version](https://img.shields.io/crates/msrv/cubecl)](https://crates.io/crates/cubecl)
 [![Test Status](https://github.com/tracel-ai/cubecl/actions/workflows/ci.yml/badge.svg)](https://github.com/tracel-ai/cubecl/actions/workflows/test.yml)
 [![Documentation](https://docs.rs/cubecl/badge.svg)](https://docs.rs/cubecl)
-![license](https://shields.io/badge/license-MIT%2FApache--2.0-blue)
+![license](https://shields.io/badge/license-GPL--3.0-blue)
 <br />
 [![NVIDIA](https://img.shields.io/badge/nvidia-cuda-82b432)](https://github.com/tracel-ai/cubecl/tree/main/crates/cubecl-cuda)
 [![AMD](https://img.shields.io/badge/amd-rocm-c22b23)](https://github.com/tracel-ai/cubecl/tree/main/crates/cubecl-wgpu)
@@ -244,4 +244,7 @@ Porting algorithms is one of the most useful things you can contribute, more tha
 
 ## License
 
-CubeCL is dual licensed under either [MIT](./LICENSE-MIT) or [Apache 2.0](./LICENSE-APACHE), at your option.
+This fork as a whole is licensed under [GPL-3.0](./LICENSE), because it links Rattle libraries that are GPL-3.0-only.
+
+It is based on [CubeCL](https://github.com/tracel-ai/cubecl), whose original code is available under either [MIT](./LICENSE-MIT) or [Apache 2.0](./LICENSE-APACHE), at your option.
+See [NOTICE.md](./NOTICE.md) for other code that this repository includes or derives from.

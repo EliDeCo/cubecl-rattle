@@ -8,7 +8,9 @@ members = ["crates/*", "cubecl-book/src/getting-started", "examples/*", "xtask"]
 
 [workspace.package]
 edition = "2024"
-license = "MIT OR Apache-2.0"
+# license = "MIT OR Apache-2.0"
+# The original CubeCL code is MIT OR Apache-2.0. The Rattle seeds that this fork links are GPL-3.0-only.
+license = "GPL-3.0-only AND (MIT OR Apache-2.0)"
 readme = "README.md"
 rust-version = "1.95"
 version = "0.11.4"
