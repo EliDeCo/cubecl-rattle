@@ -2,5 +2,7 @@
 
 mod floats;
 mod hashes;
+mod integers;
 pub use floats::*;
 pub use hashes::*;
+pub use integers::*;

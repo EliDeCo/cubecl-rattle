@@ -29,6 +29,28 @@ compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc3574
 dependencies = []
 
 [[package]]
+name = "num_integer"
+version = "0.1.0"
+source = "registry+https://maraca.dev"
+checksum = "77c98b57a3a52bb499c13af15f2070998b32b73bce2403ba333dfa58596a394d"
+proved = true
+axioms = 0
+proof_holes = 0
+compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+dependencies = ["num_traits"]
+
+[[package]]
+name = "num_traits"
+version = "0.1.0"
+source = "registry+https://maraca.dev"
+checksum = "12dcdfdbb6ab749cf254e4cb4a7a0e9a0447a9922bc85c6b8f0cbf712af6d7ec"
+proved = true
+axioms = 0
+proof_holes = 0
+compiler_sha256 = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+dependencies = []
+
+[[package]]
 name = "xxhash_rust"
 version = "0.1.0"
 source = "registry+https://maraca.dev"

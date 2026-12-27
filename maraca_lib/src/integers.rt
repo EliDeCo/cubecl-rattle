@@ -1,0 +1,22 @@
+//! Integer functions, for the Rust trait in `crates/cubecl-maraca/src/integer.rs`.
+
+/// What is left of `value` after dividing by `other` and rounding down. It has the sign of `other`.
+///
+/// Temporary, until the code that uses it is in Rattle too. A panic here ends the whole program, so the caller
+/// has to rule out an `other` of 0, and the least `value` with an `other` of -1.
+#[unsafe(no_mangle)]
+pub extern "C" fn int_mod_floor(value: i64, other: i64) -> i64 {
+    num_integer::mod_floor(value, other)
+}
+
+#[test]
+pub fn test_mod_floor() {
+    // All combinations of signs.
+    assert_eq!(int_mod_floor(7, 3), 1);
+    assert_eq!(int_mod_floor(-7, 3), 2);
+    assert_eq!(int_mod_floor(7, -3), -2);
+    assert_eq!(int_mod_floor(-7, -3), -1);
+    // Nothing left, and the least value.
+    assert_eq!(int_mod_floor(6, -3), 0);
+    assert_eq!(int_mod_floor(i64::MIN, 3), 1);
+}

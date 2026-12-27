@@ -30,7 +30,6 @@ log v0.4.34 -> rattle_log - Structured logging for Rattle: levels, fields, logfm
 memchr v2.8.3 -> memchr_rattle_jiayaoqijia - A Rattle port of the memchr crate providing verified byte-string searching functions.
 naga v30.0.1 -> rattlegpu - wgpu validation core ported to Rattle: parser, shader IR, pipeline validation, and safe GPU abstractions.
 nom v8.0.0 -> winnow - Parser combinators in Rattle with proofs
-num-integer v0.1.47 -> num_integer - Integer extras: averages, divisors, and roots, proved, with the interface of the Rust crate num-integer
 num-traits v0.2.19 -> num_traits - Numeric traits: casts, operations, and conversions, proved
 once_cell v1.21.4 -> once_cell - once_cell in Rattle: write-once cells and lazy values with AnTT formal proofs.
 oneshot v0.2.1 -> rattle_async_sync - Async synchronization primitives (oneshot, bounded and unbounded mpsc, Notify, Semaphore, CancellationToken, TaskTracker) for Rattle.

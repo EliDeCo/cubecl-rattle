@@ -3,7 +3,8 @@ use core::ops::Neg;
 use cubecl_macros_internal::{const_eval, cube_op, simplify};
 // use half::{bf16, f16};
 use cubecl_maraca::float::{bf16, f16};
-use num_integer::Integer;
+// use num_integer::Integer;
+use cubecl_maraca::integer::Integer;
 use num_traits::Float;
 use pliron::{
     attribute::AttrObj,
