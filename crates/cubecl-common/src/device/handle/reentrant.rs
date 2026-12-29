@@ -1,6 +1,7 @@
 use alloc::boxed::Box;
 use core::any::{Any, TypeId};
 use core::cell::{Cell, RefCell};
+use cubecl_environment::sync::Mutex;
 use cubecl_environment::sync::reentrant::{ReentrantMutex, ReentrantMutexGuard};
 // use hashbrown::HashMap;
 use cubecl_maraca::hashbrown::HashMap;
@@ -221,7 +222,8 @@ impl Drop for Restore<'_> {
     }
 }
 
-static GLOBAL: spin::Mutex<DeviceLocator> = spin::Mutex::new(DeviceLocator { state: None });
+// static GLOBAL: spin::Mutex<DeviceLocator> = spin::Mutex::new(DeviceLocator { state: None });
+static GLOBAL: Mutex<DeviceLocator> = Mutex::new(DeviceLocator { state: None });
 
 #[derive(Default)]
 struct DeviceLocatorState {

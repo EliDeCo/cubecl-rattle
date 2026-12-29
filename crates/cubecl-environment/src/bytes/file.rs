@@ -3,7 +3,8 @@ use crate::bytes::{
     AccessError, AccessPolicy, AllocationController,
     default_controller::{MAX_ALIGN, NativeAllocationController},
 };
-use spin::Once;
+// use spin::Once;
+use crate::sync::Once;
 use std::{
     boxed::Box,
     fs::File,

@@ -59,7 +59,7 @@ derive_more = { workspace = true, features = ["from", "eq"] }
 # num-traits = { workspace = true }
 # serde = { workspace = true, optional = true, features = ["rc"] }
 # smallvec = { workspace = true }
-spin = { workspace = true }
+# spin = { workspace = true }
 # thiserror = { workspace = true }
 variadics_please = { workspace = true }
 

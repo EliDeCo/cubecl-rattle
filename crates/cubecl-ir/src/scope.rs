@@ -13,7 +13,8 @@ use cubecl_common::format::type_name_sanitized;
 // use cubecl_environment::{collections::HashMap, sync::Mutex};
 use cubecl_environment::{
     collections::HashMap,
-    sync::{AtomicUsize, Mutex},
+    // sync::{AtomicUsize, Mutex},
+    sync::{AtomicUsize, LazyLock, Mutex},
 };
 use derive_more::{Eq, PartialEq};
 use pliron::{
@@ -41,7 +42,7 @@ use pliron::{
     value::Value,
 };
 // use portable_atomic::AtomicUsize;
-use spin::LazyLock;
+// use spin::LazyLock;
 
 use crate::{
     AddressSpace, AddressType, DeviceProperties, ElemType, FastMath, TargetProperties, TypeHash,

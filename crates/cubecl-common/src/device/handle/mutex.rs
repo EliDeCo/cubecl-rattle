@@ -5,7 +5,8 @@ use crate::device::{
 use alloc::boxed::Box;
 use core::any::{Any, TypeId};
 use cubecl_environment::stream::StreamId;
-use cubecl_environment::sync::{Arc, Mutex, RwLock};
+// use cubecl_environment::sync::{Arc, Mutex, RwLock};
+use cubecl_environment::sync::{Arc, Mutex, MutexGuard, RwLock};
 // use hashbrown::HashMap;
 use cubecl_maraca::hashbrown::HashMap;
 
@@ -24,8 +25,9 @@ struct MutexDeviceState {
 
 /// The global storage for all device services.
 /// In no-std, we use a global registry protected by a Mutex.
-static DEVICE_REGISTRY: spin::Mutex<Option<HashMap<DeviceId, DeviceRegistry>>> =
-    spin::Mutex::new(None);
+// static DEVICE_REGISTRY: spin::Mutex<Option<HashMap<DeviceId, DeviceRegistry>>> =
+//     spin::Mutex::new(None);
+static DEVICE_REGISTRY: Mutex<Option<HashMap<DeviceId, DeviceRegistry>>> = Mutex::new(None);
 
 /// Maps `TypeId` to the actual Service instance.
 type DeviceRegistry = HashMap<TypeId, MutexDeviceState>;
@@ -129,17 +131,20 @@ impl DeviceHandleSpec for MutexDeviceHandle {
     }
 }
 
-static DEVICE_LOCK: spin::Mutex<Option<HashMap<DeviceId, Arc<DeviceLock>>>> =
-    spin::Mutex::new(None);
+// static DEVICE_LOCK: spin::Mutex<Option<HashMap<DeviceId, Arc<DeviceLock>>>> =
+//     spin::Mutex::new(None);
+static DEVICE_LOCK: Mutex<Option<HashMap<DeviceId, Arc<DeviceLock>>>> = Mutex::new(None);
 
 struct DeviceLock {
     lock: RwLock<Option<StreamId>>,
-    main: spin::Mutex<()>,
+    // main: spin::Mutex<()>,
+    main: Mutex<()>,
 }
 
 enum Guard<'a> {
     Reentrant,
-    Main(spin::MutexGuard<'a, ()>, &'a DeviceLock),
+    // Main(spin::MutexGuard<'a, ()>, &'a DeviceLock),
+    Main(MutexGuard<'a, ()>, &'a DeviceLock),
 }
 
 impl<'a> Drop for Guard<'a> {
@@ -200,7 +205,8 @@ impl MutexDeviceHandle {
             .or_insert_with(|| {
                 Arc::new(DeviceLock {
                     lock: RwLock::new(None),
-                    main: spin::Mutex::new(()),
+                    // main: spin::Mutex::new(()),
+                    main: Mutex::new(()),
                 })
             })
             .clone()

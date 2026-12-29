@@ -30,7 +30,8 @@ use super::{
 use alloc::boxed::Box;
 use core::mem::MaybeUninit;
 use core::ptr::NonNull;
-use spin::Once;
+// use spin::Once;
+use crate::sync::Once;
 
 /// Allocation controller backed by [`bytes::Bytes`] for zero-copy access.
 ///

@@ -25,3 +25,7 @@ dropped parking_lot, its lock was never used on Linux (no seed; browser builds s
 replaced sanitize-filename with our own Rust code for the folder names of debug output (no seed; the C++ and SPIR-V crates still list sanitize-filename)
 dropped prettyplease, #[cube(debug)] now prints the generated code unformatted (no seed)
 replaced cfg-if with Rust's built-in #[cfg] (no seed; wgpu still depends on cfg-if)
+replaced downcast-rs with Any from Rust's standard library for getting stored optimizer results back as their real type (Rattle's standard library has the same one, no seed; pliron still depends on downcast-rs)
+replaced tynm with type_name from Rust's standard library for the types in kernel names (Rattle's standard library has the same one, no seed)
+replaced internment with a global hash map for keeping one copy of each nested type (only uses what Rattle's standard library has too, no seed)
+replaced spin with the locks and one-time cells in Rust's standard library, plus a small cell of our own for loading that can fail and be tried again (only uses what Rattle's standard library has too, no seed; building without std is no longer possible; the CPU crate still lists spin, and pliron still depends on it)

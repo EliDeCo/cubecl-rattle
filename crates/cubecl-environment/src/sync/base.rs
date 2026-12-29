@@ -1,20 +1,22 @@
-#[cfg(not(feature = "std"))]
-use spin::{Mutex as MutexImported, MutexGuard, Once as OnceImported, RwLock as RwLockImported};
-#[cfg(feature = "std")]
-use std::sync::{
-    Mutex as MutexImported, MutexGuard, OnceLock as OnceImported, RwLock as RwLockImported,
-};
+// #[cfg(not(feature = "std"))]
+// use spin::{Mutex as MutexImported, MutexGuard, Once as OnceImported, RwLock as RwLockImported};
+// #[cfg(feature = "std")]
+// use std::sync::{
+//     Mutex as MutexImported, MutexGuard, OnceLock as OnceImported, RwLock as RwLockImported,
+// };
+use std::sync::{Mutex as MutexImported, OnceLock as OnceImported, RwLock as RwLockImported};
 
-#[cfg(not(feature = "std"))]
-pub use spin::{LazyLock, RwLockReadGuard, RwLockWriteGuard};
-#[cfg(feature = "std")]
-pub use std::sync::{LazyLock, RwLockReadGuard, RwLockWriteGuard};
+// #[cfg(not(feature = "std"))]
+// pub use spin::{LazyLock, RwLockReadGuard, RwLockWriteGuard};
+// #[cfg(feature = "std")]
+// pub use std::sync::{LazyLock, RwLockReadGuard, RwLockWriteGuard};
+pub use std::sync::{LazyLock, MutexGuard, RwLockReadGuard, RwLockWriteGuard};
 
-/// A spin-based one-time initialization cell, identical on every target.
-///
-/// Prefer [`SyncOnceCell`] for plain lazy initialization; use this when the
-/// fallible [`spin::Once::try_call_once`] API is needed.
-pub use spin::Once;
+// /// A spin-based one-time initialization cell, identical on every target.
+// ///
+// /// Prefer [`SyncOnceCell`] for plain lazy initialization; use this when the
+// /// fallible [`spin::Once::try_call_once`] API is needed.
+// pub use spin::Once;
 
 #[cfg(target_has_atomic = "ptr")]
 pub use alloc::sync::Arc;
@@ -37,7 +39,7 @@ pub use portable_atomic::{AtomicBool, AtomicU8, AtomicU32, AtomicUsize, Ordering
 /// This mutex will block threads waiting for the lock to become available. The
 /// mutex can also be statically initialized or created via a [`Mutex::new`]
 ///
-/// [Mutex] wrapper to make `spin::Mutex` API compatible with `std::sync::Mutex` to swap
+/// [Mutex] wrapper around `std::sync::Mutex` that ignores poisoning
 #[derive(Debug, Default)]
 pub struct Mutex<T> {
     inner: MutexImported<T>,
@@ -56,45 +58,36 @@ impl<T> Mutex<T> {
     ///
     /// Locking cannot fail, so no `Result` is returned. A poisoned lock is
     /// recovered rather than reported: a panic under a guard must not turn
-    /// every later lock into a panic, matching the unwind behavior of the spin
-    /// implementation used off-std.
+    /// every later lock into a panic.
     #[inline(always)]
     pub fn lock(&self) -> MutexGuard<'_, T> {
-        #[cfg(not(feature = "std"))]
-        {
-            self.inner.lock()
-        }
-
-        #[cfg(feature = "std")]
-        {
-            self.inner
-                .lock()
-                .unwrap_or_else(|poisoned| poisoned.into_inner())
-        }
+        // #[cfg(not(feature = "std"))]
+        // {
+        //     self.inner.lock()
+        // }
+        self.inner
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 
     /// Consumes the mutex, returning the value it protected. A poisoned lock
     /// is recovered, as in [`lock`](Self::lock).
     #[inline(always)]
     pub fn into_inner(self) -> T {
-        #[cfg(not(feature = "std"))]
-        {
-            self.inner.into_inner()
-        }
-
-        #[cfg(feature = "std")]
-        {
-            self.inner
-                .into_inner()
-                .unwrap_or_else(|poisoned| poisoned.into_inner())
-        }
+        // #[cfg(not(feature = "std"))]
+        // {
+        //     self.inner.into_inner()
+        // }
+        self.inner
+            .into_inner()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }
 
 /// A reader-writer lock which is exclusively locked for writing or shared for reading.
 /// This reader-writer lock will block threads waiting for the lock to become available.
 /// The lock can also be statically initialized or created via a [`RwLock::new`]
-/// [`RwLock`] wrapper to make `spin::RwLock` API compatible with `std::sync::RwLock` to swap
+/// [`RwLock`] wrapper around `std::sync::RwLock` that ignores poisoning
 #[derive(Debug)]
 pub struct RwLock<T> {
     inner: RwLockImported<T>,
@@ -115,16 +108,13 @@ impl<T> RwLock<T> {
     /// Poisoning is recovered, never reported; see [`Mutex::lock`].
     #[inline(always)]
     pub fn read(&self) -> RwLockReadGuard<'_, T> {
-        #[cfg(not(feature = "std"))]
-        {
-            self.inner.read()
-        }
-        #[cfg(feature = "std")]
-        {
-            self.inner
-                .read()
-                .unwrap_or_else(|poisoned| poisoned.into_inner())
-        }
+        // #[cfg(not(feature = "std"))]
+        // {
+        //     self.inner.read()
+        // }
+        self.inner
+            .read()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 
     /// Locks this rwlock with exclusive write access, blocking the current thread
@@ -133,17 +123,13 @@ impl<T> RwLock<T> {
     /// Poisoning is recovered, never reported; see [`Mutex::lock`].
     #[inline(always)]
     pub fn write(&self) -> RwLockWriteGuard<'_, T> {
-        #[cfg(not(feature = "std"))]
-        {
-            self.inner.write()
-        }
-
-        #[cfg(feature = "std")]
-        {
-            self.inner
-                .write()
-                .unwrap_or_else(|poisoned| poisoned.into_inner())
-        }
+        // #[cfg(not(feature = "std"))]
+        // {
+        //     self.inner.write()
+        // }
+        self.inner
+            .write()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
     }
 }
 
@@ -158,7 +144,7 @@ pub struct ThreadId(core::num::NonZeroU64);
 
 /// A cell that provides lazy one-time initialization that implements [Sync] and [Send].
 ///
-/// This module is a stub when no std is available to swap with [`std::sync::OnceLock`].
+/// Wraps [`std::sync::OnceLock`].
 pub struct SyncOnceCell<T>(OnceImported<T>);
 
 impl<T> Default for SyncOnceCell<T> {
@@ -177,21 +163,17 @@ impl<T> SyncOnceCell<T> {
     /// Initialize the cell with a value.
     #[inline(always)]
     pub fn initialized(value: T) -> Self {
-        #[cfg(not(feature = "std"))]
-        {
-            let cell = OnceImported::initialized(value);
-            Self(cell)
-        }
+        // #[cfg(not(feature = "std"))]
+        // {
+        //     let cell = OnceImported::initialized(value);
+        //     Self(cell)
+        // }
+        let cell = OnceImported::new();
+        // Infallible: the cell was just created, so it is empty. Ignoring
+        // the `Err` is what keeps `T: Debug` off this whole impl.
+        let _ = cell.set(value);
 
-        #[cfg(feature = "std")]
-        {
-            let cell = OnceImported::new();
-            // Infallible: the cell was just created, so it is empty. Ignoring
-            // the `Err` is what keeps `T: Debug` off this whole impl.
-            let _ = cell.set(value);
-
-            Self(cell)
-        }
+        Self(cell)
     }
 
     /// Gets the contents of the cell, initializing it with `f` if the cell
@@ -201,15 +183,71 @@ impl<T> SyncOnceCell<T> {
     where
         F: FnOnce() -> T,
     {
-        #[cfg(not(feature = "std"))]
-        {
-            self.0.call_once(f)
-        }
+        // #[cfg(not(feature = "std"))]
+        // {
+        //     self.0.call_once(f)
+        // }
+        self.0.get_or_init(f)
+    }
+}
 
-        #[cfg(feature = "std")]
-        {
-            self.0.get_or_init(f)
+/// A cell that is filled once, on first use.
+///
+/// Prefer [`SyncOnceCell`] for plain lazy initialization; use this when filling
+/// the cell can fail, and has to be tried again on the next use.
+pub struct Once<T> {
+    value: OnceImported<T>,
+    /// Held while the value is made, so that only one thread makes it.
+    filling: Mutex<()>,
+}
+
+impl<T> Default for Once<T> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl<T> Once<T> {
+    /// Creates an empty cell.
+    pub const fn new() -> Self {
+        Self {
+            value: OnceImported::new(),
+            filling: Mutex::new(()),
         }
+    }
+
+    /// The value, if the cell has been filled.
+    pub fn get(&self) -> Option<&T> {
+        self.value.get()
+    }
+
+    /// The value, for changing it, if the cell has been filled.
+    pub fn get_mut(&mut self) -> Option<&mut T> {
+        self.value.get_mut()
+    }
+
+    /// Whether the cell has been filled.
+    pub fn is_completed(&self) -> bool {
+        self.value.get().is_some()
+    }
+
+    /// The value, made with `make` if the cell is empty.
+    pub fn call_once<F: FnOnce() -> T>(&self, make: F) -> &T {
+        self.value.get_or_init(make)
+    }
+
+    /// Like [`call_once`](Self::call_once), but the cell stays empty if `make` fails.
+    pub fn try_call_once<F: FnOnce() -> Result<T, E>, E>(&self, make: F) -> Result<&T, E> {
+        if let Some(value) = self.value.get() {
+            return Ok(value);
+        }
+        let _filling = self.filling.lock();
+        // Another thread may have filled it while this one waited
+        if let Some(value) = self.value.get() {
+            return Ok(value);
+        }
+        let value = make()?;
+        Ok(self.value.get_or_init(|| value))
     }
 }
 

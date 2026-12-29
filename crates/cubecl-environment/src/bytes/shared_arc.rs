@@ -27,7 +27,8 @@ use super::{
 use crate::sync::Arc;
 use alloc::boxed::Box;
 use core::mem::MaybeUninit;
-use spin::Once;
+// use spin::Once;
+use crate::sync::Once;
 
 /// Allocation controller that shares a view into another [`Bytes`] behind an [`Arc`].
 ///

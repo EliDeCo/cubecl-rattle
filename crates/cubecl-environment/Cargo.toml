@@ -90,7 +90,7 @@ bytes = { workspace = true, optional = true }
 # the target has it. Everything that uses it needs `std` or the browser anyway,
 # and neither exists on a target without CAS.
 # oneshot = { workspace = true, default-features = false }
-spin = { workspace = true, features = ["mutex", "spin_mutex"] }
+# spin = { workspace = true, features = ["mutex", "spin_mutex"] }
 
 [target.'cfg(not(target_has_atomic = "ptr"))'.dependencies]
 # extra-platforms covers targets without native atomics.
@@ -113,11 +113,11 @@ bytes = { workspace = true, features = ["extra-platforms"], optional = true }
 # default features off, and that is where it lives).
 portable-atomic = { workspace = true, features = ["fallback"] }
 portable-atomic-util = { workspace = true }
-spin = { workspace = true, features = [
-    "mutex",
-    "spin_mutex",
-    "portable_atomic",
-] }
+# spin = { workspace = true, features = [
+#     "mutex",
+#     "spin_mutex",
+#     "portable_atomic",
+# ] }
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
 # Only ever used to resolve a cache root, which needs a file system.

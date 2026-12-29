@@ -6,6 +6,7 @@ use crate::device::{
 use core::time::Duration;
 // use cubecl_environment::future::channel::oneshot;
 use cubecl_environment::stream::StreamId;
+use cubecl_environment::sync::Mutex;
 // use hashbrown::{HashMap, HashSet};
 use cubecl_maraca::hashbrown::{HashMap, HashSet};
 use std::{
@@ -261,13 +262,15 @@ struct RunnerEntry {
     thread: std::thread::JoinHandle<()>,
 }
 
-static RUNNERS: spin::Mutex<Option<HashMap<RunnerId, RunnerEntry>>> = spin::Mutex::new(None);
+// static RUNNERS: spin::Mutex<Option<HashMap<RunnerId, RunnerEntry>>> = spin::Mutex::new(None);
+static RUNNERS: Mutex<Option<HashMap<RunnerId, RunnerEntry>>> = Mutex::new(None);
 /// Device/service map. The lock is held across the entire `init` sequence so `S::init` runs
 /// once per `(DeviceId, TypeId)` pair. This serializes channel creation across all
 /// backends.
 ///
 /// Lock order is `CHANNELS` then `RUNNERS`, never the reverse.
-static CHANNELS: spin::Mutex<Option<Registry>> = spin::Mutex::new(None);
+// static CHANNELS: spin::Mutex<Option<Registry>> = spin::Mutex::new(None);
+static CHANNELS: Mutex<Option<Registry>> = Mutex::new(None);
 
 /// The cached device/service states, plus the runners currently being wound down.
 ///

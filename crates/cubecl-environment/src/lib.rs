@@ -16,7 +16,7 @@
 //! - [`bundle`]: named environment bundles that ship pre-warmed caches.
 //! - [`records`]: what an environment remembers of how it was built.
 
-#[cfg(feature = "std")]
+// #[cfg(feature = "std")]
 extern crate std;
 
 extern crate alloc;

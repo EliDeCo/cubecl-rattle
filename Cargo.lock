@@ -659,7 +659,6 @@ dependencies = [
  "float8",
  "portable-atomic",
  "portable-atomic-util",
- "spin",
  "tempfile",
  "test-log",
 ]
@@ -768,7 +767,6 @@ dependencies = [
  "portable-atomic",
  "portable-atomic-util",
  "serial_test",
- "spin",
  "tempfile",
  "test-log",
  "tokio",
@@ -834,7 +832,6 @@ dependencies = [
  "derive_more",
  "pliron",
  "pliron-spirv",
- "spin",
  "variadics_please",
 ]
 
@@ -3503,7 +3500,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0134f9043ed38b087ac4f7d4af44c79e2c9e5094421fe3164f435ce585953b10"
 dependencies = [
  "lock_api",
- "portable-atomic",
 ]
 
 [[package]]
