@@ -1,2 +1,1 @@
 hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
-thiserror v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.

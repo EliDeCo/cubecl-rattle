@@ -30,8 +30,6 @@ serde_core v1.0.229 -> solidcore_serde - solidcore-rattle's serialisation layer:
 serde v1.0.229 -> solidcore_serde - solidcore-rattle's serialisation layer: the part of serde's API that solidcore uses.
 slotmap v1.1.1 -> slotmap - Slot map data structure in Rattle
 strsim v0.11.1 -> strsim - String similarity metrics (Levenshtein, Hamming, Jaro-Winkler) proved correct (Rust crate strsim rewritten in Rattle)
-thiserror-impl v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.
-thiserror v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.
 triple_arena v0.15.1 -> slotmap - Slot map data structure in Rattle
 unicode-ident v1.0.24 -> unicode_ident - Determines if a character can be an identifier per Unicode/XID, proved correct in Rattle
 unicode-segmentation v1.13.3 -> unicode_segmentation - Grapheme clusters, words and sentences, proved to be cut where Unicode says

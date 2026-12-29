@@ -35,7 +35,7 @@ std = [
     "cubecl-common/std",
     "cubecl-environment/std",
     # "toml",
-    "thiserror/std",
+    # "thiserror/std",
 ]
 tokio = ["cubecl-environment/tokio"]
 
@@ -74,7 +74,7 @@ pliron = { workspace = true }
 
 # foldhash = { workspace = true }
 # buildid = { workspace = true }
-thiserror = { workspace = true }
+# thiserror = { workspace = true }
 
 # futures-util = { workspace = true, default-features = false }
 

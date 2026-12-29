@@ -32,7 +32,7 @@ use pliron::{
     utils::table::{HMap, SmallSet},
     verify_err,
 };
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::{
     AddressSpace, CanMaterialize, HasSideEffects, NoSideEffects, PropagatesUniformity, Pure,
@@ -359,9 +359,17 @@ fn indexed_ptr_ty(ctx: &Context, base: &Value) -> TypeHandle {
     PointerType::get(ctx, value_ty, address_space).into()
 }
 
-#[derive(Error, Debug)]
-#[error("Register Promotion: Allocation info provided is not related to this operation")]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub struct UnrelatedAllocInfo;
+
+impl core::fmt::Display for UnrelatedAllocInfo {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.write_str("Register Promotion: Allocation info provided is not related to this operation")
+    }
+}
+
+impl core::error::Error for UnrelatedAllocInfo {}
 
 #[cube_op(name = "memory.load")]
 #[result_ty(from_inputs = ptr_value_ty)]
@@ -412,13 +420,23 @@ impl SafeMemorySlotAccessOpInterface for LoadOp {
     }
 }
 
-#[derive(Error)]
+// #[derive(Error)]
 pub enum StoreOpError {
-    #[error(
-        "[StoreOp]: Value type doesn't match the inner type of the pointer: expected {_0}, got {_1}"
-    )]
     MismatchedValueType(String, String),
 }
+
+impl core::fmt::Display for StoreOpError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::MismatchedValueType(expected, actual) => write!(
+                f,
+                "[StoreOp]: Value type doesn't match the inner type of the pointer: expected {expected}, got {actual}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for StoreOpError {}
 
 impl Debug for StoreOpError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {

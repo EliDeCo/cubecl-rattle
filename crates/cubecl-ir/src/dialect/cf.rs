@@ -25,7 +25,7 @@ use pliron::{
     printable::{Printable, indented_nl},
     verify_err,
 };
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::{
     NoMemoryEffect,
@@ -546,13 +546,25 @@ impl BranchOpInterface for SwitchOp {
     }
 }
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum SwitchOpVerifyErr {
-    #[error("SwitchOp has no or incorrect case values attribute")]
     CaseValuesAttrErr,
-    #[error("SwitchOp has no or incorrect default destination")]
     DefaultDestErr,
 }
+
+impl core::fmt::Display for SwitchOpVerifyErr {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::CaseValuesAttrErr => {
+                f.write_str("SwitchOp has no or incorrect case values attribute")
+            }
+            Self::DefaultDestErr => f.write_str("SwitchOp has no or incorrect default destination"),
+        }
+    }
+}
+
+impl core::error::Error for SwitchOpVerifyErr {}
 
 impl Verify for SwitchOp {
     fn verify(&self, ctx: &Context) -> Result<()> {

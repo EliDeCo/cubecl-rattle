@@ -2,14 +2,14 @@
 
 use alloc::string::String;
 use cubecl_environment::backtrace::BackTrace;
-use thiserror::Error;
+// use thiserror::Error;
 
 /// A fault the driver makes sticky: an illegal address, a trap, an ECC error, a
 /// device lost outright. Nothing on the device can be trusted afterwards, and
 /// every later call on it fails the same way until the process exits.
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
-#[error("{reason}\nBacktrace:\n{backtrace}")]
 pub struct DevicePoison {
     /// The driver call that reported it.
     pub reason: String,
@@ -17,6 +17,15 @@ pub struct DevicePoison {
     // #[cfg_attr(serializable, serde(skip))]
     pub backtrace: BackTrace,
 }
+
+impl core::fmt::Display for DevicePoison {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        let Self { reason, backtrace } = self;
+        write!(f, "{reason}\nBacktrace:\n{backtrace}")
+    }
+}
+
+impl core::error::Error for DevicePoison {}
 
 impl DevicePoison {
     /// The fault, with the backtrace captured here.

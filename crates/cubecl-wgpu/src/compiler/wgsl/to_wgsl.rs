@@ -1,7 +1,7 @@
 use core::cell::Ref;
 
 use cubecl_ir::{prelude::*, verify_attr_succ};
-use thiserror::Error;
+// use thiserror::Error;
 
 #[op_interface]
 pub trait OpToWgsl {
@@ -72,13 +72,23 @@ pub(crate) fn closure_inference_hack<T, R>(
     func(val, ctx)
 }
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum CompileError {
-    #[error("Encountered unsupported type `{0}`")]
     UnsupportedType(String),
-    #[error("Encountered unsupported operation `{0}`")]
     UnsupportedOp(String),
 }
+
+impl core::fmt::Display for CompileError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::UnsupportedType(ty) => write!(f, "Encountered unsupported type `{ty}`"),
+            Self::UnsupportedOp(op) => write!(f, "Encountered unsupported operation `{op}`"),
+        }
+    }
+}
+
+impl core::error::Error for CompileError {}
 
 pub type Result<T> = core::result::Result<T, CompileError>;
 

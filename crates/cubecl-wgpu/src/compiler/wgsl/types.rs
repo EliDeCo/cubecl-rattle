@@ -14,7 +14,7 @@ use pliron::{
     builtin::types::IntegerType, identifier::Identifier, input_err_noloc, operation::Operation,
     result::Result, r#type::type_cast,
 };
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::compiler::wgsl::to_wgsl::{TypeExtWgsl, TypeToWgsl};
 
@@ -56,12 +56,22 @@ impl TypeToWgsl for IntegerType {
 /// byte, which is the byte order of the unpacked vector in memory.
 const FP8_LANES_PER_WORD: usize = 4;
 
-#[derive(Debug, Error)]
-#[error(
-    "fp8 on WGSL is packed {FP8_LANES_PER_WORD} lanes to a u32, a {0} has no representation: use \
-     vectors of {FP8_LANES_PER_WORD}, 8 or 16 lanes"
-)]
+// #[derive(Debug, Error)]
+#[derive(Debug)]
 pub struct Fp8Unsupported(String);
+
+impl core::fmt::Display for Fp8Unsupported {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        write!(
+            f,
+            "fp8 on WGSL is packed {FP8_LANES_PER_WORD} lanes to a u32, a {0} has no representation: use \
+             vectors of {FP8_LANES_PER_WORD}, 8 or 16 lanes",
+            self.0
+        )
+    }
+}
+
+impl core::error::Error for Fp8Unsupported {}
 
 /// Rejects every fp8 value WGSL cannot lay out, before any pass runs on it. Both the cast
 /// lowering and the type printer below would otherwise hit the same rule with a panic, which the

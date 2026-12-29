@@ -10,7 +10,7 @@ use pliron::{
     utils::table::{HMap, SmallSet},
     verify_err,
 };
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::{
     CanMaterialize, PropagatesUniformity, Pure,
@@ -119,17 +119,29 @@ fn composite_extract_type(ctx: &Context, aggregate: &Value, field: &IndexAttr) -
     aggregate_ty.type_at_index(ctx, &index_attr(field.0))
 }
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum CompositeConstructError {
-    #[error(
-        "[CompositeConstructOp]: Output composite size doesn't match parameter count: Expected {_0} parameters, got {_1}"
-    )]
     ParameterCountMismatch(usize, usize),
-    #[error(
-        "[CompositeConstructOp]: Output field type doesn't match parameter type: Expected {_0}, got {_1}"
-    )]
     ParameterTypeMismatch(String, String),
 }
+
+impl core::fmt::Display for CompositeConstructError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::ParameterCountMismatch(expected, actual) => write!(
+                f,
+                "[CompositeConstructOp]: Output composite size doesn't match parameter count: Expected {expected} parameters, got {actual}"
+            ),
+            Self::ParameterTypeMismatch(expected, actual) => write!(
+                f,
+                "[CompositeConstructOp]: Output field type doesn't match parameter type: Expected {expected}, got {actual}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for CompositeConstructError {}
 
 #[op_interface_impl]
 impl AliasingOp for CompositeExtractOp {
@@ -178,15 +190,29 @@ impl Verify for CompositeConstructOp {
     }
 }
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum CompositeOpError {
-    #[error("[CompositeOp]: Index is out of range: index is {_0} but composite size is {_1}.")]
     IndexOutOfRange(usize, usize),
-    #[error(
-        "[CompositeOp]: Field type doesn't match the inner type of the composite: expected {_0}, got {_1}"
-    )]
     MismatchedFieldType(String, String),
 }
+
+impl core::fmt::Display for CompositeOpError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::IndexOutOfRange(index, size) => write!(
+                f,
+                "[CompositeOp]: Index is out of range: index is {index} but composite size is {size}."
+            ),
+            Self::MismatchedFieldType(expected, actual) => write!(
+                f,
+                "[CompositeOp]: Field type doesn't match the inner type of the composite: expected {expected}, got {actual}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for CompositeOpError {}
 
 impl Verify for CompositeExtractOp {
     fn verify(&self, ctx: &Context) -> Result<()> {

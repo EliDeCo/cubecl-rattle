@@ -60,7 +60,7 @@ num-complex = { workspace = true }
 # serde = { workspace = true, optional = true, features = ["rc"] }
 # smallvec = { workspace = true }
 spin = { workspace = true }
-thiserror = { workspace = true }
+# thiserror = { workspace = true }
 variadics_please = { workspace = true }
 
 # hashbrown = { workspace = true }

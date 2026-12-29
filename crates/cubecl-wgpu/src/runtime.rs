@@ -296,23 +296,21 @@ fn adapter_device_ids(adapters: Vec<wgpu::AdapterInfo>) -> Vec<DeviceId> {
 }
 
 /// A recoverable failure while acquiring or registering a wgpu runtime.
-#[derive(Debug, thiserror::Error)]
+// #[derive(Debug, thiserror::Error)]
+#[derive(Debug)]
 #[non_exhaustive]
 pub enum WgpuInitError {
     /// Options, environment defaults, or supplied setup handles are invalid.
-    #[error("Invalid wgpu configuration: {message}")]
     InvalidConfiguration {
         /// The invalid configuration and why it was rejected.
         message: String,
     },
     /// The requested API is not compiled for this platform.
-    #[error("Graphics API {api:?} is unavailable in this build")]
     UnsupportedGraphicsApi {
         /// The requested API.
         api: WgpuBackend,
     },
     /// No adapter matches the requested selector.
-    #[error("No adapter available for {device:?}: {message}")]
     AdapterUnavailable {
         /// The requested selector, including its graphics API.
         device: WgpuDevice,
@@ -320,18 +318,40 @@ pub enum WgpuInitError {
         message: String,
     },
     /// The adapter refused to create a device.
-    #[error("Unable to request a wgpu device: {message}")]
     RequestDevice {
         /// Details from the graphics API.
         message: String,
     },
     /// A runtime could not be registered.
-    #[error("Unable to register wgpu runtime: {message}")]
     Registration {
         /// Registration failure details.
         message: String,
     },
 }
+
+impl core::fmt::Display for WgpuInitError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::InvalidConfiguration { message } => {
+                write!(f, "Invalid wgpu configuration: {message}")
+            }
+            Self::UnsupportedGraphicsApi { api } => {
+                write!(f, "Graphics API {api:?} is unavailable in this build")
+            }
+            Self::AdapterUnavailable { device, message } => {
+                write!(f, "No adapter available for {device:?}: {message}")
+            }
+            Self::RequestDevice { message } => {
+                write!(f, "Unable to request a wgpu device: {message}")
+            }
+            Self::Registration { message } => {
+                write!(f, "Unable to register wgpu runtime: {message}")
+            }
+        }
+    }
+}
+
+impl core::error::Error for WgpuInitError {}
 
 /// The values that control how a WGPU Runtime will perform its calculations.
 pub struct RuntimeOptions {

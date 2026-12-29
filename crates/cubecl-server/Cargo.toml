@@ -26,7 +26,8 @@ default = [
 exclusive-memory-only = ["cubecl-runtime/exclusive-memory-only"]
 # persistence = ["std", "cubecl-runtime/persistence"]
 profile-tracy = ["cubecl-runtime/profile-tracy", "dep:tracy-client"]
-std = ["cubecl-runtime/std", "cubecl-common/std", "cubecl-environment/std", "thiserror/std"]
+# std = ["cubecl-runtime/std", "cubecl-common/std", "cubecl-environment/std", "thiserror/std"]
+std = ["cubecl-runtime/std", "cubecl-common/std", "cubecl-environment/std"]
 storage-bytes = []
 tokio = ["cubecl-runtime/tokio"]
 
@@ -61,7 +62,7 @@ pliron = { workspace = true }
 
 # foldhash = { workspace = true }
 # buildid = { workspace = true }
-thiserror = { workspace = true }
+# thiserror = { workspace = true }
 
 # futures-util = { workspace = true, default-features = false }
 

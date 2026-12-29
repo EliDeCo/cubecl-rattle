@@ -2,16 +2,14 @@ use crate::kernel::KernelDefinition;
 use crate::poison::DevicePoison;
 use alloc::string::{String, ToString};
 use cubecl_environment::backtrace::BackTrace;
-use thiserror::Error;
+// use thiserror::Error;
 
 /// JIT compilation error.
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum CompilationError {
     /// An instruction isn't supported.
-    #[error(
-        "An unsupported instruction caused the compilation to fail\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
-    )]
     UnsupportedInstruction {
         /// The caused of the error.
         reason: String,
@@ -21,9 +19,6 @@ pub enum CompilationError {
     },
 
     /// A generic compilation error.
-    #[error(
-        "An error caused the compilation to fail\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
-    )]
     Generic {
         /// The error context.
         reason: String,
@@ -33,13 +28,9 @@ pub enum CompilationError {
     },
     /// The device was poisoned before the compiled kernel could be loaded onto
     /// it. See [`ServerError::DevicePoisoned`](crate::server::ServerError::DevicePoisoned).
-    #[error("The device is poisoned, the kernel could not be loaded\nCaused by:\n  {0}")]
-    DevicePoisoned(#[from] DevicePoison),
+    DevicePoisoned(DevicePoison),
 
     /// A generic compilation error.
-    #[error(
-        "A validation error caused the compilation to fail\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
-    )]
     Validation {
         /// The error context.
         reason: String,
@@ -49,9 +40,6 @@ pub enum CompilationError {
     },
     /// The kernel's own code panicked while it expanded, an assertion in it included: a defect
     /// in the kernel, where every other variant is a compiler turning it down.
-    #[error(
-        "Expanding the kernel `{kernel}` panicked\nCaused by:\n  {message}\nBacktrace:\n{backtrace}"
-    )]
     ExpansionPanicked {
         /// The kernel that panicked.
         kernel: String,
@@ -61,6 +49,52 @@ pub enum CompilationError {
         // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
+}
+
+impl core::fmt::Display for CompilationError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::UnsupportedInstruction { reason, backtrace } => write!(
+                f,
+                "An unsupported instruction caused the compilation to fail\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
+            ),
+            Self::Generic { reason, backtrace } => write!(
+                f,
+                "An error caused the compilation to fail\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
+            ),
+            Self::DevicePoisoned(error) => write!(
+                f,
+                "The device is poisoned, the kernel could not be loaded\nCaused by:\n  {error}"
+            ),
+            Self::Validation { reason, backtrace } => write!(
+                f,
+                "A validation error caused the compilation to fail\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
+            ),
+            Self::ExpansionPanicked {
+                kernel,
+                message,
+                backtrace,
+            } => write!(
+                f,
+                "Expanding the kernel `{kernel}` panicked\nCaused by:\n  {message}\nBacktrace:\n{backtrace}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for CompilationError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::DevicePoisoned(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<DevicePoison> for CompilationError {
+    fn from(value: DevicePoison) -> Self {
+        Self::DevicePoisoned(value)
+    }
 }
 
 impl CompilationError {

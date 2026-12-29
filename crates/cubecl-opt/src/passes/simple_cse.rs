@@ -26,7 +26,7 @@ use pliron::{
     printable::{Printable, State},
     verify_err,
 };
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::{
     analyses::{alias_analysis::default_memory_ssa, memory_ssa::MemorySSA},
@@ -73,11 +73,24 @@ impl Printable for ExpressionKey {
 type Expressions = ScopedMap<ExpressionKey, Ptr<Operation>>;
 type Rewriter = IRRewriter<DummyListener>;
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum SimpleCSEError {
-    #[error("Encountered multi-block region op {_0}. This is not supported for simple CSE.")]
     MultiBlockRegion(String),
 }
+
+impl core::fmt::Display for SimpleCSEError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::MultiBlockRegion(op) => write!(
+                f,
+                "Encountered multi-block region op {op}. This is not supported for simple CSE."
+            ),
+        }
+    }
+}
+
+impl core::error::Error for SimpleCSEError {}
 
 #[derive(Default)]
 pub struct SimpleCSEPass {

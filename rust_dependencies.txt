@@ -111,8 +111,6 @@ strsim v0.11.1 - Implementations of string similarity metrics. Includes Hamming,
 sum_things v0.11.4 -
 syn v2.0.119 - Parser for Rust source code
 syn v3.0.4 - Parser for Rust source code
-thiserror-impl v2.0.20 - Implementation detail of the `thiserror` crate
-thiserror v2.0.20 - derive(Error)
 throughput v0.11.4 -
 triple_arena v0.15.1 - Regular, Chain, Surjection, and Ordered Arenas supporting non-Clone types, deletion, and stack backing
 tynm v0.2.0 - Returns type names in shorter form.

@@ -41,16 +41,14 @@ use derive_more::{Deref, DerefMut, From};
 // use foldhash::fast::FixedState;
 // use itertools::Itertools;
 use cubecl_maraca::itertools::Itertools;
-use thiserror::Error;
+// use thiserror::Error;
 
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 /// An error during profiling.
 pub enum ProfileError {
     /// An unknown error happened during profiling
-    #[error(
-        "An unknown error happened during profiling\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
-    )]
     Unknown {
         /// The caused of the error
         reason: String,
@@ -60,7 +58,6 @@ pub enum ProfileError {
     },
 
     /// No profiling was registered
-    #[error("No profiling registered\nBacktrace:\n{backtrace}")]
     NotRegistered {
         /// The captured backtrace.
         // #[cfg_attr(serializable, serde(skip))]
@@ -75,7 +72,6 @@ pub enum ProfileError {
     /// wants a number can treat it as zero; a caller comparing candidates must
     /// not, because an absence that reads as zero is the fastest result there
     /// is and wins every comparison it enters.
-    #[error("The profiled window resolved no device timing\nBacktrace:\n{backtrace}")]
     NotMeasured {
         /// The captured backtrace.
         // #[cfg_attr(serializable, serde(skip))]
@@ -83,12 +79,58 @@ pub enum ProfileError {
     },
 
     /// A launch error happened during profiling
-    #[error("A launch error happened during profiling\nCaused by:\n  {0}")]
-    Launch(#[from] LaunchError),
+    Launch(LaunchError),
 
     /// An execution error happened during profiling
-    #[error("An execution error happened during profiling\nCaused by:\n  {0}")]
-    Server(#[from] Box<ServerError>),
+    Server(Box<ServerError>),
+}
+
+impl core::fmt::Display for ProfileError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::Unknown { reason, backtrace } => write!(
+                f,
+                "An unknown error happened during profiling\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
+            ),
+            Self::NotRegistered { backtrace } => {
+                write!(f, "No profiling registered\nBacktrace:\n{backtrace}")
+            }
+            Self::NotMeasured { backtrace } => write!(
+                f,
+                "The profiled window resolved no device timing\nBacktrace:\n{backtrace}"
+            ),
+            Self::Launch(error) => write!(
+                f,
+                "A launch error happened during profiling\nCaused by:\n  {error}"
+            ),
+            Self::Server(error) => write!(
+                f,
+                "An execution error happened during profiling\nCaused by:\n  {error}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for ProfileError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::Launch(error) => Some(error),
+            Self::Server(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<LaunchError> for ProfileError {
+    fn from(value: LaunchError) -> Self {
+        Self::Launch(value)
+    }
+}
+
+impl From<Box<ServerError>> for ProfileError {
+    fn from(value: Box<ServerError>) -> Self {
+        Self::Server(value)
+    }
 }
 
 /// A failure during a profiling window invalidates the measurement, whatever
@@ -227,17 +269,14 @@ impl ServerUtilities {
 }
 
 /// Kernel Launch Errors.
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum LaunchError {
     /// The given kernel can't be compiled.
-    #[error("A compilation error happened during launch\nCaused by:\n  {0}")]
-    CompilationError(#[from] CompilationError),
+    CompilationError(CompilationError),
 
     /// The server is out of memory.
-    #[error(
-        "An out-of-memory error happened during launch\nCaused by:\n  {reason}\nBacktrace\n{backtrace}"
-    )]
     OutOfMemory {
         /// The caused of the memory error.
         reason: String,
@@ -247,18 +286,13 @@ pub enum LaunchError {
     },
 
     /// Too many resources were requested
-    #[error("Too many resources were requested during launch\n{0}")]
-    TooManyResources(#[from] ResourceLimitError),
+    TooManyResources(ResourceLimitError),
 
     /// The device is poisoned: a kernel faulted in a way the driver makes
     /// sticky (an illegal address, a trap, a hardware fault, etc.)
-    #[error("The device was poisoned during launch\nCaused by:\n  {0}")]
-    DevicePoisoned(#[from] DevicePoison),
+    DevicePoisoned(DevicePoison),
 
     /// Unknown launch error.
-    #[error(
-        "An unknown error happened during launch\nCaused by:\n  {reason}\nBacktrace\n{backtrace}"
-    )]
     Unknown {
         /// The caused of the unknown error.
         reason: String,
@@ -268,14 +302,68 @@ pub enum LaunchError {
     },
 }
 
+impl core::fmt::Display for LaunchError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::CompilationError(error) => write!(
+                f,
+                "A compilation error happened during launch\nCaused by:\n  {error}"
+            ),
+            Self::OutOfMemory { reason, backtrace } => write!(
+                f,
+                "An out-of-memory error happened during launch\nCaused by:\n  {reason}\nBacktrace\n{backtrace}"
+            ),
+            Self::TooManyResources(error) => write!(
+                f,
+                "Too many resources were requested during launch\n{error}"
+            ),
+            Self::DevicePoisoned(error) => write!(
+                f,
+                "The device was poisoned during launch\nCaused by:\n  {error}"
+            ),
+            Self::Unknown { reason, backtrace } => write!(
+                f,
+                "An unknown error happened during launch\nCaused by:\n  {reason}\nBacktrace\n{backtrace}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for LaunchError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::CompilationError(error) => Some(error),
+            Self::TooManyResources(error) => Some(error),
+            Self::DevicePoisoned(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<CompilationError> for LaunchError {
+    fn from(value: CompilationError) -> Self {
+        Self::CompilationError(value)
+    }
+}
+
+impl From<ResourceLimitError> for LaunchError {
+    fn from(value: ResourceLimitError) -> Self {
+        Self::TooManyResources(value)
+    }
+}
+
+impl From<DevicePoison> for LaunchError {
+    fn from(value: DevicePoison) -> Self {
+        Self::DevicePoisoned(value)
+    }
+}
+
 /// Resource limit errors.
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum ResourceLimitError {
     /// Shared memory exceeds maximum
-    #[error(
-        "Too much shared memory requested.\nRequested {requested} bytes, maximum {max} bytes available.\nBacktrace\n{backtrace}"
-    )]
     SharedMemory {
         /// Value requested
         requested: usize,
@@ -286,9 +374,6 @@ pub enum ResourceLimitError {
         backtrace: BackTrace,
     },
     /// Total units exceeds maximum
-    #[error(
-        "Total unit count exceeds maximum.\nRequested {requested} units, max units is {max}.\nBacktrace\n{backtrace}"
-    )]
     Units {
         /// Requested value
         requested: u32,
@@ -299,9 +384,6 @@ pub enum ResourceLimitError {
         backtrace: BackTrace,
     },
     /// `CubeDim` exceeds maximum
-    #[error(
-        "Cube dim exceeds maximum bounds.\nRequested {requested:?}, max is {max:?}.\nBacktrace\n{backtrace}"
-    )]
     CubeDim {
         /// Requested value
         requested: (u32, u32, u32),
@@ -312,6 +394,39 @@ pub enum ResourceLimitError {
         backtrace: BackTrace,
     },
 }
+
+impl core::fmt::Display for ResourceLimitError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::SharedMemory {
+                requested,
+                max,
+                backtrace,
+            } => write!(
+                f,
+                "Too much shared memory requested.\nRequested {requested} bytes, maximum {max} bytes available.\nBacktrace\n{backtrace}"
+            ),
+            Self::Units {
+                requested,
+                max,
+                backtrace,
+            } => write!(
+                f,
+                "Total unit count exceeds maximum.\nRequested {requested} units, max units is {max}.\nBacktrace\n{backtrace}"
+            ),
+            Self::CubeDim {
+                requested,
+                max,
+                backtrace,
+            } => write!(
+                f,
+                "Cube dim exceeds maximum bounds.\nRequested {requested:?}, max is {max:?}.\nBacktrace\n{backtrace}"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for ResourceLimitError {}
 
 impl LaunchError {
     /// Whether the device that emitted the error is poisoned.
@@ -374,13 +489,11 @@ impl Display for Collective {
 }
 
 /// Error that can happen asynchronously while executing registered kernels.
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum ServerError {
     /// A runtime validation error
-    #[error(
-        "A validation error happened during execution\nCaused by:\n  {message}\nBacktrace:\n{backtrace}"
-    )]
     Validation {
         /// The details of the validation error.
         message: String,
@@ -390,7 +503,6 @@ pub enum ServerError {
     },
 
     /// A generic runtime error.
-    #[error("An error happened during execution\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}")]
     Generic {
         /// The details of the generic error.
         reason: String,
@@ -402,9 +514,6 @@ pub enum ServerError {
     /// The runtime has no transport between its devices, so the collective was
     /// not run. Its own variant rather than a `Generic` reason, so a caller can
     /// tell a runtime that cannot do this apart from a collective that failed.
-    #[error(
-        "{operation} needs a transport between devices, and this runtime has none\nBacktrace:\n{backtrace}"
-    )]
     NoDeviceTransport {
         /// The collective that was asked for.
         operation: Collective,
@@ -415,7 +524,6 @@ pub enum ServerError {
 
     /// A handle from one service was handed to a client of another: memory
     /// coordinates mean nothing there, so nothing was run.
-    #[error("A handle of {handle} was used on {client}\nBacktrace:\n{backtrace}")]
     ForeignHandle {
         /// The service whose memory the handle addresses.
         handle: String,
@@ -429,7 +537,6 @@ pub enum ServerError {
     /// A caller named a server type the client does not reach. The client is
     /// erased over its server, so the type it is asked for is checked against
     /// the one it was built from, and nothing was run.
-    #[error("The client reaches {client}, not a {requested}\nBacktrace:\n{backtrace}")]
     ServiceMismatch {
         /// The service the client reaches.
         client: String,
@@ -442,16 +549,13 @@ pub enum ServerError {
 
     /// The device is poisoned: a kernel faulted in a way the driver makes
     /// sticky (an illegal address, a trap, a hardware fault, etc.)
-    #[error("The device is poisoned\nCaused by:\n  {0}")]
-    DevicePoisoned(#[from] DevicePoison),
+    DevicePoisoned(DevicePoison),
 
     /// A launch error happened
-    #[error("A launch error happened\nCaused by:\n  {0}")]
-    Launch(#[from] LaunchError),
+    Launch(LaunchError),
 
     /// An IO error happened
-    #[error("An IO error happened\nCaused by:\n  {0}")]
-    Io(#[from] IoError),
+    Io(IoError),
 
     /// The work writing this buffer was torn down before it could say what
     /// went wrong: its write scope never reached the exit that names the real
@@ -462,21 +566,12 @@ pub enum ServerError {
     /// mints one and drops it again, and paying a `String` and a stack walk
     /// per launch for the message nobody normally reads is the whole reason
     /// it is a variant rather than a [`Generic`](Self::Generic).
-    #[error(
-        "The work writing this buffer was torn down before it could say what went wrong: its \
-         write scope never reached the exit that names the real failure, which a panic \
-         mid-launch explains"
-    )]
     TornDown,
 
     /// The bytes asked about were never written: the work that was going to
     /// write them failed, or was skipped downstream of a failure. `chain`
     /// walks from the buffer asked about back toward the root, newest skip
     /// first, and `root` is the failure that started it.
-    #[error(
-        "The bytes were never written (failure #{failure}, still claiming {claimed} buffer(s))\n{}Caused by:\n  {root}\nAsked at:\n{backtrace}",
-        chain.iter().map(|hop| alloc::format!("  {hop}\n")).collect::<String>()
-    )]
     Unwritten {
         /// The failure's id in the device's error store, as printed by every
         /// other read that trips over the same failure.
@@ -501,16 +596,11 @@ pub enum ServerError {
     /// skipped, which is why it carries no payload — the failure the inputs
     /// held is not the caller's to receive here, and minting a formatted
     /// message per skip would cost the loop that skips on every iteration.
-    #[error(
-        "The work was skipped: an input carried a failure, and the work's outputs claim it now \
-         — a read of one of them names the root cause"
-    )]
     Skipped,
 
     /// More than one thing went wrong at once, and the caller is owed all of
     /// them: a read naming buffers that several distinct failures claim, or a
     /// capture that was both doomed and abandoned.
-    #[error("Several failures at once\nCaused by:\n  {}", errors.iter().join("\n"))]
     Several {
         /// The failures, in the order they were found.
         errors: Vec<Self>,
@@ -518,6 +608,107 @@ pub enum ServerError {
         // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
+}
+
+impl core::fmt::Display for ServerError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::Validation { message, backtrace } => write!(
+                f,
+                "A validation error happened during execution\nCaused by:\n  {message}\nBacktrace:\n{backtrace}"
+            ),
+            Self::Generic { reason, backtrace } => write!(
+                f,
+                "An error happened during execution\nCaused by:\n  {reason}\nBacktrace:\n{backtrace}"
+            ),
+            Self::NoDeviceTransport { operation, backtrace } => write!(
+                f,
+                "{operation} needs a transport between devices, and this runtime has none\nBacktrace:\n{backtrace}"
+            ),
+            Self::ForeignHandle {
+                handle,
+                client,
+                backtrace,
+            } => write!(
+                f,
+                "A handle of {handle} was used on {client}\nBacktrace:\n{backtrace}"
+            ),
+            Self::ServiceMismatch {
+                client,
+                requested,
+                backtrace,
+            } => write!(
+                f,
+                "The client reaches {client}, not a {requested}\nBacktrace:\n{backtrace}"
+            ),
+            Self::DevicePoisoned(error) => write!(
+                f,
+                "The device is poisoned\nCaused by:\n  {error}"
+            ),
+            Self::Launch(error) => write!(
+                f,
+                "A launch error happened\nCaused by:\n  {error}"
+            ),
+            Self::Io(error) => write!(
+                f,
+                "An IO error happened\nCaused by:\n  {error}"
+            ),
+            Self::TornDown => f.write_str(
+                "The work writing this buffer was torn down before it could say what went wrong: its \
+                 write scope never reached the exit that names the real failure, which a panic \
+                 mid-launch explains",
+            ),
+            Self::Unwritten {
+                failure,
+                claimed,
+                chain,
+                root,
+                backtrace,
+            } => write!(
+                f,
+                "The bytes were never written (failure #{failure}, still claiming {claimed} buffer(s))\n{}Caused by:\n  {root}\nAsked at:\n{backtrace}",
+                chain.iter().map(|hop| alloc::format!("  {hop}\n")).collect::<String>()
+            ),
+            Self::Skipped => f.write_str(
+                "The work was skipped: an input carried a failure, and the work's outputs claim it now \
+                 — a read of one of them names the root cause",
+            ),
+            Self::Several { errors, .. } => write!(
+                f,
+                "Several failures at once\nCaused by:\n  {}",
+                errors.iter().join("\n")
+            ),
+        }
+    }
+}
+
+impl core::error::Error for ServerError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::DevicePoisoned(error) => Some(error),
+            Self::Launch(error) => Some(error),
+            Self::Io(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<DevicePoison> for ServerError {
+    fn from(value: DevicePoison) -> Self {
+        Self::DevicePoisoned(value)
+    }
+}
+
+impl From<LaunchError> for ServerError {
+    fn from(value: LaunchError) -> Self {
+        Self::Launch(value)
+    }
+}
+
+impl From<IoError> for ServerError {
+    fn from(value: IoError) -> Self {
+        Self::Io(value)
+    }
 }
 
 impl Debug for ServerError {
@@ -1179,11 +1370,11 @@ impl From<String> for Reason {
 
 /// Error returned from `create`/`read`/`write` functions. Due to async execution not all errors
 /// are able to be caught, so some IO errors will still panic.
-#[derive(Error, Clone)]
+// #[derive(Error, Clone)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum IoError {
     /// Buffer size exceeds the max available
-    #[error("can't allocate buffer of size: {size}\n{backtrace}")]
     BufferTooBig {
         /// The size of the buffer in bytes.
         size: u64,
@@ -1201,7 +1392,6 @@ pub enum IoError {
     /// reasonable response, which is why a storage backend must not report a
     /// driver out-of-memory as `BufferTooBig`: that tells every caller the
     /// allocation is hopeless when it is merely untimely.
-    #[error("out of device memory allocating {size} bytes\n{backtrace}")]
     OutOfMemory {
         /// The size of the failed allocation in bytes.
         size: u64,
@@ -1217,9 +1407,6 @@ pub enum IoError {
     /// become part of the recording, and a hardware graph holding one cannot
     /// be relaunched. The warmup before a capture is what leaves the pools
     /// holding what the recorded run asks for.
-    #[error(
-        "No room for {size} bytes in the memory held, and no page may be added (a graph capture is recording: warm up with the same workload first)\n{backtrace}"
-    )]
     PageUpdateForbidden {
         /// The size of the allocation in bytes.
         size: u64,
@@ -1234,9 +1421,6 @@ pub enum IoError {
     /// Every size a workload grew through keeps a pool until what lives on it
     /// is freed or relocated. A cleanup relocates what it can, so reclaiming
     /// and retrying is a reasonable response.
-    #[error(
-        "Can't allocate {size} bytes: every page size the memory tracks still holds live allocations\n{backtrace}"
-    )]
     PageSizesExhausted {
         /// The size of the allocation in bytes.
         size: u64,
@@ -1246,7 +1430,6 @@ pub enum IoError {
     },
 
     /// Strides aren't supported for this copy operation on this runtime
-    #[error("the provided strides are not supported for this operation\n{backtrace}")]
     UnsupportedStrides {
         /// The backtrace.
         // #[cfg_attr(serializable, serde(skip))]
@@ -1254,7 +1437,6 @@ pub enum IoError {
     },
 
     /// Memory wasn't found in the memory pool
-    #[error("couldn't find resource for that handle: {reason}\n{backtrace}")]
     NotFound {
         /// The backtrace.
         // #[cfg_attr(serializable, serde(skip))]
@@ -1269,7 +1451,6 @@ pub enum IoError {
     /// not route a binding to a slice, here the routing succeeded and the
     /// allocation the slice names is gone. A handle outliving its page, or a
     /// storage id a deallocation retired, reaches the storage this way.
-    #[error("the storage holds no allocation for that handle: {reason}\n{backtrace}")]
     StorageHandleNotFound {
         /// Which id was looked up, and in which storage.
         reason: Reason,
@@ -1287,9 +1468,6 @@ pub enum IoError {
     /// charged for. A plan whose replay hits this was measured against more
     /// device memory than the replay has — warm the tune caches first, or
     /// measure a smaller one.
-    #[error(
-        "couldn't map storage for a deferred allocation of {size} bytes\nCaused by:\n  {source}"
-    )]
     StorageMappingFailed {
         /// The size of the allocation that could not be backed, in bytes.
         size: u64,
@@ -1302,11 +1480,9 @@ pub enum IoError {
 
     /// The device is poisoned: a kernel faulted in a way the driver makes
     /// sticky (an illegal address, a trap, a hardware fault, etc.)
-    #[error("The device is poisoned: {0}")]
-    DevicePoisoned(#[from] DevicePoison),
+    DevicePoisoned(DevicePoison),
 
     /// Unknown error happened during execution
-    #[error("Unknown error happened during execution: {description}\n{backtrace}")]
     Unknown {
         /// Details of the error
         description: String,
@@ -1316,12 +1492,76 @@ pub enum IoError {
     },
 
     /// The current IO operation is not supported
-    #[error("The current IO operation is not supported\n{backtrace}")]
     UnsupportedIoOperation {
         /// The backtrace.
         // #[cfg_attr(serializable, serde(skip))]
         backtrace: BackTrace,
     },
+}
+
+impl core::fmt::Display for IoError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::BufferTooBig { size, backtrace } => {
+                write!(f, "can't allocate buffer of size: {size}\n{backtrace}")
+            }
+            Self::OutOfMemory { size, backtrace } => write!(
+                f,
+                "out of device memory allocating {size} bytes\n{backtrace}"
+            ),
+            Self::PageUpdateForbidden { size, backtrace } => write!(
+                f,
+                "No room for {size} bytes in the memory held, and no page may be added (a graph capture is recording: warm up with the same workload first)\n{backtrace}"
+            ),
+            Self::PageSizesExhausted { size, backtrace } => write!(
+                f,
+                "Can't allocate {size} bytes: every page size the memory tracks still holds live allocations\n{backtrace}"
+            ),
+            Self::UnsupportedStrides { backtrace } => write!(
+                f,
+                "the provided strides are not supported for this operation\n{backtrace}"
+            ),
+            Self::NotFound { backtrace, reason } => write!(
+                f,
+                "couldn't find resource for that handle: {reason}\n{backtrace}"
+            ),
+            Self::StorageHandleNotFound { reason, backtrace } => write!(
+                f,
+                "the storage holds no allocation for that handle: {reason}\n{backtrace}"
+            ),
+            Self::StorageMappingFailed { size, source, .. } => write!(
+                f,
+                "couldn't map storage for a deferred allocation of {size} bytes\nCaused by:\n  {source}"
+            ),
+            Self::DevicePoisoned(error) => write!(f, "The device is poisoned: {error}"),
+            Self::Unknown {
+                description,
+                backtrace,
+            } => write!(
+                f,
+                "Unknown error happened during execution: {description}\n{backtrace}"
+            ),
+            Self::UnsupportedIoOperation { backtrace } => {
+                write!(f, "The current IO operation is not supported\n{backtrace}")
+            }
+        }
+    }
+}
+
+impl core::error::Error for IoError {
+    fn source(&self) -> Option<&(dyn core::error::Error + 'static)> {
+        match self {
+            Self::StorageMappingFailed { source, .. } => Some(source),
+            Self::DevicePoisoned(error) => Some(error),
+            _ => None,
+        }
+    }
+}
+
+impl From<DevicePoison> for IoError {
+    fn from(value: DevicePoison) -> Self {
+        Self::DevicePoisoned(value)
+    }
 }
 
 impl IoError {

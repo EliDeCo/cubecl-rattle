@@ -21,7 +21,6 @@ quote v1.0.47 - Quasi-quoting macro quote!(...)
 sanitize-filename v0.6.0 - A simple filename sanitizer, based on Node's sanitize-filename
 spin v0.12.3 - Spin-based synchronization primitives
 syn v3.0.4 - Parser for Rust source code
-thiserror v2.0.20 - derive(Error)
 tynm v0.2.0 - Returns type names in shorter form.
 variadics_please v2.0.0 - Implement things as if rust had variadics
 web-time v1.1.0 - Drop-in replacement for std::time for Wasm in browsers

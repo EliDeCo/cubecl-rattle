@@ -2,7 +2,7 @@ use crate::throughput::{CmmaDims, ComputeCmmaConfig};
 use alloc::{format, string::String};
 use core::time::Duration;
 use cubecl_ir::{ElemType, FloatKind};
-use thiserror::Error;
+// use thiserror::Error;
 
 /// What the probes measure, as opposed to which release ran them. Bump it when
 /// a probe changes what it reports.
@@ -137,22 +137,32 @@ impl ThroughputKey {
 }
 
 /// Why a device has no peak to report for a probe.
-#[derive(Error, Eq, PartialEq, Clone, Copy, Debug)]
+// #[derive(Error, Eq, PartialEq, Clone, Copy, Debug)]
+#[derive(Eq, PartialEq, Clone, Copy, Debug)]
 pub enum ThroughputError {
     /// The device implements no such operation.
-    #[error("unsupported")]
     Unsupported,
     /// The device's timer reported no elapsed time for any shape of the probe.
-    #[error("no timing")]
     NoTiming,
     /// The device could not allocate the buffers the probe runs over.
-    #[error("allocation failed")]
     Allocation,
     /// The probe's kernel did not run: it failed to compile or to launch, or
     /// the device faulted under it.
-    #[error("launch failed")]
     Launch,
 }
+
+impl core::fmt::Display for ThroughputError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::Unsupported => f.write_str("unsupported"),
+            Self::NoTiming => f.write_str("no timing"),
+            Self::Allocation => f.write_str("allocation failed"),
+            Self::Launch => f.write_str("launch failed"),
+        }
+    }
+}
+
+impl core::error::Error for ThroughputError {}
 
 /// Represents the throughput of a computation, including the number of operations and the duration.
 #[derive(Eq, PartialEq, Clone, Copy, Debug)]

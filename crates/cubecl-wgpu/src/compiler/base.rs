@@ -13,7 +13,7 @@ use cubecl_environment::backtrace::BackTrace;
 use cubecl_ir::DeviceProperties;
 use cubecl_server::compiler::CompilationError;
 use derive_more::derive::From;
-use thiserror::Error;
+// use thiserror::Error;
 
 #[cfg(feature = "spirv")]
 use crate::ParamsTransfer;
@@ -413,24 +413,42 @@ fn check_shared_memory(
 
 /// An explicitly selected wgpu compiler cannot serve the selected graphics backend or device.
 #[non_exhaustive]
-#[derive(Debug, Error, PartialEq, Eq)]
+// #[derive(Debug, Error, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub enum WgpuCompilerInitError {
     /// The compiler only emits shaders for a different graphics backend.
-    #[error("`{compiler}` requires the {expected:?} wgpu backend, but {actual:?} was selected")]
     BackendMismatch {
         compiler: &'static str,
         expected: wgpu::Backend,
         actual: wgpu::Backend,
     },
     /// The selected device does not meet the compiler's requirements.
-    #[error(
-        "`{compiler}` was requested explicitly, but it is unavailable on the selected {backend:?} device; use `AutoCompiler` with an automatic device to allow WGSL fallback"
-    )]
     Unavailable {
         compiler: &'static str,
         backend: wgpu::Backend,
     },
 }
+
+impl core::fmt::Display for WgpuCompilerInitError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::BackendMismatch {
+                compiler,
+                expected,
+                actual,
+            } => write!(
+                f,
+                "`{compiler}` requires the {expected:?} wgpu backend, but {actual:?} was selected"
+            ),
+            Self::Unavailable { compiler, backend } => write!(
+                f,
+                "`{compiler}` was requested explicitly, but it is unavailable on the selected {backend:?} device; use `AutoCompiler` with an automatic device to allow WGSL fallback"
+            ),
+        }
+    }
+}
+
+impl core::error::Error for WgpuCompilerInitError {}
 
 /// Extension trait implemented by every compiler usable with the `wgpu` runtime.
 ///

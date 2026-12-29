@@ -840,7 +840,6 @@ dependencies = [
  "pliron-spirv",
  "portable-atomic",
  "spin",
- "thiserror 2.0.20",
  "variadics_please",
 ]
 
@@ -949,7 +948,6 @@ dependencies = [
  "log",
  "pliron",
  "test-log",
- "thiserror 2.0.20",
 ]
 
 [[package]]
@@ -972,7 +970,6 @@ dependencies = [
  "serial_test",
  "tempfile",
  "test-log",
- "thiserror 2.0.20",
  "tracing",
  "tracy-client",
  "wasm-bindgen-futures",
@@ -999,7 +996,6 @@ dependencies = [
  "serial_test",
  "tempfile",
  "test-log",
- "thiserror 2.0.20",
  "tracing",
  "tracy-client",
 ]
@@ -1069,7 +1065,6 @@ dependencies = [
  "renderdoc",
  "sanitize-filename",
  "test-log",
- "thiserror 2.0.20",
  "tracel-ash",
  "tracing",
  "tracy-client",

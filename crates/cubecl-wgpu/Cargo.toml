@@ -80,7 +80,7 @@ derive_more = { workspace = true }
 # itertools = { workspace = true }
 pliron = { workspace = true }
 sanitize-filename = { workspace = true, optional = true }
-thiserror = { workspace = true }
+# thiserror = { workspace = true }
 tracy-client = { workspace = true, optional = true }
 
 # SPIR-V

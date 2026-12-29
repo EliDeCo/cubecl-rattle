@@ -3,7 +3,7 @@ use core::ops::RangeInclusive;
 use alloc::format;
 use cubecl_macros_internal::cube_op;
 use pliron::{derive::op_interface_impl, printable::Printable, verify_err};
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::{
     AddressSpace,
@@ -20,13 +20,29 @@ use crate::{
     },
 };
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum TmaOpError {
-    #[error("[TmaOp]: Invalid address space for {_0}. Expected {_1}, got {_2}.")]
     InvalidAddressSpace(&'static str, &'static str, AddressSpace),
-    #[error("[TmaOp]: Unsupported rank {_0}, expected rank to be in range {_1:?}.")]
     UnsupportedRank(usize, RangeInclusive<usize>),
 }
+
+impl core::fmt::Display for TmaOpError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::InvalidAddressSpace(name, expected, actual) => write!(
+                f,
+                "[TmaOp]: Invalid address space for {name}. Expected {expected}, got {actual}."
+            ),
+            Self::UnsupportedRank(rank, expected) => write!(
+                f,
+                "[TmaOp]: Unsupported rank {rank}, expected rank to be in range {expected:?}."
+            ),
+        }
+    }
+}
+
+impl core::error::Error for TmaOpError {}
 
 fn expected_barrier_ty(ctx: &Context) -> TypeHandle {
     PointerType::get(

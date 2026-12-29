@@ -13,7 +13,7 @@ use pliron::{
     value::Use,
     verify_err,
 };
-use thiserror::Error;
+// use thiserror::Error;
 
 use crate::{
     AlwaysSpeculatable, CanMaterialize, NoMemoryEffect, RecursiveMemoryEffects,
@@ -49,13 +49,27 @@ pub trait IsExitTerminator {
     }
 }
 
-#[derive(Error, Debug)]
+// #[derive(Error, Debug)]
+#[derive(Debug)]
 pub enum YieldOpVerifyErr {
-    #[error("YieldOp operand types do not match parent operation result types")]
     OperandTypeMismatch,
-    #[error("YieldOp must have a parent operation to verify against")]
     MissingParentOp,
 }
+
+impl core::fmt::Display for YieldOpVerifyErr {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            Self::OperandTypeMismatch => {
+                f.write_str("YieldOp operand types do not match parent operation result types")
+            }
+            Self::MissingParentOp => {
+                f.write_str("YieldOp must have a parent operation to verify against")
+            }
+        }
+    }
+}
+
+impl core::error::Error for YieldOpVerifyErr {}
 
 #[pliron_op(name = "branch.yield", format = "`(` operands(CharSpace(`,`)) `)`")]
 #[op_interfaces(IsTerminatorInterface, NResultsInterface<0>)]
