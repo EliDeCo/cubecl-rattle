@@ -1,7 +1,8 @@
 use alloc::boxed::Box;
 use core::ops::{Range, RangeFrom, RangeFull, RangeInclusive, RangeTo, RangeToInclusive};
 use cubecl_ir::{ExpandValue, OpInserter, dialect::branch::RangeLoopOp};
-use num_traits::NumCast;
+// use num_traits::NumCast;
+use cubecl_maraca::num_traits::NumCast;
 
 use crate as cubecl;
 use cubecl::prelude::*;

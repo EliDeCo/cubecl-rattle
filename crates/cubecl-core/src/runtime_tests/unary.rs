@@ -9,6 +9,7 @@ use core::fmt::Display;
 use crate::{self as cubecl, as_type};
 
 use cubecl::prelude::*;
+use cubecl_maraca::num_traits;
 use cubecl_runtime::server::Handle;
 
 pub(crate) fn assert_equals_approx<F: num_traits::Float + CubeElement + Display>(

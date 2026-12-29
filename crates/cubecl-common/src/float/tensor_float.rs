@@ -1,7 +1,8 @@
 use bytemuck::{Pod, Zeroable};
 use core::fmt::Display;
 use core::ops::*;
-use num_traits::{Num, NumCast, One, ParseFloatError, ToPrimitive, Zero};
+// use num_traits::{Num, NumCast, One, ParseFloatError, ToPrimitive, Zero};
+use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 
 /// A 19-bit floating point type implementing the [`tfloat32`] format.
 ///
@@ -192,11 +193,11 @@ impl NumCast for tf32 {
 }
 
 impl Num for tf32 {
-    type FromStrRadixErr = ParseFloatError;
+    // type FromStrRadixErr = ParseFloatError;
 
-    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        Ok(Self::from_f32(f32::from_str_radix(str, radix)?))
-    }
+    // fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
+    //     Ok(Self::from_f32(f32::from_str_radix(str, radix)?))
+    // }
 }
 
 impl Display for tf32 {

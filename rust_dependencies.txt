@@ -76,7 +76,6 @@ naga v30.0.1 - Shader translator and validator. Part of the wgpu project
 nom v8.0.0 - A byte-oriented, zero-copy, parser combinators library
 normalization v0.11.4 -
 num-complex v0.4.6 - Complex numbers implementation for Rust
-num-traits v0.2.19 - Numeric traits for generic mathematics
 once_cell v1.21.4 - Single assignment cells and lazy values.
 once_vec v0.4.0 - Safe grow-only vector based on OnceCell
 ordered-float v5.5.0 - Wrappers for total ordering on floats

@@ -265,7 +265,9 @@ impl ScaleDtype {
         {
             // Below the minimum normal the spacing stops halving, so the answer is a count of steps.
             // Qualified call: the inherent `f32::ceil` lives in std, and this crate builds no_std.
-            return num_traits::Float::ceil(scale / subnormals.spacing) * subnormals.spacing;
+            // return num_traits::Float::ceil(scale / subnormals.spacing) * subnormals.spacing;
+            return cubecl_maraca::num_traits::Float::ceil(scale / subnormals.spacing)
+                * subnormals.spacing;
         }
 
         f32::from_bits((scale.to_bits() + grid.round_up_bias()) & grid.truncate_mask())

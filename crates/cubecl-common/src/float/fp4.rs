@@ -5,7 +5,8 @@ use core::{
 
 use bytemuck::{Pod, Zeroable};
 use float4::F4E2M1;
-use num_traits::{NumCast, ToPrimitive};
+// use num_traits::{NumCast, ToPrimitive};
+use cubecl_maraca::num_traits::{self, NumCast, ToPrimitive};
 
 /// A 4-bit floating point type with 2 exponent bits and 1 mantissa bit.
 ///

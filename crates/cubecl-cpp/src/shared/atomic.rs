@@ -3,7 +3,8 @@ use cubecl_core::{
     ir::{dialect::atomic::*, interfaces::TypedExt, prelude::*},
     prelude::*,
 };
-use num_traits::One;
+// use num_traits::One;
+use cubecl_core::num_traits::One;
 
 use crate::{
     shared::{

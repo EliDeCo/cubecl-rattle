@@ -1,13 +1,14 @@
 use core::{
     cmp::Ordering,
     fmt::{Debug, Display},
-    num::ParseFloatError,
+    // num::ParseFloatError,
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign},
 };
 
 use bytemuck::{Pod, Zeroable};
 use float8::F8E4M3;
-use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+// use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 
 /// A 8-bit floating point type with 4 exponent bits and 3 mantissa bits.
 ///
@@ -163,15 +164,15 @@ impl One for e4m3 {
 }
 
 impl Num for e4m3 {
-    type FromStrRadixErr = ParseFloatError;
+    // type FromStrRadixErr = ParseFloatError;
 
-    fn from_str_radix(src: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        if radix != 10 {
-            return "".parse::<f32>().map(|_| unreachable!());
-        }
-        let val_f32 = src.parse::<f32>()?;
-        Ok(Self::from_f32(val_f32))
-    }
+    // fn from_str_radix(src: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
+    //     if radix != 10 {
+    //         return "".parse::<f32>().map(|_| unreachable!());
+    //     }
+    //     let val_f32 = src.parse::<f32>()?;
+    //     Ok(Self::from_f32(val_f32))
+    // }
 }
 
 impl From<F8E4M3> for e4m3 {

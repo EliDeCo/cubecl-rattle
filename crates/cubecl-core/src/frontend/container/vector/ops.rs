@@ -4,7 +4,8 @@ use core::{
 };
 use cubecl_ir::{ConstantValue, dialect::bitwise::CountOnesOp};
 use cubecl_macros::{cube, intrinsic};
-use num_traits::{NumCast, One, ToPrimitive, Zero};
+// use num_traits::{NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::num_traits::{self, NumCast, One, ToPrimitive, Zero};
 
 use crate::{
     self as cubecl,

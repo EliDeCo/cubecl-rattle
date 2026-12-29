@@ -19,7 +19,8 @@ use cubecl_core::{
     },
     prelude::*,
 };
-use num_traits::{One, Zero};
+// use num_traits::{One, Zero};
+use cubecl_core::num_traits::{One, Zero};
 
 use crate::{
     cuda::packed_ops::{PackableOp, packable},

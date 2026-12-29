@@ -8,7 +8,8 @@ use bytemuck::{Pod, Zeroable};
 use derive_more::derive::{
     Add, AddAssign, Display, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign,
 };
-use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+// use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 
 /// A floating point type with relaxed precision, minimum [`prim@f16`], max [`prim@f32`].
 ///
@@ -300,9 +301,9 @@ impl num_traits::Float for flex32 {
         flex32(self.0.min(other.0))
     }
 
-    fn abs_sub(self, other: Self) -> Self {
-        flex32((self.0 - other.0).abs())
-    }
+    // fn abs_sub(self, other: Self) -> Self {
+    //     flex32((self.0 - other.0).abs())
+    // }
 
     fn cbrt(self) -> Self {
         flex32(self.0.cbrt())
@@ -377,9 +378,9 @@ impl num_traits::Float for flex32 {
         flex32(self.0.atanh())
     }
 
-    fn integer_decode(self) -> (u64, i16, i8) {
-        self.0.integer_decode()
-    }
+    // fn integer_decode(self) -> (u64, i16, i8) {
+    //     self.0.integer_decode()
+    // }
 
     fn epsilon() -> Self {
         // Self::from_f32(half::f16::EPSILON.to_f32())
@@ -388,11 +389,11 @@ impl num_traits::Float for flex32 {
 }
 
 impl Num for flex32 {
-    type FromStrRadixErr = <f32 as Num>::FromStrRadixErr;
+    // type FromStrRadixErr = <f32 as Num>::FromStrRadixErr;
 
-    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        Ok(flex32(f32::from_str_radix(str, radix)?))
-    }
+    // fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
+    //     Ok(flex32(f32::from_str_radix(str, radix)?))
+    // }
 }
 
 impl One for flex32 {

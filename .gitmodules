@@ -1,0 +1,3 @@
+[submodule "extras/all_num_traits"]
+	path = extras/all_num_traits
+	url = https://github.com/EliDeCo/num-traits-rattle

@@ -4,7 +4,8 @@ use barrier::Barrier;
 use cubecl::prelude::*;
 use cubecl_ir::OpaqueType;
 use cubecl_runtime::runtime::Runtime;
-use num_traits::Zero;
+// use num_traits::Zero;
+use cubecl_maraca::num_traits::Zero;
 
 #[cube(launch)]
 pub fn async_memcpy_test<F: Float, N: Size>(input: &[Vector<F, N>], output: &mut [Vector<F, N>]) {

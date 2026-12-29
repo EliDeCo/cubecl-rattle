@@ -74,14 +74,16 @@ macro_rules! apfloat_type {
         impl APFloatType for $ty {
             #[allow(unused_imports)]
             fn value_to_f64(&self, val: APFloat) -> f64 {
-                num_traits::ToPrimitive::to_f64(&<$rust_num>::from_bits(
+                // num_traits::ToPrimitive::to_f64(&<$rust_num>::from_bits(
+                cubecl_maraca::num_traits::ToPrimitive::to_f64(&<$rust_num>::from_bits(
                     val.to_bits().try_into().unwrap(),
                 ))
                 .unwrap()
             }
             fn value_from_f64(&self, val: f64) -> APFloat {
                 use rustc_apfloat::Float;
-                let val: $rust_num = num_traits::NumCast::from(val).unwrap();
+                // let val: $rust_num = num_traits::NumCast::from(val).unwrap();
+                let val: $rust_num = cubecl_maraca::num_traits::NumCast::from(val).unwrap();
                 APFloat::from_ieee(IeeeFloat::<$sem>::from_bits(val.to_bits().into()))
             }
             fn value_to_string(&self, val: APFloat) -> alloc::string::String {

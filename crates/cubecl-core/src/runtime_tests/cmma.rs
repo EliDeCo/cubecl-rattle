@@ -20,7 +20,8 @@ use cubecl_ir::{
 };
 // use half::{bf16, f16};
 use cubecl_maraca::float::{bf16, f16};
-use num_traits::NumCast;
+// use num_traits::NumCast;
+use cubecl_maraca::num_traits::NumCast;
 
 #[cube(launch)]
 /// Executes Out = Lhs @ Rhs.T

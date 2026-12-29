@@ -1,13 +1,14 @@
 use core::{
     cmp::Ordering,
     fmt::{Debug, Display},
-    num::ParseFloatError,
+    // num::ParseFloatError,
     ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign},
 };
 
 use bytemuck::{Pod, Zeroable};
 use float8::F8E5M2;
-use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+// use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 
 /// A 8-bit floating point type with 5 exponent bits and 2 mantissa bits.
 ///
@@ -173,15 +174,15 @@ impl One for e5m2 {
 }
 
 impl Num for e5m2 {
-    type FromStrRadixErr = ParseFloatError;
+    // type FromStrRadixErr = ParseFloatError;
 
-    fn from_str_radix(src: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        if radix != 10 {
-            return "".parse::<f32>().map(|_| unreachable!());
-        }
-        let val_f32 = src.parse::<f32>()?;
-        Ok(Self::from_f32(val_f32))
-    }
+    // fn from_str_radix(src: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
+    //     if radix != 10 {
+    //         return "".parse::<f32>().map(|_| unreachable!());
+    //     }
+    //     let val_f32 = src.parse::<f32>()?;
+    //     Ok(Self::from_f32(val_f32))
+    // }
 }
 
 impl Neg for e5m2 {

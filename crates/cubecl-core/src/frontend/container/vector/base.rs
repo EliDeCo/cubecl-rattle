@@ -5,7 +5,8 @@ use crate::ir::Scope;
 use crate::{self as cubecl, prelude::*};
 use cubecl_ir::{ConstantValue, ExpandValue, types::VectorType};
 use cubecl_macros::{cube, intrinsic};
-use num_traits::Zero;
+// use num_traits::Zero;
+use cubecl_maraca::num_traits::Zero;
 use pliron::r#type::TypeHandle;
 
 /// A contiguous list of elements that supports auto-vectorized operations.

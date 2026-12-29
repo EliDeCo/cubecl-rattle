@@ -1,0 +1,70 @@
+//! Conversions between number types that can fail, for the Rust traits in `crates/cubecl-maraca/src/num_traits.rs`.
+//!
+//! Every export is temporary, until the code that uses these traits is in Rattle too. Whole numbers cross as an
+//! `i128`, and floats as the bits of an `f64`.
+
+/// Stands for `None`. It doesn't fit in 64 bits, and it has too many digits to come from a float.
+const NO_VALUE: i128 = i128::MAX;
+
+macro_rules! integers {
+    ($($export:ident $method:ident;)*) => {$(
+        /// The same number, or `NO_VALUE` if it doesn't fit.
+        #[unsafe(no_mangle)]
+        pub extern "C" fn $export(value: i128) -> i128 {
+            match num_traits::ToPrimitive::$method(&value) {
+                Some(result) => result as i128,
+                None => NO_VALUE,
+            }
+        }
+    )*};
+}
+
+integers! {
+    int_to_isize to_isize;
+    int_to_i8 to_i8;
+    int_to_i16 to_i16;
+    int_to_i32 to_i32;
+    int_to_i64 to_i64;
+    int_to_usize to_usize;
+    int_to_u8 to_u8;
+    int_to_u16 to_u16;
+    int_to_u32 to_u32;
+    int_to_u64 to_u64;
+}
+
+/// The number without its fraction, or `NO_VALUE` if it is a NaN or doesn't fit.
+///
+/// This is from `all_num_traits`, because the published `num_traits` has no such check for floats.
+#[unsafe(no_mangle)]
+pub extern "C" fn float_to_i128(value: u64) -> i128 {
+    let value = f64::from_bits(value);
+    match all_num_traits::ToPrimitive::to_i128(&value) {
+        Some(result) => result,
+        None => NO_VALUE,
+    }
+}
+
+#[test]
+pub fn test_int_to() {
+    // The last number that fits, and the first that doesn't.
+    assert_eq!(int_to_i8(-128), -128);
+    assert_eq!(int_to_i8(-129), NO_VALUE);
+    assert_eq!(int_to_u8(255), 255);
+    assert_eq!(int_to_u8(256), NO_VALUE);
+    assert_eq!(int_to_u8(-1), NO_VALUE);
+    assert_eq!(int_to_u64(18446744073709551615), 18446744073709551615);
+    assert_eq!(int_to_i64(9223372036854775808), NO_VALUE);
+}
+
+#[test]
+pub fn test_float_to_i128() {
+    // 127.9 and -0.9 lose their fraction.
+    assert_eq!(float_to_i128(0x405F_F999_9999_999A), 127);
+    assert_eq!(float_to_i128(0xBFEC_CCCC_CCCC_CCCD), 0);
+    // -2^127 fits, 2^127 doesn't.
+    assert_eq!(float_to_i128(0xC7E0_0000_0000_0000), i128::MIN);
+    assert_eq!(float_to_i128(0x47E0_0000_0000_0000), NO_VALUE);
+    // Infinity and NaN.
+    assert_eq!(float_to_i128(0x7FF0_0000_0000_0000), NO_VALUE);
+    assert_eq!(float_to_i128(0x7FF8_0000_0000_0000), NO_VALUE);
+}

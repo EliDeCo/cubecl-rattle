@@ -30,7 +30,8 @@ use cubecl_ir::{
     metadata::{METADATA_BASE_LEN, METADATA_EXT_LEN},
 };
 use cubecl_zspace::{Shape, Strides};
-use num_traits::NumCast;
+// use num_traits::NumCast;
+use cubecl_maraca::num_traits::NumCast;
 
 /// Builder for a serialized metadata struct
 ///

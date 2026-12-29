@@ -658,7 +658,6 @@ dependencies = [
  "float4",
  "float8",
  "log",
- "num-traits",
  "portable-atomic",
  "portable-atomic-util",
  "spin",
@@ -682,7 +681,6 @@ dependencies = [
  "derive-new",
  "derive_more",
  "log",
- "num-traits",
  "paste",
  "pliron",
  "tempfile",
@@ -706,7 +704,6 @@ dependencies = [
  "half",
  "itertools 0.15.0",
  "log",
- "num-traits",
  "paste",
  "pliron",
  "sanitize-filename",
@@ -843,7 +840,6 @@ dependencies = [
  "derive_more",
  "internment",
  "num-complex",
- "num-traits",
  "pliron",
  "pliron-spirv",
  "portable-atomic",
@@ -902,7 +898,6 @@ name = "cubecl-maraca"
 version = "0.11.4"
 dependencies = [
  "bytemuck",
- "num-traits",
 ]
 
 [[package]]
@@ -1050,7 +1045,6 @@ dependencies = [
  "cubecl-environment",
  "cubecl-maraca",
  "cubecl-runtime",
- "num-traits",
  "paste",
  "spin",
  "test-log",

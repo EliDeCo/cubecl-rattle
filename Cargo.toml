@@ -5,6 +5,8 @@
 resolver = "2"
 
 members = ["crates/*", "cubecl-book/src/getting-started", "examples/*", "xtask"]
+# Has its own small Cargo projects, which would otherwise count as part of this workspace
+exclude = ["extras"]
 
 [workspace.package]
 edition = "2024"
@@ -126,9 +128,9 @@ num-complex = { version = "0.4", default-features = false, features = [
     "bytemuck",
 ] }
 # num-integer = { version = "0.1", default-features = false }
-num-traits = { version = "0.2.19", default-features = false, features = [
-    "libm",
-] } # libm is for no_std
+# num-traits = { version = "0.2.19", default-features = false, features = [
+#     "libm",
+# ] } # libm is for no_std
 
 buildid = "1.0.5" # 1.0.5 is the min required for a fix
 bumpalo = "3"

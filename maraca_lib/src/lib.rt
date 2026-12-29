@@ -1,8 +1,10 @@
 #![targets("x86_64-linux")]
 
+mod conversions;
 mod floats;
 mod hashes;
 mod integers;
+pub use conversions::*;
 pub use floats::*;
 pub use hashes::*;
 pub use integers::*;

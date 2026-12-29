@@ -1,5 +1,6 @@
 use cubecl_ir::{ConstantValue, ElemType, ExpandValue, dialect::general::ReadScalarOp};
-use num_traits::{NumCast, One, Zero};
+// use num_traits::{NumCast, One, Zero};
+use cubecl_maraca::num_traits::{self, NumCast, One, Zero};
 
 use crate::unexpanded;
 use crate::{IntoRuntime, ScalarArgType, compute::KernelBuilder, frontend::*};

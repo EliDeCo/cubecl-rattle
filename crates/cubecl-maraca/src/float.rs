@@ -7,7 +7,8 @@ use core::{
 };
 
 use bytemuck::{Pod, Zeroable};
-use num_traits::{Float, Num, NumCast, One, ToPrimitive, Zero};
+// use num_traits::{Float, Num, NumCast, One, ToPrimitive, Zero};
+use crate::num_traits::{Float, Num, NumCast, One, ToPrimitive, Zero};
 
 // Written in Rattle: maraca_lib/src/floats.rt
 // Floats cross as their bits. The maths takes and gives the bits of an `f32`.
@@ -307,11 +308,11 @@ macro_rules! half_float {
         }
 
         impl Num for $float {
-            type FromStrRadixErr = <f32 as Num>::FromStrRadixErr;
+            // type FromStrRadixErr = <f32 as Num>::FromStrRadixErr;
 
-            fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-                Ok(Self::from_f32(<f32 as Num>::from_str_radix(str, radix)?))
-            }
+            // fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
+            //     Ok(Self::from_f32(<f32 as Num>::from_str_radix(str, radix)?))
+            // }
         }
 
         impl One for $float {
@@ -404,9 +405,9 @@ macro_rules! half_float {
                 Self::clamp(self, min, max)
             }
 
-            fn abs_sub(self, other: Self) -> Self {
-                Self::max(self - other, Self::ZERO)
-            }
+            // fn abs_sub(self, other: Self) -> Self {
+            //     Self::max(self - other, Self::ZERO)
+            // }
 
             unary! {
                 floor float_floor;
@@ -465,9 +466,9 @@ macro_rules! half_float {
                 (Float::sin(self), Float::cos(self))
             }
 
-            fn integer_decode(self) -> (u64, i16, i8) {
-                Float::integer_decode(self.to_f32())
-            }
+            // fn integer_decode(self) -> (u64, i16, i8) {
+            //     Float::integer_decode(self.to_f32())
+            // }
         }
     };
 }

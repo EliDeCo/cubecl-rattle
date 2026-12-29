@@ -14,7 +14,6 @@ inflections v1.1.1 - High performance inflection transformation library for chan
 internment v0.8.6 - Easy interning of data
 log v0.4.34 - A lightweight logging facade for Rust
 num-complex v0.4.6 - Complex numbers implementation for Rust
-num-traits v0.2.19 - Numeric traits for generic mathematics
 parking_lot v0.12.5 - More compact and efficient implementations of the standard synchronization primitives.
 paste v1.0.15 - Macros for all your token pasting needs
 pliron v0.19.0 - Programming Languages Intermediate RepresentatiON

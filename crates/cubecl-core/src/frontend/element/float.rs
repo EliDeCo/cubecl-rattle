@@ -4,6 +4,7 @@ use cubecl_ir::{
 };
 // use half::{bf16, f16};
 use cubecl_maraca::float::{bf16, f16};
+use cubecl_maraca::num_traits;
 use pliron::r#type::TypeHandle;
 
 use crate::{self as cubecl, ir::FloatKind, prelude::*};

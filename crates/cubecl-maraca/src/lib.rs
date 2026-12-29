@@ -20,5 +20,7 @@ pub mod hashbrown;
 pub mod integer;
 /// Joining the items of an iterator into text
 pub mod itertools;
+/// Traits for what number types have in common, and conversions between them
+pub mod num_traits;
 /// Lists that keep a few items in place
 pub mod smallvec;

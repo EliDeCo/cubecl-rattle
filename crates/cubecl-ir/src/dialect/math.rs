@@ -5,7 +5,8 @@ use cubecl_macros_internal::{const_eval, cube_op, simplify};
 use cubecl_maraca::float::{bf16, f16};
 // use num_integer::Integer;
 use cubecl_maraca::integer::Integer;
-use num_traits::Float;
+// use num_traits::Float;
+use cubecl_maraca::num_traits::Float;
 use pliron::{
     attribute::AttrObj,
     builtin::{attributes::IntegerAttr, types::IntegerType},

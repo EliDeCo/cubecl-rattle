@@ -20,7 +20,8 @@ use cubecl_ir::{ConstantValue, interfaces::TypedExt};
 use derive_more::derive::{Debug, Display};
 // use float_ord::FloatOrd;
 use cubecl_maraca::float::FloatOrd;
-use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+// use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 use pliron::r#type::TypeHandle;
 // use serde::Serialize;
 
@@ -1196,9 +1197,9 @@ impl<Marker: 'static> num_traits::Float for DynamicScalar<Marker> {
         DynamicScalar::new(self.val.min(other.val))
     }
 
-    fn abs_sub(self, other: Self) -> Self {
-        num_traits::Float::abs(self - other)
-    }
+    // fn abs_sub(self, other: Self) -> Self {
+    //     num_traits::Float::abs(self - other)
+    // }
 
     fn cbrt(self) -> Self {
         DynamicScalar::from_f64(self.val.as_f64().cbrt())
@@ -1273,17 +1274,17 @@ impl<Marker: 'static> num_traits::Float for DynamicScalar<Marker> {
         DynamicScalar::from_f64(self.val.as_f64().atanh())
     }
 
-    fn integer_decode(self) -> (u64, i16, i8) {
-        self.val.as_f64().integer_decode()
-    }
+    // fn integer_decode(self) -> (u64, i16, i8) {
+    //     self.val.as_f64().integer_decode()
+    // }
 }
 
 impl<Marker: 'static> Num for DynamicScalar<Marker> {
-    type FromStrRadixErr = <f32 as Num>::FromStrRadixErr;
+    // type FromStrRadixErr = <f32 as Num>::FromStrRadixErr;
 
-    fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
-        Ok(DynamicScalar::from_f64(f64::from_str_radix(str, radix)?))
-    }
+    // fn from_str_radix(str: &str, radix: u32) -> Result<Self, Self::FromStrRadixErr> {
+    //     Ok(DynamicScalar::from_f64(f64::from_str_radix(str, radix)?))
+    // }
 }
 
 impl<Marker: 'static> One for DynamicScalar<Marker> {

@@ -86,7 +86,8 @@ impl Display for ue8m0 {
 
 #[cfg(feature = "float4")]
 mod numeric {
-    use num_traits::{NumCast, ToPrimitive};
+    // use num_traits::{NumCast, ToPrimitive};
+    use cubecl_maraca::num_traits::{self, NumCast, ToPrimitive};
 
     use super::*;
     use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};

@@ -2,7 +2,8 @@ use alloc::vec;
 use core::f32::consts::PI;
 
 use cubecl_ir::{Type, cube_op, interfaces::TypedExt, prelude::*};
-use num_traits::One;
+// use num_traits::One;
+use cubecl_maraca::num_traits::One;
 
 use crate::prelude::*;
 use crate::{self as cubecl, unexpanded};

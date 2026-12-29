@@ -6,6 +6,8 @@ fn main() {
     println!("cargo::rerun-if-changed=../../link_maraca.sh");
     println!("cargo::rerun-if-changed=../../maraca_lib/src");
     println!("cargo::rerun-if-changed=../../maraca_lib/maraca.toml");
+    println!("cargo::rerun-if-changed=../../extras/all_num_traits/all_num_traits/src");
+    println!("cargo::rerun-if-changed=../../extras/all_num_traits/all_num_traits/maraca.toml");
 
     let out = env::var("OUT_DIR").unwrap();
     let status = Command::new("sh").args(["../../link_maraca.sh", &out]).status().unwrap();

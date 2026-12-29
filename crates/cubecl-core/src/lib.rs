@@ -62,7 +62,8 @@ pub use cubecl_common::*;
 pub use prelude::CubeCount;
 pub use prelude::{CubeDim, ExecutionMode};
 
-pub use num_traits;
+// pub use num_traits;
+pub use cubecl_maraca::num_traits;
 
 mod id;
 pub use id::*;

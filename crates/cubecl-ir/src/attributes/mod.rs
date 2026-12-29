@@ -4,7 +4,8 @@ use alloc::{boxed::Box, vec::Vec};
 
 use derive_more::{From, Into};
 use derive_new::new;
-use num_traits::{AsPrimitive, NumCast};
+// use num_traits::{AsPrimitive, NumCast};
+use cubecl_maraca::num_traits::{AsPrimitive, NumCast};
 use pliron::{
     builtin::{
         attr_interfaces::{MaterializableAttr, TypedAttrInterface},

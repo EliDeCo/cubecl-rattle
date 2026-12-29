@@ -5,6 +5,7 @@ use cubecl_ir::{
     pliron::{builtin::op_interfaces::OneResultInterface, value::Value},
 };
 // use serde::{Deserialize, Serialize};
+use cubecl_maraca::num_traits;
 
 use crate::{
     self as cubecl, ScalarArgType, intrinsic,

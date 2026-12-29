@@ -1,4 +1,5 @@
 use cubecl_common::{e2m1, e2m1x2, e4m3, e5m2, flex32, tf32, ue8m0};
+use cubecl_maraca::num_traits;
 
 use crate::{
     ir::{/* ComplexKind, */ ElemType, FloatKind, IntKind, UIntKind},

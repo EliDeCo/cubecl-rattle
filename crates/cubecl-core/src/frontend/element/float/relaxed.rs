@@ -1,5 +1,6 @@
 use cubecl_common::flex32;
 use cubecl_ir::{ConstantValue, FloatKind, Scope, types::scalar::FloatFlex32Type};
+use cubecl_maraca::num_traits;
 use pliron::r#type::TypeHandle;
 
 use crate::prelude::*;

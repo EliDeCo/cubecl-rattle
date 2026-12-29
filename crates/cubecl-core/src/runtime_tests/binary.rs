@@ -8,6 +8,7 @@ use cubecl_environment::sync::LazyLock;
 
 use cubecl::prelude::*;
 use cubecl_ir::EnumSet;
+use cubecl_maraca::num_traits;
 use cubecl_runtime::server::Handle;
 
 /// Set by reductions: they round twice per term against a reference `f16` cannot hold.
