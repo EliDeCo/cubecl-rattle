@@ -1,0 +1,59 @@
+//! Floats as decimal digits, for the Rust type in `crates/cubecl-maraca/src/decimal.rs`.
+//!
+//! The export is temporary, until the code that writes floats as text is in Rattle too. The digits are from
+//! Rattle's `core`, where they are proved. That module is meant for `fmt`, so a new toolchain may change it.
+
+use core::str::print_float::{Magnitude, ONES, f64_digits};
+
+/// The power of ten in the upper 64 bits, and the digits to multiply it by in the lower. `place` is that of the
+/// last digit, as `core` counts them: `ONES` is the ones, and `ONES + 1` the tenths.
+fn decimal(digits: u64, place: usize) -> u128 {
+    // A negative power wraps around, and the caller reads it as signed.
+    ((ONES.wrapping_sub(place) as u128) << 64) | (digits as u128)
+}
+
+/// The same number without the zeros at its end.
+fn without_zeros(digits: u64, place: usize) -> (u64, usize) {
+    let (mut kept, mut last) = (digits, place);
+    while last > 0 && kept % 10 == 0 {
+        kept /= 10;
+        last -= 1;
+    }
+    (kept, last)
+}
+
+/// A finite `f64`, given as its bits, rounded to this many digits. It ignores the sign, and leaves out zeros at
+/// the end. Halfway between two results, it takes the even one.
+///
+/// `core` may not give more than 17 digits, or fewer for a subnormal `f64`. Then these are the fewest that are read
+/// back as the same float.
+#[unsafe(no_mangle)]
+pub extern "C" fn float_to_decimal(value: u64, digits: usize) -> u128 {
+    let value = f64::from_bits(value);
+    let magnitude = Magnitude::of(value);
+    let place = magnitude.first_place().saturating_add(digits).saturating_sub(1);
+    let (digits, place) = match magnitude.rounded_word(place) {
+        Some(0) => (0, ONES),
+        Some(rounded) => without_zeros(rounded, place),
+        None => f64_digits(value).unwrap_or((0, ONES)),
+    };
+    decimal(digits, place)
+}
+
+#[test]
+pub fn test_float_to_decimal() {
+    // The `f32` nearest to 0.1, then -2.5, 10^10 and 0.
+    assert_eq!(float_to_decimal(0x3FB9_9999_A000_0000, 9), decimal(100000001, ONES + 9));
+    assert_eq!(float_to_decimal(0xC004_0000_0000_0000, 9), decimal(25, ONES + 1));
+    assert_eq!(float_to_decimal(0x4202_A05F_2000_0000, 9), decimal(1, ONES - 10));
+    assert_eq!(float_to_decimal(0x0000_0000_0000_0000, 9), decimal(0, ONES));
+    // 0.125 is halfway between 0.12 and 0.13. 0.9999999999 rounds up to 1.
+    assert_eq!(float_to_decimal(0x3FC0_0000_0000_0000, 2), decimal(12, ONES + 2));
+    assert_eq!(float_to_decimal(0x3FEF_FFFF_FFF2_4190, 9), decimal(1, ONES));
+    // The greatest `f64`, and the least, which gets the fewest digits.
+    assert_eq!(float_to_decimal(0x7FEF_FFFF_FFFF_FFFF, 17), decimal(17976931348623157, ONES - 292));
+    assert_eq!(float_to_decimal(0x0000_0000_0000_0001, 17), decimal(5, ONES + 324));
+    // 0.1 with more digits than `core` gives.
+    assert_eq!(float_to_decimal(0x3FB9_9999_9999_999A, 34), decimal(1, ONES + 1));
+    assert_eq!(float_to_decimal(0x3FB9_9999_9999_999A, usize::MAX), decimal(1, ONES + 1));
+}

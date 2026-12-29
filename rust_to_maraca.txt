@@ -23,7 +23,6 @@ ordered-float v5.5.0 -> ordered_float - ordered_float - Rattle port
 regex-automata v0.4.18 -> regex_automata - Regular expression matchers with automata-based implementation
 regex-syntax v0.8.11 -> regex_syntax - Regular expression syntax trees, proved, with the interface of the Rust crate regex-syntax
 regex v1.13.1 -> rattle_regex - A linear-time regular expression engine for Rattle (byte-oriented, no backtracking, no catastrophic patterns)
-rustc_apfloat v0.2.3+llvm-462a31f5a5ab -> rattle_float - Integer-only floating point for Rattle with eight binary and three decimal formats, converting in all 110 directions without heap or system calls
 rustc-hash v1.1.0 -> rustc_hash - A fast, non-cryptographic HashMap hasher used by rustc, proved correct in Rattle
 rustc-hash v2.1.3 -> rustc_hash - A fast, non-cryptographic HashMap hasher used by rustc, proved correct in Rattle
 scopeguard v1.2.0 -> scopeguard - Defer cleanup until scope exit in Rattle. Handle early returns and ? errors, run cleanup now, cancel it, or transfer the callback. No dependencies.

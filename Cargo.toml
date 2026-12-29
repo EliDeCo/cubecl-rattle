@@ -5,8 +5,6 @@
 resolver = "2"
 
 members = ["crates/*", "cubecl-book/src/getting-started", "examples/*", "xtask"]
-# Has its own small Cargo projects, which would otherwise count as part of this workspace
-exclude = ["extras"]
 
 [workspace.package]
 edition = "2024"
@@ -221,7 +219,7 @@ rspirv = { version = "0.16.0", package = "tracel-rspirv" }
 # rspirv = { package = "tracel-rspirv", path = "../tracel-rspirv/rspirv" }
 # pliron-spirv = { git = "https://github.com/tracel-ai/tracel-rspirv.git", rev = "77996f97565f9a980d10d8fae9a56a60cb149614" }
 # rspirv = { git = "https://github.com/tracel-ai/tracel-rspirv.git", rev = "77996f97565f9a980d10d8fae9a56a60cb149614", package = "tracel-rspirv" }
-rustc_apfloat = "0.2"
+# rustc_apfloat = "0.2"
 
 # CubeCL-WGPU
 ash = "0.38"

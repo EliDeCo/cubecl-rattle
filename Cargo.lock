@@ -843,7 +843,6 @@ dependencies = [
  "pliron",
  "pliron-spirv",
  "portable-atomic",
- "rustc_apfloat",
  "spin",
  "thiserror 2.0.20",
  "variadics_please",

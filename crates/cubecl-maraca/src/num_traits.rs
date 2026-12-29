@@ -1,7 +1,7 @@
 //! The parts of the `num-traits` crate that `CubeCL` uses.
 //!
-//! Temporary, until the code that uses them is in Rattle too. The names are those of the `num_traits` seed, and of
-//! `all_num_traits` for floats. Conversions that can fail are decided in Rattle.
+//! Temporary, until the code that uses them is in Rattle too. The names are those of the `num_traits` seed.
+//! Conversions that can fail are decided in Rattle, with its own cast for floats.
 
 use core::num::FpCategory;
 use core::ops::{

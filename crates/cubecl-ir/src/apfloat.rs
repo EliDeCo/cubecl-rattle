@@ -9,19 +9,19 @@ use pliron::{
     parsable::{ParseResult, StateStream},
     printable,
 };
-use rustc_apfloat::{
-    Float,
-    ieee::{IeeeFloat, Semantics},
-};
+// use rustc_apfloat::{
+//     Float,
+//     ieee::{IeeeFloat, Semantics},
+// };
 
 use crate::verify_ty_succ;
 
 /// Type erased floating point
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash)]
 pub struct APFloat {
-    /// Raw bits returned from `IeeeFloat<semantics>::to_bits`
+    /// Raw bits of the value, in its own format
     bits: u128,
-    /// Marker for the semantics that can be used to guard against incorrect conversions
+    /// The type of the value, as a marker for the semantics that can be used to guard against incorrect conversions
     semantics: TypeId,
 }
 
@@ -41,14 +41,14 @@ impl APFloat {
         self.semantics == TypeId::of::<S>()
     }
 
-    pub fn to_ieee<S: Semantics + 'static>(self) -> IeeeFloat<S> {
-        assert_eq!(TypeId::of::<S>(), self.semantics, "Mismatched semantics");
-        IeeeFloat::from_bits(self.to_bits())
-    }
+    // pub fn to_ieee<S: Semantics + 'static>(self) -> IeeeFloat<S> {
+    //     assert_eq!(TypeId::of::<S>(), self.semantics, "Mismatched semantics");
+    //     IeeeFloat::from_bits(self.to_bits())
+    // }
 
-    pub fn from_ieee<S: Semantics + 'static>(float: IeeeFloat<S>) -> APFloat {
-        Self::from_bits::<S>(float.to_bits())
-    }
+    // pub fn from_ieee<S: Semantics + 'static>(float: IeeeFloat<S>) -> APFloat {
+    //     Self::from_bits::<S>(float.to_bits())
+    // }
 }
 
 #[type_interface]
@@ -69,7 +69,8 @@ pub trait APFloatType: FloatTypeInterface {
 }
 
 macro_rules! apfloat_type {
-    ($ty: ty, $rust_num: ty, $sem: ty) => {
+    // ($ty: ty, $rust_num: ty, $sem: ty) => {
+    ($ty: ty, $rust_num: ty, $mantissa_digits: expr) => {
         #[type_interface_impl]
         impl APFloatType for $ty {
             #[allow(unused_imports)]
@@ -81,34 +82,51 @@ macro_rules! apfloat_type {
                 .unwrap()
             }
             fn value_from_f64(&self, val: f64) -> APFloat {
-                use rustc_apfloat::Float;
+                // use rustc_apfloat::Float;
                 // let val: $rust_num = num_traits::NumCast::from(val).unwrap();
                 let val: $rust_num = cubecl_maraca::num_traits::NumCast::from(val).unwrap();
-                APFloat::from_ieee(IeeeFloat::<$sem>::from_bits(val.to_bits().into()))
+                // APFloat::from_ieee(IeeeFloat::<$sem>::from_bits(val.to_bits().into()))
+                APFloat::from_bits::<$rust_num>(val.to_bits().into())
             }
             fn value_to_string(&self, val: APFloat) -> alloc::string::String {
-                alloc::format!("{:#}", val.to_ieee::<$sem>())
+                // alloc::format!("{:#}", val.to_ieee::<$sem>())
+                assert!(val.has_semantics::<$rust_num>(), "Mismatched semantics");
+                let val = self.value_to_f64(val);
+                alloc::format!(
+                    "{:#}",
+                    cubecl_maraca::decimal::Decimal::new(val, $mantissa_digits)
+                )
             }
             fn disp_value(
                 &self,
                 val: APFloat,
-                ctx: &Context,
-                state: &pliron::printable::State,
+                _: &Context,
+                _: &pliron::printable::State,
                 f: &mut fmt::Formatter<'_>,
             ) -> fmt::Result {
-                let val = val.to_ieee::<$sem>();
-                let val = &val as &dyn pliron::utils::apfloat::DynFloat;
-                pliron::printable::Printable::fmt(val, ctx, state, f)
+                // let val = val.to_ieee::<$sem>();
+                // let val = &val as &dyn pliron::utils::apfloat::DynFloat;
+                // pliron::printable::Printable::fmt(val, ctx, state, f)
+                assert!(val.has_semantics::<$rust_num>(), "Mismatched semantics");
+                let val = self.value_to_f64(val);
+                write!(
+                    f,
+                    "{}",
+                    cubecl_maraca::decimal::Decimal::new(val, $mantissa_digits)
+                )
             }
             fn parse_value<'a>(
                 &self,
                 state_stream: &mut StateStream<'a>,
             ) -> ParseResult<'a, APFloat> {
-                use pliron::parsable::IntoParseResult;
-                Ok(APFloat::from_ieee(
-                    pliron::utils::apfloat::float_parse::<IeeeFloat<$sem>>(state_stream, ())?.0,
-                ))
-                .into_parse_result()
+                // use pliron::parsable::IntoParseResult;
+                // Ok(APFloat::from_ieee(
+                    // pliron::utils::apfloat::float_parse::<IeeeFloat<$sem>>(state_stream, ())?.0,
+                // ))
+                // .into_parse_result()
+                use pliron::{parsable::IntoParseResult, utils::apfloat};
+                let val = apfloat::float_parse::<apfloat::Double>(state_stream, ())?.0;
+                Ok(self.value_from_f64(apfloat::double_to_f64(val))).into_parse_result()
             }
         }
     };

@@ -1,4 +1,3 @@
 hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
 log v0.4.34 -> rattle_log - Structured logging for Rattle: levels, fields, logfmt and JSON lines, redaction, no log injection
-rustc_apfloat v0.2.3+llvm-462a31f5a5ab -> rattle_float - Integer-only floating point for Rattle with eight binary and three decimal formats, converting in all 110 directions without heap or system calls
 thiserror v2.0.20 -> thiserror - Declare typed Rattle errors with error_enum! and generate Display and Error implementations. Keep structured details for matching and render readable messages.

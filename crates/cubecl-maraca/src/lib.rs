@@ -10,6 +10,8 @@ extern crate std;
 
 /// Waiting for futures, and channels between them
 pub mod r#async;
+/// Floats written in decimal
+pub mod decimal;
 /// 16-bit floats, and a total order for [`prim@f64`]
 pub mod float;
 /// Hashing helpers

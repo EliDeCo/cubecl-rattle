@@ -15,7 +15,7 @@ use pliron::{
     printable,
     utils::apfloat::{self, GetSemantics, Semantics, float_parse, single_to_f32},
 };
-use rustc_apfloat::ieee::{self, IeeeFloat, NonfiniteBehavior};
+// use rustc_apfloat::ieee::{self, IeeeFloat, NonfiniteBehavior};
 
 use crate::{
     ComplexKind, ContextExt, ElemType, FloatKind, IntKind, UIntKind, aligned,
@@ -167,43 +167,52 @@ complex_type!("cube.c64", Complex64Type, C64, 16);
 
 float_type!("cube.f64", Float64Type, F64, 8);
 float_semantics!(Float64Type, apfloat::Double);
-apfloat_type!(Float64Type, f64, ieee::DoubleS);
+// apfloat_type!(Float64Type, f64, ieee::DoubleS);
+apfloat_type!(Float64Type, f64, 53);
 
 float_type!("cube.f32", Float32Type, F32, 4);
 float_semantics!(Float32Type, apfloat::Single);
-apfloat_type!(Float32Type, f32, ieee::SingleS);
+// apfloat_type!(Float32Type, f32, ieee::SingleS);
+apfloat_type!(Float32Type, f32, 24);
 
 float_type!("cube.tf32", TFloat32Type, TF32, 4);
-apfloat_type!(TFloat32Type, tf32, ieee::SingleS);
+// apfloat_type!(TFloat32Type, tf32, ieee::SingleS);
+apfloat_type!(TFloat32Type, tf32, 24);
 
 float_type!("cube.flex32", FloatFlex32Type, Flex32, 4);
 float_semantics!(FloatFlex32Type, apfloat::Single);
-apfloat_type!(FloatFlex32Type, flex32, ieee::SingleS);
+// apfloat_type!(FloatFlex32Type, flex32, ieee::SingleS);
+apfloat_type!(FloatFlex32Type, flex32, 24);
 
 float_type!("cube.f16", Float16Type, F16, 2);
 float_semantics!(Float16Type, apfloat::Half);
-apfloat_type!(Float16Type, f16, ieee::HalfS);
+// apfloat_type!(Float16Type, f16, ieee::HalfS);
+apfloat_type!(Float16Type, f16, 11);
 
 float_type!("cube.bf16", BFloat16Type, BF16, 2);
 float_semantics!(BFloat16Type, apfloat::BFloat);
-apfloat_type!(BFloat16Type, bf16, ieee::BFloatS);
+// apfloat_type!(BFloat16Type, bf16, ieee::BFloatS);
+apfloat_type!(BFloat16Type, bf16, 8);
 
 float_type!("cube.ue8m0", Float8E8M0Type, UE8M0, 1);
 
 float_type!("cube.e5m2", Float8E5M2Type, E5M2, 1);
 float_semantics!(Float8E5M2Type, apfloat::Float8E5M2);
-apfloat_type!(Float8E5M2Type, e5m2, ieee::Float8E5M2S);
+// apfloat_type!(Float8E5M2Type, e5m2, ieee::Float8E5M2S);
+apfloat_type!(Float8E5M2Type, e5m2, 3);
 
 float_type!("cube.e4m3", Float8E4M3Type, E4M3, 1);
 float_semantics!(Float8E4M3Type, apfloat::Float8E4M3FN);
-apfloat_type!(Float8E4M3Type, e4m3, ieee::Float8E4M3FNS);
+// apfloat_type!(Float8E4M3Type, e4m3, ieee::Float8E4M3FNS);
+apfloat_type!(Float8E4M3Type, e4m3, 4);
 
 float_type!("cube.e3m2", Float6E3M2Type, E3M2, 1);
 
 float_type!("cube.e2m3", Float6E2M3Type, E2M3, 1);
 
 float_type!("cube.e2m1", Float4E2M1Type, E2M1, 1, 4);
-apfloat_type!(Float4E2M1Type, e2m1, Float4E2M1S);
+// apfloat_type!(Float4E2M1Type, e2m1, Float4E2M1S);
+apfloat_type!(Float4E2M1Type, e2m1, 2);
 
 #[type_interface_impl]
 impl FloatTypeInterface for TFloat32Type {
@@ -213,7 +222,8 @@ impl FloatTypeInterface for TFloat32Type {
             bits: 19,
             exp_bits: 8,
             precision,
-            nonfinite_behavior: NonfiniteBehavior::IEEE754,
+            // nonfinite_behavior: NonfiniteBehavior::IEEE754,
+            nonfinite_behavior: apfloat::Single::get_semantics().nonfinite_behavior,
             max_exp: 127,
             ieee_max_exp: 127,
             min_exp: -126,
@@ -225,25 +235,44 @@ impl FloatTypeInterface for TFloat32Type {
     }
 }
 
-pub struct Float6E3M2S;
-impl ieee::Semantics for Float6E3M2S {
-    const BITS: usize = 6;
-    const EXP_BITS: usize = 3;
-    const NONFINITE_BEHAVIOR: NonfiniteBehavior = NonfiniteBehavior::NanOnly;
-}
+// pub struct Float6E3M2S;
+// impl ieee::Semantics for Float6E3M2S {
+//     const BITS: usize = 6;
+//     const EXP_BITS: usize = 3;
+//     const NONFINITE_BEHAVIOR: NonfiniteBehavior = NonfiniteBehavior::NanOnly;
+// }
 
-pub struct Float6E2M3S;
-impl ieee::Semantics for Float6E2M3S {
-    const BITS: usize = 6;
-    const EXP_BITS: usize = 2;
-    const NONFINITE_BEHAVIOR: NonfiniteBehavior = NonfiniteBehavior::NanOnly;
-}
+// pub struct Float6E2M3S;
+// impl ieee::Semantics for Float6E2M3S {
+//     const BITS: usize = 6;
+//     const EXP_BITS: usize = 2;
+//     const NONFINITE_BEHAVIOR: NonfiniteBehavior = NonfiniteBehavior::NanOnly;
+// }
 
-pub struct Float4E2M1S;
-impl ieee::Semantics for Float4E2M1S {
-    const BITS: usize = 4;
-    const EXP_BITS: usize = 2;
-    const NONFINITE_BEHAVIOR: NonfiniteBehavior = NonfiniteBehavior::NanOnly;
+// pub struct Float4E2M1S;
+// impl ieee::Semantics for Float4E2M1S {
+//     const BITS: usize = 4;
+//     const EXP_BITS: usize = 2;
+//     const NONFINITE_BEHAVIOR: NonfiniteBehavior = NonfiniteBehavior::NanOnly;
+// }
+
+/// A small format that has no infinities. `pliron` has no types for these.
+fn small_float_semantics(bits: usize, exp_bits: usize) -> Semantics {
+    let precision = bits - exp_bits;
+    let min_exp: apfloat::ExpInt = 2 - (1 << (exp_bits - 1));
+    let ieee_max_exp = 1 - min_exp;
+    Semantics {
+        bits,
+        exp_bits,
+        precision,
+        max_exp: ieee_max_exp + 1,
+        ieee_max_exp,
+        min_exp,
+        ieee_min_exp: min_exp,
+        nan_significand_base: (1u128 << (precision - 1)) - 1,
+        // The other fields are the same for all formats without infinities.
+        ..apfloat::Float8E4M3FN::get_semantics()
+    }
 }
 
 #[type_interface_impl]
@@ -254,7 +283,8 @@ impl FloatTypeInterface for Float8E8M0Type {
             bits: 8,
             exp_bits: 8,
             precision,
-            nonfinite_behavior: NonfiniteBehavior::NanOnly,
+            // nonfinite_behavior: NonfiniteBehavior::NanOnly,
+            nonfinite_behavior: apfloat::Float8E4M3FN::get_semantics().nonfinite_behavior,
             max_exp: 127,
             ieee_max_exp: 127,
             min_exp: -126,
@@ -269,21 +299,24 @@ impl FloatTypeInterface for Float8E8M0Type {
 #[type_interface_impl]
 impl FloatTypeInterface for Float6E3M2Type {
     fn get_semantics(&self) -> Semantics {
-        IeeeFloat::<Float6E3M2S>::get_semantics()
+        // IeeeFloat::<Float6E3M2S>::get_semantics()
+        small_float_semantics(6, 3)
     }
 }
 
 #[type_interface_impl]
 impl FloatTypeInterface for Float6E2M3Type {
     fn get_semantics(&self) -> Semantics {
-        IeeeFloat::<Float6E2M3S>::get_semantics()
+        // IeeeFloat::<Float6E2M3S>::get_semantics()
+        small_float_semantics(6, 2)
     }
 }
 
 #[type_interface_impl]
 impl FloatTypeInterface for Float4E2M1Type {
     fn get_semantics(&self) -> Semantics {
-        IeeeFloat::<Float4E2M1S>::get_semantics()
+        // IeeeFloat::<Float4E2M1S>::get_semantics()
+        small_float_semantics(4, 2)
     }
 }
 

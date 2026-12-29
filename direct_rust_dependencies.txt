@@ -19,7 +19,6 @@ portable-atomic v1.15.0 - Portable atomic types including support for 128-bit at
 prettyplease v0.3.0 - A minimal `syn` syntax tree pretty-printer
 proc-macro2 v1.0.107 - A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case.
 quote v1.0.47 - Quasi-quoting macro quote!(...)
-rustc_apfloat v0.2.3+llvm-462a31f5a5ab - Rust port of C++ llvm::APFloat library
 sanitize-filename v0.6.0 - A simple filename sanitizer, based on Node's sanitize-filename
 spin v0.12.3 - Spin-based synchronization primitives
 syn v3.0.4 - Parser for Rust source code

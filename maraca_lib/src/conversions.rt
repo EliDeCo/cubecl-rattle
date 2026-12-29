@@ -3,6 +3,8 @@
 //! Every export is temporary, until the code that uses these traits is in Rattle too. Whole numbers cross as an
 //! `i128`, and floats as the bits of an `f64`.
 
+use core::num::casts::FloatCast;
+
 /// Stands for `None`. It doesn't fit in 64 bits, and it has too many digits to come from a float.
 const NO_VALUE: i128 = i128::MAX;
 
@@ -34,13 +36,16 @@ integers! {
 
 /// The number without its fraction, or `NO_VALUE` if it is a NaN or doesn't fit.
 ///
-/// This is from `all_num_traits`, because the published `num_traits` has no such check for floats.
+/// This is Rattle's own cast, because the published `num_traits` has no such check for floats.
 #[unsafe(no_mangle)]
 pub extern "C" fn float_to_i128(value: u64) -> i128 {
     let value = f64::from_bits(value);
-    match all_num_traits::ToPrimitive::to_i128(&value) {
-        Some(result) => result,
-        None => NO_VALUE,
+    // The limit is -2^127, which is `i128::MIN`.
+    if value.is_nan() || value < -170141183460469231731687303715884105728.0 {
+        NO_VALUE
+    } else {
+        // Anything too large becomes `i128::MAX`, which is `NO_VALUE`.
+        value.cast()
     }
 }
 
@@ -64,6 +69,10 @@ pub fn test_float_to_i128() {
     // -2^127 fits, 2^127 doesn't.
     assert_eq!(float_to_i128(0xC7E0_0000_0000_0000), i128::MIN);
     assert_eq!(float_to_i128(0x47E0_0000_0000_0000), NO_VALUE);
+    // The floats next to those two limits, and the greatest `f64`.
+    assert_eq!(float_to_i128(0xC7E0_0000_0000_0001), NO_VALUE);
+    assert_eq!(float_to_i128(0x47DF_FFFF_FFFF_FFFF), 170141183460469212842221372237303250944);
+    assert_eq!(float_to_i128(0x7FEF_FFFF_FFFF_FFFF), NO_VALUE);
     // Infinity and NaN.
     assert_eq!(float_to_i128(0x7FF0_0000_0000_0000), NO_VALUE);
     assert_eq!(float_to_i128(0x7FF8_0000_0000_0000), NO_VALUE);
