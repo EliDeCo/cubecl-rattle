@@ -13,9 +13,11 @@ rattle = "0.1.0"
 require_proved = true
 
 [dependencies]
-all_num_traits = { path = "../extras/all_num_traits/all_num_traits" }
 foldhash = "0.1.0"
 half = "0.1.0"
 num_integer = "0.1.0"
 num_traits = "0.1.0"
 xxhash_rust = "0.1.0"
+
+[dependencies.all_num_traits]
+path = "../extras/all_num_traits/all_num_traits"

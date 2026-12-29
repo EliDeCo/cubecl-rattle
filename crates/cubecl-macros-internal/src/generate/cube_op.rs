@@ -1,7 +1,8 @@
 use core::iter;
 
 use darling::FromDeriveInput;
-use inflections::case::{to_constant_case, to_snake_case};
+// use inflections::case::{to_constant_case, to_snake_case};
+use crate::heck::{ToShoutySnakeCase, ToSnakeCase};
 use proc_macro2::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use syn::{DeriveInput, Ident, Type};
@@ -350,8 +351,13 @@ impl CubeOp {
 
     fn qualified_attribute_key(&self, ident: &Ident, args: &CubeOpArgs) -> TokenStream {
         let op_name = self.ident.clone();
-        let module_name = format_ident!("{}_attr_names", to_snake_case(&op_name.to_string()));
-        let attr_name_uppercase = to_constant_case(&args.qualified_name(ident).to_string());
+        // let module_name = format_ident!("{}_attr_names", to_snake_case(&op_name.to_string()));
+        let module_name = format_ident!("{}_attr_names", op_name.to_string().to_snake_case());
+        // let attr_name_uppercase = to_constant_case(&args.qualified_name(ident).to_string());
+        let attr_name_uppercase = args
+            .qualified_name(ident)
+            .to_string()
+            .to_shouty_snake_case();
         let attr_name_const = format_ident!("ATTR_KEY_{}", attr_name_uppercase);
 
         quote![#module_name::#attr_name_const]

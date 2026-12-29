@@ -1,6 +1,7 @@
 use std::collections::{BTreeMap, HashSet};
 
-use inflections::case::to_snake_case;
+// use inflections::case::to_snake_case;
+use crate::heck::ToSnakeCase;
 use quote::{ToTokens, format_ident, quote};
 use syn::{
     FnArg, GenericArgument, GenericParam, Generics, Ident, Lifetime, Path, ReceiverKind, Signature,
@@ -140,7 +141,8 @@ impl KernelSignature {
             .map(|ty_param| {
                 let type_ = prelude_type("Type");
                 let ident = &ty_param.ident;
-                let name = format_ident!("_{}", to_snake_case(&ident.to_string()));
+                // let name = format_ident!("_{}", to_snake_case(&ident.to_string()));
+                let name = format_ident!("_{}", ident.to_string().to_snake_case());
                 let is_size = ty_param.bounds.to_token_stream().to_string() == "Size";
                 let ty = match is_size {
                     true => quote![usize],

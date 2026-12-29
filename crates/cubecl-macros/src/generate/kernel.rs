@@ -1,7 +1,8 @@
 use std::collections::HashMap;
 
 use darling::usage::{CollectLifetimes as _, CollectTypeParams as _, GenericsExt as _, Purpose};
-use inflections::case::to_snake_case;
+// use inflections::case::to_snake_case;
+use crate::heck::ToSnakeCase;
 use proc_macro2::TokenStream;
 use quote::{ToTokens, format_ident, quote, quote_spanned};
 use syn::{Ident, TypeParamBound, parse_quote};
@@ -360,7 +361,8 @@ impl Launch {
                     },
                     None => quote![#type_name::<#ident>();],
                 };
-                let ident_snake = to_snake_case(&ident.to_string());
+                // let ident_snake = to_snake_case(&ident.to_string());
+                let ident_snake = ident.to_string().to_snake_case();
                 quote! {{
                     let type_name = #name;
                     name.push_str(&cubecl::__private::format!("_{}_{type_name}", #ident_snake));

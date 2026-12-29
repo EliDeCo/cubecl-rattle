@@ -16,6 +16,7 @@ pub mod float;
 pub mod hash;
 /// Hash maps and sets
 pub mod hashbrown;
+// `heck.rs`, for changing the case of names, is not part of this crate: the macro crates include the file themselves.
 /// Integer maths
 pub mod integer;
 /// Joining the items of an iterator into text

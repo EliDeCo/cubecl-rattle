@@ -56,9 +56,7 @@ gelu v0.11.4 -
 glow v0.17.0 - GL on Whatever: a set of bindings to run GL (Open GL, OpenGL ES, and WebGL) anywhere, and avoid target-specific code.
 gpu-allocator v0.28.0 - Memory allocator for GPU memory in Vulkan and DirectX 12
 hi_sparse_bitset v0.9.0 - Hierarchical sparse bitset. Incredibly high performance. Compact memory usage.
-ident_case v1.0.1 - Utility for applying case rules to Rust identifiers.
 indexmap v2.14.1 - A hash table with consistent order and fast iteration.
-inflections v1.1.1 - High performance inflection transformation library for changing properties of words like the case.
 internment v0.8.6 - Easy interning of data
 khronos-egl v6.0.0 - Rust bindings for EGL
 libc v0.2.189 - Raw FFI bindings to platform libraries like libc.

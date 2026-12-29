@@ -9,8 +9,6 @@ downcast-rs v2.0.2 - Trait object downcasting support using only safe Rust. It s
 float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
 float8 v0.7.0 - 8-bit floating point types for Rust
 hi_sparse_bitset v0.9.0 - Hierarchical sparse bitset. Incredibly high performance. Compact memory usage.
-ident_case v1.0.1 - Utility for applying case rules to Rust identifiers.
-inflections v1.1.1 - High performance inflection transformation library for changing properties of words like the case.
 internment v0.8.6 - Easy interning of data
 log v0.4.34 - A lightweight logging facade for Rust
 num-complex v0.4.6 - Complex numbers implementation for Rust

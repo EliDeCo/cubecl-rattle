@@ -1,5 +1,6 @@
 use darling::FromDeriveInput;
-use ident_case::RenameRule;
+// use ident_case::RenameRule;
+use crate::heck::ToPascalCase;
 use proc_macro2::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use syn::{DeriveInput, Index, Member};
@@ -22,8 +23,10 @@ impl AutotuneKey {
                 .iter()
                 .map(|field| {
                     let name = field.name.clone().unwrap_or_else(|| {
-                        RenameRule::PascalCase
-                            .apply_to_field(field.ident.as_ref().unwrap().to_string())
+                        // RenameRule::PascalCase
+                        //     .apply_to_field(field.ident.as_ref().unwrap().to_string())
+                        let ident = field.ident.as_ref().unwrap();
+                        ident.to_string().to_pascal_case()
                     });
 
                     format!("{name}: {{:?}}")

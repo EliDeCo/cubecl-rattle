@@ -1,4 +1,5 @@
-use inflections::case::is_pascal_case;
+// use inflections::case::is_pascal_case;
+use crate::heck::ToPascalCase;
 use quote::quote;
 use syn::{
     Expr, ExprForLoop, ExprIf, ExprLoop, ExprMatch, ExprWhile, Ident, Pat, parse_quote,
@@ -172,6 +173,11 @@ pub fn expand_if_let(if_expr: ExprIf, context: &mut Context) -> syn::Result<Expr
             else_branch,
         })
     }
+}
+
+/// Whether this is the name of a type or a variant, and not of a constant.
+fn is_pascal_case(name: &str) -> bool {
+    name.to_pascal_case() == name
 }
 
 pub fn numeric_match(mat: ExprMatch, context: &mut Context) -> Option<Expression> {

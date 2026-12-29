@@ -874,8 +874,6 @@ dependencies = [
  "darling 0.24.1",
  "derive-new",
  "derive_more",
- "ident_case",
- "inflections",
  "prettyplease",
  "proc-macro2",
  "quote",
@@ -887,7 +885,6 @@ name = "cubecl-macros-internal"
 version = "0.11.4"
 dependencies = [
  "darling 0.24.1",
- "inflections",
  "proc-macro2",
  "quote",
  "syn 3.0.4",
@@ -2045,12 +2042,6 @@ dependencies = [
  "equivalent",
  "hashbrown 0.17.1",
 ]
-
-[[package]]
-name = "inflections"
-version = "1.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a257582fdcde896fd96463bf2d40eefea0580021c0712a0e2b028b60b47a837a"
 
 [[package]]
 name = "internment"

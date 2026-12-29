@@ -28,6 +28,10 @@ use crate::{
 mod error;
 mod expression;
 mod generate;
+// Shared by both macro crates, each of which uses only a part of it
+#[allow(dead_code)]
+#[path = "../../cubecl-maraca/src/heck.rs"]
+mod heck;
 mod operator;
 mod parse;
 mod paths;

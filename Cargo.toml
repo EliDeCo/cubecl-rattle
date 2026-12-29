@@ -136,7 +136,7 @@ buildid = "1.0.5" # 1.0.5 is the min required for a fix
 bumpalo = "3"
 cfg-if = "1.0.0"
 downcast-rs = "2"
-ident_case = "1"
+# ident_case = "1"
 internment = "0.8"
 itertools = { version = "0.15", default-features = false, features = [
     "use_alloc",
@@ -173,7 +173,7 @@ winapi = { version = "^0.3.9", features = [
     "winbase",
 ] }
 
-inflections = "1"
+# inflections = "1"
 
 # Device utilization counters
 nvml-wrapper = "0.13"

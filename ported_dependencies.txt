@@ -12,3 +12,5 @@ replaced futures-lite with our own Rust code for blocking on a future (temporary
 replaced embassy-futures with our own Rust code for polling a future once (temporary: mirrors Rattle's standard library, to be swapped for it later, no seed)
 replaced futures-util with our own Rust code for running a list of futures at once (temporary: extends join in the by77er_async_kit seed, which only takes two)
 replaced num-traits with num_traits for checked conversions between whole numbers, all_num_traits (our own fork of it) for checked conversions from floats, and our own Rust code for the traits (temporary: mirrors the two seeds, to be swapped for them later)
+replaced ident_case with our own Rust code for changing the case of names in the macros (temporary: mirrors the heck seed, to be swapped for it later)
+replaced inflections with the same Rust code as ident_case (temporary: mirrors the heck seed, to be swapped for it later)

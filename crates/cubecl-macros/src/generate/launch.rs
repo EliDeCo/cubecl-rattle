@@ -1,4 +1,5 @@
-use ident_case::RenameRule;
+// use ident_case::RenameRule;
+use crate::heck::ToPascalCase;
 use proc_macro2::TokenStream;
 use quote::{ToTokens, format_ident, quote};
 use syn::{GenericParam, Generics, Ident, parse_quote};
@@ -301,7 +302,8 @@ impl Launch {
     }
 
     pub fn kernel_name(&self) -> Ident {
-        let kernel_name = RenameRule::PascalCase.apply_to_field(self.func.sig.name.to_string());
+        // let kernel_name = RenameRule::PascalCase.apply_to_field(self.func.sig.name.to_string());
+        let kernel_name = self.func.sig.name.to_string().to_pascal_case();
         format_ident!("{kernel_name}")
     }
 
