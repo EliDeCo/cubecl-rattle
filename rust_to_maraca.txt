@@ -11,7 +11,6 @@ combine v4.6.8 -> winnow - Parser combinators in Rattle with proofs
 convert_case v0.10.0 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 convert_case v0.11.0 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 cubecl-zspace v0.11.4 -> rattle_tensor_shapes - Shapes of row-major arrays (count, plane, extent math) for rattle-tensor, mirrored from upstream v0.6.0.
-hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
 indexmap v2.14.1 -> indexmap - A hash table that keeps insertion order, proved correct in Rattle
 libm v0.2.16 -> libm - The math functions of musl for programs without std, forty-two of them proved bit for bit
 memchr v2.8.3 -> memchr_rattle_jiayaoqijia - A Rattle port of the memchr crate providing verified byte-string searching functions.

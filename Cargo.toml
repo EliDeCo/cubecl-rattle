@@ -178,7 +178,7 @@ nvml-wrapper = "0.13"
 windows-sys = "0.61"
 
 # Optimizer
-hi_sparse_bitset = "0.9"
+# hi_sparse_bitset = "0.9"
 
 # Crates.io
 pliron = { version = "0.19", default-features = false }

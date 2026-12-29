@@ -944,7 +944,6 @@ dependencies = [
  "downcast-rs",
  "env_logger",
  "expect-test",
- "hi_sparse_bitset",
  "log",
  "pliron",
  "test-log",

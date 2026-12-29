@@ -32,11 +32,13 @@ impl Printable for Dependents {
 
 impl LatticeValue for Dependents {
     fn join(this: &SparseLattice<Self>, rhs: &Self) -> Self {
-        Dependents(this.value().intersection(&rhs.0).into())
+        // Dependents(this.value().intersection(&rhs.0).into())
+        Dependents(&this.value().0 & &rhs.0)
     }
 
     fn meet(this: &SparseLattice<Self>, rhs: &Self) -> Option<Self> {
-        Some(Dependents(this.value().union(&rhs.0).into()))
+        // Some(Dependents(this.value().union(&rhs.0).into()))
+        Some(Dependents(&this.value().0 | &rhs.0))
     }
 }
 

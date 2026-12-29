@@ -1,9 +1,10 @@
 use core::iter;
 
 use alloc::boxed::Box;
-use hi_sparse_bitset::{BitSetBase, BitSetInterface};
+// use hi_sparse_bitset::{BitSetBase, BitSetInterface};
 
-use crate::{BitSetExt, SparseBitSet, analyses::dataflow_solver::ChangeResult};
+// use crate::{BitSetExt, SparseBitSet, analyses::dataflow_solver::ChangeResult};
+use crate::{SparseBitSet, analyses::dataflow_solver::ChangeResult};
 
 pub mod alias_analysis;
 pub mod dataflow_solver;
@@ -22,12 +23,17 @@ pub enum MaybeUninitBitset {
     Initialized(SparseBitSet),
 }
 
-impl<T> From<T> for MaybeUninitBitset
-where
-    T: BitSetInterface<Conf = <SparseBitSet as BitSetBase>::Conf>,
-{
-    fn from(value: T) -> Self {
-        MaybeUninitBitset::Initialized(value.into())
+// impl<T> From<T> for MaybeUninitBitset
+// where
+//     T: BitSetInterface<Conf = <SparseBitSet as BitSetBase>::Conf>,
+// {
+//     fn from(value: T) -> Self {
+//         MaybeUninitBitset::Initialized(value.into())
+//     }
+// }
+impl From<SparseBitSet> for MaybeUninitBitset {
+    fn from(value: SparseBitSet) -> Self {
+        MaybeUninitBitset::Initialized(value)
     }
 }
 
@@ -37,7 +43,8 @@ impl MaybeUninitBitset {
             (MaybeUninitBitset::Uninitialized, other)
             | (other, MaybeUninitBitset::Uninitialized) => other.clone(),
             (MaybeUninitBitset::Initialized(this), MaybeUninitBitset::Initialized(other)) => {
-                MaybeUninitBitset::Initialized(this.union(other).into())
+                // MaybeUninitBitset::Initialized(this.union(other).into())
+                MaybeUninitBitset::Initialized(this | other)
             }
         }
     }
@@ -51,7 +58,8 @@ impl MaybeUninitBitset {
             (MaybeUninitBitset::Uninitialized, other)
             | (other, MaybeUninitBitset::Uninitialized) => other.clone(),
             (MaybeUninitBitset::Initialized(this), MaybeUninitBitset::Initialized(other)) => {
-                MaybeUninitBitset::Initialized(this.intersection(other).into())
+                // MaybeUninitBitset::Initialized(this.intersection(other).into())
+                MaybeUninitBitset::Initialized(this & other)
             }
         }
     }
@@ -65,19 +73,22 @@ impl MaybeUninitBitset {
             (MaybeUninitBitset::Uninitialized, _) => MaybeUninitBitset::Uninitialized,
             (this, MaybeUninitBitset::Uninitialized) => this.clone(),
             (MaybeUninitBitset::Initialized(this), MaybeUninitBitset::Initialized(other)) => {
-                MaybeUninitBitset::Initialized(this.difference(other).into())
+                // MaybeUninitBitset::Initialized(this.difference(other).into())
+                MaybeUninitBitset::Initialized(this - other)
             }
         }
     }
 
-    pub fn raw_difference<Other>(&self, other: Other) -> Self
-    where
-        Other: BitSetInterface<Conf = <SparseBitSet as BitSetBase>::Conf>,
-    {
+    // pub fn raw_difference<Other>(&self, other: Other) -> Self
+    // where
+    //     Other: BitSetInterface<Conf = <SparseBitSet as BitSetBase>::Conf>,
+    // {
+    pub fn raw_difference(&self, other: &SparseBitSet) -> Self {
         match self {
             MaybeUninitBitset::Uninitialized => MaybeUninitBitset::Uninitialized,
             MaybeUninitBitset::Initialized(this) => {
-                MaybeUninitBitset::Initialized(this.difference(other).into())
+                // MaybeUninitBitset::Initialized(this.difference(other).into())
+                MaybeUninitBitset::Initialized(this - other)
             }
         }
     }
@@ -95,7 +106,8 @@ impl MaybeUninitBitset {
     pub fn iter(&self) -> Box<dyn Iterator<Item = usize> + '_> {
         match self {
             MaybeUninitBitset::Uninitialized => Box::new(iter::empty()),
-            MaybeUninitBitset::Initialized(bit_set) => Box::new(bit_set.iter()),
+            // MaybeUninitBitset::Initialized(bit_set) => Box::new(bit_set.iter()),
+            MaybeUninitBitset::Initialized(bit_set) => Box::new(bit_set.iter().copied()),
         }
     }
 }

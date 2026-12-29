@@ -23,7 +23,8 @@ use pliron::{
 use cubecl_maraca::smallvec::SmallVec;
 
 use crate::{
-    BitSetExt, SparseBitSet,
+    // BitSetExt, SparseBitSet,
+    SparseBitSet,
     analyses::{
         MaybeUninitBitset,
         dataflow_solver::{
@@ -81,7 +82,8 @@ impl Printable for ComputesSet {
 
 impl LatticeValue for ComputesSet {
     fn meet(&mut self, rhs: &Self) -> ChangeResult {
-        let new = ComputesSet(self.union(&rhs.0).into());
+        // let new = ComputesSet(self.union(&rhs.0).into());
+        let new = ComputesSet(&self.0 | &rhs.0);
         if new == *self {
             ChangeResult::Unchanged
         } else {
@@ -111,7 +113,10 @@ impl ComputesAnalysis {
         for res in op.deref(ctx).results() {
             let value = solver.get_or_create_for::<Self, ValueNumberLattice>(point, res);
             match value.deref().value().value() {
-                Some(value) => values.insert(value as usize),
+                // Some(value) => values.insert(value as usize),
+                Some(value) => {
+                    values.insert(value as usize);
+                }
                 None => return,
             }
         }
@@ -208,7 +213,8 @@ impl DenseForwardDataflowAnalysis for Available {
             return Ok(());
         };
 
-        let union = before_set.union(&**computes.deref().value()).into();
+        // let union = before_set.union(&**computes.deref().value()).into();
+        let union = (before_set | &**computes.deref().value()).into();
         solver.update_state(ctx, after, |it| it.meet(&AvailableSet(union)));
         Ok(())
     }
@@ -291,12 +297,19 @@ pub(crate) fn collect_memory_kill_sets(
                 .collect::<SmallVec<_, 4>>();
             dependents.push(Ref::map(computes.deref(), |it| &it.value().0));
 
-            let dependents = hi_sparse_bitset::reduce(
-                hi_sparse_bitset::ops::Or,
-                dependents.iter().map(|it| &**it).chain(current),
-            )
-            .map(Into::into)
-            .unwrap_or_default();
+            // let dependents = hi_sparse_bitset::reduce(
+            //     hi_sparse_bitset::ops::Or,
+            //     dependents.iter().map(|it| &**it).chain(current),
+            // )
+            // .map(Into::into)
+            // .unwrap_or_default();
+            let dependents: SparseBitSet = dependents
+                .iter()
+                .map(|it| &**it)
+                .chain(current)
+                .flatten()
+                .copied()
+                .collect();
             out.insert(mem_use, dependents);
         },
     );
@@ -337,14 +350,17 @@ impl DenseBackwardDataflowAnalysis for Anticipated {
         let after_point = ProgramPoint::after_op(ctx, op);
         let computes = solver.get_or_create_for::<Self, Computes>(point, after_point);
         let computes = computes.deref();
-        let before_set = after_set.union(&**computes.value());
+        // let before_set = after_set.union(&**computes.value());
+        let before_set = after_set | &**computes.value();
 
         let before_set = if let Some(def) = memory_ssa.op_memory_def(op)
             && let Some(kill_set) = this.memory_kill_sets.get(&def)
         {
-            MaybeUninitBitset::Initialized(before_set.difference(kill_set).into())
+            // MaybeUninitBitset::Initialized(before_set.difference(kill_set).into())
+            MaybeUninitBitset::Initialized(&before_set - kill_set)
         } else {
-            MaybeUninitBitset::Initialized(before_set.into())
+            // MaybeUninitBitset::Initialized(before_set.into())
+            MaybeUninitBitset::Initialized(before_set)
         };
         drop(after);
 

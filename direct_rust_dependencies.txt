@@ -8,7 +8,6 @@ derive-new v0.7.0 - `#[derive(new)]` implements simple constructor functions for
 downcast-rs v2.0.2 - Trait object downcasting support using only safe Rust. It supports type parameters, associated types, and type constraints.
 float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
 float8 v0.7.0 - 8-bit floating point types for Rust
-hi_sparse_bitset v0.9.0 - Hierarchical sparse bitset. Incredibly high performance. Compact memory usage.
 internment v0.8.6 - Easy interning of data
 num-complex v0.4.6 - Complex numbers implementation for Rust
 parking_lot v0.12.5 - More compact and efficient implementations of the standard synchronization primitives.
