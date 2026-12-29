@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use super::wgsl;
 use crate::{AutoRepresentationRef, WgpuCompiler, WgpuServer};
 use cubecl_core::{

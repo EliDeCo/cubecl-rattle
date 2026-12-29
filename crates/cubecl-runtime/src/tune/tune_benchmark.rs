@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use super::{AutotuneError, Evictor, TuneFn, TuneInputs};
 use crate::client::Client;
 use alloc::string::ToString;

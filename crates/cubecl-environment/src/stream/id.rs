@@ -156,7 +156,8 @@ impl StreamId {
 
             static WARN: Once = Once::new();
             WARN.call_once(|| {
-                log::warn!(
+                // log::warn!(
+                cubecl_maraca::log::warn!(
                     "Stream policy 'per-task' requires the 'tokio' feature of cubecl-environment; falling back to 'per-thread'."
                 );
             });

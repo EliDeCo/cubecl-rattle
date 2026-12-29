@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicI8, Ordering};
 use derive_more::Deref;

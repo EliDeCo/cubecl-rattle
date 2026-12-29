@@ -52,7 +52,7 @@ tracing = ["dep:tracing"]
 [dependencies]
 cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 
-log = { workspace = true }
+# log = { workspace = true }
 tracing = { workspace = true, features = ["attributes"], optional = true }
 
 # ** Please make sure all dependencies support no_std when std is disabled **

@@ -1,5 +1,6 @@
 #[cfg(not(target_family = "wasm"))]
 mod _impl {
+    use cubecl_maraca::log;
     use std::thread::JoinHandle;
 
     #[derive(Debug)]

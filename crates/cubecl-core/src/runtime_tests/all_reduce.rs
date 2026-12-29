@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use crate::prelude::*;
 use alloc::vec::Vec;
 use cubecl_common::device::Device;

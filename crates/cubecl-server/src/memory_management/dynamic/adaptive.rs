@@ -1,5 +1,6 @@
 //! Dynamic memory whose pages follow the workload's largest allocation.
 
+use cubecl_maraca::log;
 use super::{ARENA_SLOTS, PageSizing, PoolArena};
 use crate::memory_management::Cleanup;
 use crate::{

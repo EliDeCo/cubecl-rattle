@@ -38,11 +38,12 @@ downcast-rs = { workspace = true }
 # hashbrown = { workspace = true }
 hi_sparse_bitset = { workspace = true }
 # itertools = { workspace = true }
-log = { workspace = true }
+# log = { workspace = true }
 # smallvec = { workspace = true }
 thiserror = { workspace = true }
 
 [dev-dependencies]
 env_logger = { workspace = true }
 expect-test = { workspace = true }
+log = { workspace = true }
 test-log = { workspace = true, features = ["trace"] }

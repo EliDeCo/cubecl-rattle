@@ -34,7 +34,7 @@ tracing = ["dep:tracing", "cubecl-runtime/tracing", "cubecl-common/tracing", "cu
 
 [dependencies]
 # Runtime Deps
-log = { workspace = true }
+# log = { workspace = true }
 tracing = { workspace = true, features = ["attributes"], optional = true }
 
 bytemuck = { workspace = true }

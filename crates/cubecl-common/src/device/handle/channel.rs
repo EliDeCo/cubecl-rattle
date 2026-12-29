@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use crate::device::{
     DeviceId, DeviceService, DeviceServiceStage, ServerUtilitiesHandle,
     handle::{CallError, DeviceHandleSpec, ServiceCreationError},

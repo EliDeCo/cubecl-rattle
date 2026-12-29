@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use std::marker::PhantomData;
 
 use crate::WgpuCompiler;

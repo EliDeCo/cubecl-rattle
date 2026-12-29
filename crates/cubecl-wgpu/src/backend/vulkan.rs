@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use alloc::{collections::BTreeSet, vec::Vec};
 use core::{num::NonZeroU64, ptr::NonNull};
 

@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use core::fmt::Display;
 
 use crate::config::memory::MemoryLogLevel;

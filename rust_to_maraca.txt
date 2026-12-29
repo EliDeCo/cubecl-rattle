@@ -14,7 +14,6 @@ cubecl-zspace v0.11.4 -> rattle_tensor_shapes - Shapes of row-major arrays (coun
 hi_sparse_bitset v0.9.0 -> roaring - Compressed bitset (Roaring Bitmaps), proved correct in Rattle
 indexmap v2.14.1 -> indexmap - A hash table that keeps insertion order, proved correct in Rattle
 libm v0.2.16 -> libm - The math functions of musl for programs without std, forty-two of them proved bit for bit
-log v0.4.34 -> rattle_log - Structured logging for Rattle: levels, fields, logfmt and JSON lines, redaction, no log injection
 memchr v2.8.3 -> memchr_rattle_jiayaoqijia - A Rattle port of the memchr crate providing verified byte-string searching functions.
 naga v30.0.1 -> rattlegpu - wgpu validation core ported to Rattle: parser, shader IR, pipeline validation, and safe GPU abstractions.
 nom v8.0.0 -> winnow - Parser combinators in Rattle with proofs

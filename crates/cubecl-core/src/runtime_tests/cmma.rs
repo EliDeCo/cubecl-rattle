@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use cubecl_runtime::runtime::Runtime;
 use std::println;
 

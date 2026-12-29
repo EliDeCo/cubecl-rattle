@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use crate::{
     config::{TypeNameFormatLevel, type_name_format},
     id::{GraphId, KernelId},

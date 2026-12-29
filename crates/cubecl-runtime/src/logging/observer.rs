@@ -71,6 +71,7 @@
 //! [`profiled`]: LaunchObserver::profiled
 //! [`timed`]: LaunchObserver::timed
 
+use cubecl_maraca::log;
 use alloc::sync::Arc;
 use core::sync::atomic::{AtomicBool, Ordering};
 

@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use super::{
     graph::{GraphRecording, ReplayDispatch, ReplayTask, WgpuGraph},
     mem_manager::{self, AuxiliaryMemory},
@@ -1177,6 +1178,8 @@ impl WgpuStream {
 
 #[cfg(not(target_family = "wasm"))]
 mod __submission_load {
+    use cubecl_maraca::log;
+
     #[derive(Default, Debug)]
     pub enum SubmissionLoad {
         Init {

@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use super::{
     DEDICATED_POOL_POS, ManagedMemoryBinding, ManagedMemoryDescriptor, ManagedMemoryHandle,
     MemoryAllocationMode, MemoryConfiguration, MemoryLocation, MemoryPoolsReport,

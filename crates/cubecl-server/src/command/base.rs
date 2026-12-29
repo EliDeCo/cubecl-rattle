@@ -10,6 +10,7 @@
 //! and reclaim policy, when the drop queue may be flushed, what a copy stages.
 //! The calls that are not are [`Driver`](super::Driver)'s.
 
+use cubecl_maraca::log;
 use super::stream_copies::StreamCopies;
 use super::{CopyLayout, DeviceResource, DeviceStream, Driver, Staging};
 use crate::id::KernelId;

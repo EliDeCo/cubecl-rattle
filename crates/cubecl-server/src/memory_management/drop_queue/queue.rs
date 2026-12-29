@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use crate::server::ServerError;
 use alloc::vec::Vec;
 use cubecl_common::bytes::Bytes;

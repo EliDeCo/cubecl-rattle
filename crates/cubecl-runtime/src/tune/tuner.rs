@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use alloc::boxed::Box;
 // #[cfg(persistence)]
 // use alloc::format;

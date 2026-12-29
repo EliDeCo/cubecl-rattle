@@ -34,7 +34,7 @@ cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", defau
 cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 
 # Runtime Deps
-log = { workspace = true }
+# log = { workspace = true }
 tynm = { workspace = true }
 
 # ** Please make sure all dependencies support no_std when std is disabled **

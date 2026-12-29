@@ -58,7 +58,7 @@ derive-new = { workspace = true }
 derive_more = { workspace = true }
 half = { workspace = true }
 itertools = { workspace = true }
-log = { workspace = true }
+# log = { workspace = true }
 # num-traits = { workspace = true }
 paste = { workspace = true }
 pliron = { workspace = true }

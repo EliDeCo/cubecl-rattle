@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use crate::device_events::{Event, EventApi};
 #[cfg(multi_threading)]
 use crate::memory_management::drop_queue;

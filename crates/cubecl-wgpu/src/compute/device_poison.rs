@@ -9,6 +9,7 @@
 //! The device is marked poisoned here when the callback fires, shared by every
 //! stream on the device, and every sync point checks it
 
+use cubecl_maraca::log;
 use cubecl_server::driver::DevicePoison;
 use cubecl_server::server::ServerError;
 use std::sync::{Arc, OnceLock};

@@ -66,7 +66,6 @@ linkme-impl v0.3.37 - Implementation detail of the linkme crate
 linkme v0.3.37 - Safe cross-platform linker shenanigans
 litrs v1.0.0 - Parse and inspect Rust literals (i.e. tokens in the Rust programming language representing fixed values). Particularly useful for proc macros, but can also be used outside of a proc-macro context.
 lock_api v0.4.14 - Wrappers to create fully-featured Mutex and RwLock types. Compatible with no_std.
-log v0.4.34 - A lightweight logging facade for Rust
 memchr v2.8.3 - Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search and single substring search.
 mutants v0.0.3 - Decorator attributes to be used with cargo-mutants
 naga-types v30.0.1 - Common types for naga and wgpu

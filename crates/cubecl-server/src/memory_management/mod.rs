@@ -3,6 +3,7 @@
 //! The value types a client sees — reports, configuration, the handle itself —
 //! are `cubecl-runtime`'s and re-exported here.
 
+use cubecl_maraca::log;
 pub use cubecl_runtime::memory_management::*;
 
 pub(crate) mod memory_pool;

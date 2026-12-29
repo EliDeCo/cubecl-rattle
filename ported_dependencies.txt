@@ -15,3 +15,4 @@ replaced num-traits with num_traits for checked conversions between whole number
 replaced ident_case with our own Rust code for changing the case of names in the macros (temporary: mirrors the heck seed, to be swapped for it later)
 replaced inflections with the same Rust code as ident_case (temporary: mirrors the heck seed, to be swapped for it later)
 replaced rustc_apfloat with our own Rattle code for writing float constants as text (uses the digit functions in Rattle's core, no seed) and our own Rust code for the layout of that text (temporary, until the calling code is in Rattle too; pliron still depends on rustc_apfloat)
+replaced log with our own Rust code for messages to whoever runs the program (temporary: only uses what Rattle's standard library has too, to be swapped for it later, no seed; shown with CUBECL_LOG; the CUDA, HIP, Metal and CPU crates and xtask still list log)

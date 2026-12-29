@@ -1,3 +1,4 @@
+use cubecl_maraca::log;
 use alloc::boxed::Box;
 
 use cubecl_common::profile::{Duration, Instant, ProfileDuration, ProfileTicks};
