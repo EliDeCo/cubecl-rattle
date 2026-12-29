@@ -8,16 +8,25 @@ pub type DynFut<T> = Pin<Box<dyn Future<Output = T> + Send>>;
 /// Spawns a future to run detached. This will use a thread on native, or the browser runtime
 /// on WASM.
 pub fn spawn_detached(fut: impl Future<Output = ()> + Send + 'static) {
-    cfg_if::cfg_if! {
-        if #[cfg(target_family = "wasm")] {
-            wasm_bindgen_futures::spawn_local(fut);
-        } else if #[cfg(feature = "std")] {
-            std::thread::spawn(|| block_on(fut));
-        } else {
-            drop(fut); // Just to prevent unused.
-            panic!("spawn_detached is only supported with 'std' or on 'wasm' targets");
-        }
+    // cfg_if::cfg_if! {
+    //     if #[cfg(target_family = "wasm")] {
+    #[cfg(target_family = "wasm")]
+    {
+        wasm_bindgen_futures::spawn_local(fut);
     }
+    //     } else if #[cfg(feature = "std")] {
+    #[cfg(all(not(target_family = "wasm"), feature = "std"))]
+    {
+        std::thread::spawn(|| block_on(fut));
+    }
+    //     } else {
+    #[cfg(all(not(target_family = "wasm"), not(feature = "std")))]
+    {
+        drop(fut); // Just to prevent unused.
+        panic!("spawn_detached is only supported with 'std' or on 'wasm' targets");
+    }
+    //     }
+    // }
 }
 
 /// Block until the [future](Future) is completed and returns the result.

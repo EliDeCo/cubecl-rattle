@@ -54,7 +54,7 @@ internment = { workspace = true, features = [
     # "serde",
 ] }
 # itertools = { workspace = true }
-num-complex = { workspace = true }
+# num-complex = { workspace = true }
 # num-integer = { workspace = true }
 # num-traits = { workspace = true }
 # serde = { workspace = true, optional = true, features = ["rc"] }
@@ -64,4 +64,4 @@ spin = { workspace = true }
 variadics_please = { workspace = true }
 
 # hashbrown = { workspace = true }
-portable-atomic = { workspace = true }
+# portable-atomic = { workspace = true }

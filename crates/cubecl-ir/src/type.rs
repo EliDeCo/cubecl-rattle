@@ -248,10 +248,12 @@ impl ElemType {
                 UIntKind::U64 => core::mem::size_of::<u64>(),
             },
             ElemType::Complex(ComplexKind::C32) => {
-                core::mem::size_of::<num_complex::Complex<f32>>()
+                // core::mem::size_of::<num_complex::Complex<f32>>()
+                core::mem::size_of::<[f32; 2]>()
             }
             ElemType::Complex(ComplexKind::C64) => {
-                core::mem::size_of::<num_complex::Complex<f64>>()
+                // core::mem::size_of::<num_complex::Complex<f64>>()
+                core::mem::size_of::<[f64; 2]>()
             }
             ElemType::Bool => core::mem::size_of::<bool>(),
         }
@@ -844,23 +846,23 @@ macro_rules! impl_into_value {
     };
 }
 
-impl From<num_complex::Complex<f32>> for ExpandValue {
-    fn from(value: num_complex::Complex<f32>) -> Self {
-        ExpandValue::Constant {
-            value: ConstantValue::Complex(value.re as f64, value.im as f64),
-            ty: ElemType::Complex(ComplexKind::C32),
-        }
-    }
-}
+// impl From<num_complex::Complex<f32>> for ExpandValue {
+//     fn from(value: num_complex::Complex<f32>) -> Self {
+//         ExpandValue::Constant {
+//             value: ConstantValue::Complex(value.re as f64, value.im as f64),
+//             ty: ElemType::Complex(ComplexKind::C32),
+//         }
+//     }
+// }
 
-impl From<num_complex::Complex<f64>> for ExpandValue {
-    fn from(value: num_complex::Complex<f64>) -> Self {
-        ExpandValue::Constant {
-            value: ConstantValue::Complex(value.re, value.im),
-            ty: ElemType::Complex(ComplexKind::C64),
-        }
-    }
-}
+// impl From<num_complex::Complex<f64>> for ExpandValue {
+//     fn from(value: num_complex::Complex<f64>) -> Self {
+//         ExpandValue::Constant {
+//             value: ConstantValue::Complex(value.re, value.im),
+//             ty: ElemType::Complex(ComplexKind::C64),
+//         }
+//     }
+// }
 
 impl_into_value!(
     bool => ElemType::Bool,

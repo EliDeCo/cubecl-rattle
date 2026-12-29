@@ -198,16 +198,35 @@ impl WgslCompiler {
     }
 }
 
+/// Turns a kernel name into a valid folder name.
+#[cfg(feature = "pliron-dump")]
+fn folder_name(name: &str) -> std::string::String {
+    if !name.is_empty() && name.chars().all(|c| c == '.') {
+        return "_".into();
+    }
+    let mut out: std::string::String = name
+        .chars()
+        .map(|c| match c {
+            '/' | '?' | '<' | '>' | '\\' | ':' | '*' | '|' | '"' => '_',
+            '\0'..='\x1f' | '\u{80}'..='\u{9f}' => '_',
+            c => c,
+        })
+        .collect();
+    out.truncate(out.floor_char_boundary(255));
+    out
+}
+
 #[cfg(feature = "pliron-dump")]
 pub fn kernel_dir_name(name: &str) -> Option<std::path::PathBuf> {
     if let Ok(dir) = std::env::var("CUBECL_DEBUG_PLIRON") {
-        let path = sanitize_filename::sanitize_with_options(
-            name,
-            sanitize_filename::Options {
-                replacement: "_",
-                ..Default::default()
-            },
-        );
+        // let path = sanitize_filename::sanitize_with_options(
+        //     name,
+        //     sanitize_filename::Options {
+        //         replacement: "_",
+        //         ..Default::default()
+        //     },
+        // );
+        let path = folder_name(name);
         let dir = std::path::PathBuf::from(dir).join(&path);
         std::fs::create_dir_all(&dir).unwrap();
         Some(dir)

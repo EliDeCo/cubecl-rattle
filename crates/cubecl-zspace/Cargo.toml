@@ -31,4 +31,4 @@ cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 #     # "serde",
 # ] }
 # serde = { workspace = true }
-derive-new = { workspace = true }
+# derive-new = { workspace = true }

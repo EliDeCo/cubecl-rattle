@@ -45,9 +45,10 @@ impl ToTokens for Launch {
         };
 
         if self.args.debug.is_present() {
-            let file = syn::parse_file(&out.to_string()).unwrap();
-            let tokens = prettyplease::unparse(&file);
-            panic!("{tokens}");
+            // let file = syn::parse_file(&out.to_string()).unwrap();
+            // let tokens = prettyplease::unparse(&file);
+            // panic!("{tokens}");
+            panic!("{out}");
         }
         tokens.extend(out);
     }

@@ -93,14 +93,17 @@ pub trait RuntimeConfig:
     fn get() -> Arc<Self> {
         let mut state = Self::storage().lock();
         if state.as_ref().is_none() {
-            cfg_if::cfg_if! {
-                if #[cfg(std_io)] {
-                    let config = Self::from_current_dir();
-                    let config = config.override_from_env();
-                } else {
-                    let config = Self::default();
-                }
-            }
+            // cfg_if::cfg_if! {
+            //     if #[cfg(std_io)] {
+            #[cfg(std_io)]
+            let config = Self::from_current_dir();
+            #[cfg(std_io)]
+            let config = config.override_from_env();
+            //     } else {
+            #[cfg(not(std_io))]
+            let config = Self::default();
+            //     }
+            // }
 
             let config = Arc::new(config);
             *state = Some(config.clone());

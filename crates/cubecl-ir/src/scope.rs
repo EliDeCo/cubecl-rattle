@@ -10,7 +10,11 @@ use core::{
     sync::atomic::Ordering,
 };
 use cubecl_common::format::type_name_sanitized;
-use cubecl_environment::{collections::HashMap, sync::Mutex};
+// use cubecl_environment::{collections::HashMap, sync::Mutex};
+use cubecl_environment::{
+    collections::HashMap,
+    sync::{AtomicUsize, Mutex},
+};
 use derive_more::{Eq, PartialEq};
 use pliron::{
     attribute::AttrObj,
@@ -36,7 +40,7 @@ use pliron::{
     r#type::{TypeHandle, Typed, type_cast},
     value::Value,
 };
-use portable_atomic::AtomicUsize;
+// use portable_atomic::AtomicUsize;
 use spin::LazyLock;
 
 use crate::{

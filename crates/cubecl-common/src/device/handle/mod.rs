@@ -12,7 +12,8 @@ mod channel;
 #[allow(dead_code)]
 mod mutex;
 
-#[cfg(feature = "std")]
+// #[cfg(feature = "std")]
+#[cfg(all(feature = "std", not(multi_threading)))]
 #[allow(dead_code)]
 mod reentrant;
 
@@ -241,7 +242,8 @@ mod tests_mutex {
     include!("./tests.rs");
 }
 
-#[cfg(test)]
+// #[cfg(test)]
+#[cfg(all(test, feature = "std", not(multi_threading)))]
 mod tests_reentrant {
     type DeviceHandle<S> = super::DeviceHandle<S, reentrant::ReentrantMutexDeviceHandle>;
 

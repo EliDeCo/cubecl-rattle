@@ -760,7 +760,6 @@ version = "0.11.4"
 dependencies = [
  "bytemuck",
  "bytes",
- "cfg-if",
  "cfg_aliases",
  "criterion",
  "cubecl-maraca",
@@ -835,10 +834,8 @@ dependencies = [
  "derive-new",
  "derive_more",
  "internment",
- "num-complex",
  "pliron",
  "pliron-spirv",
- "portable-atomic",
  "spin",
  "variadics_please",
 ]
@@ -866,9 +863,7 @@ name = "cubecl-macros"
 version = "0.11.4"
 dependencies = [
  "darling 0.24.1",
- "derive-new",
  "derive_more",
- "prettyplease",
  "proc-macro2",
  "quote",
  "syn 3.0.4",
@@ -953,8 +948,6 @@ dependencies = [
 name = "cubecl-runtime"
 version = "0.11.4"
 dependencies = [
- "bytemuck",
- "cfg-if",
  "cfg_aliases",
  "cubecl-common",
  "cubecl-environment",
@@ -979,7 +972,6 @@ name = "cubecl-server"
 version = "0.11.4"
 dependencies = [
  "bytemuck",
- "cfg-if",
  "cfg_aliases",
  "cubecl-common",
  "cubecl-environment",
@@ -988,8 +980,6 @@ dependencies = [
  "cubecl-runtime",
  "cubecl-zspace",
  "derive-new",
- "derive_more",
- "pliron",
  "rand 0.10.2",
  "serde_json",
  "serial_test",
@@ -1031,7 +1021,6 @@ dependencies = [
  "cubecl-maraca",
  "cubecl-runtime",
  "paste",
- "spin",
  "test-log",
  "variadics_please",
 ]
@@ -1042,7 +1031,6 @@ version = "0.11.4"
 dependencies = [
  "ash",
  "bytemuck",
- "cfg-if",
  "cfg_aliases",
  "cubecl-common",
  "cubecl-core",
@@ -1062,7 +1050,6 @@ dependencies = [
  "paste",
  "pliron",
  "renderdoc",
- "sanitize-filename",
  "test-log",
  "tracel-ash",
  "tracing",
@@ -1077,7 +1064,6 @@ name = "cubecl-zspace"
 version = "0.11.4"
 dependencies = [
  "cubecl-maraca",
- "derive-new",
 ]
 
 [[package]]
@@ -2491,16 +2477,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "num-complex"
-version = "0.4.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73f88a1307638156682bada9d7604135552957b7818057dcef22705b4d509495"
-dependencies = [
- "bytemuck",
- "num-traits",
-]
-
-[[package]]
 name = "num-conv"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3002,16 +2978,6 @@ name = "presser"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e8cf8e6a8aa66ce33f63993ffc4ea4271eb5b0530a9002db8455ea6050c77bfa"
-
-[[package]]
-name = "prettyplease"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bfe0f4c752e450fc2faf62654f1c134747922825d5b04ca717b8874f41a40c0"
-dependencies = [
- "proc-macro2",
- "syn 3.0.4",
-]
 
 [[package]]
 name = "proc-macro2"

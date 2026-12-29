@@ -474,14 +474,22 @@ pub fn init_device_with_api<G: GraphicsApi>(
 /// [`init_setup_async`].
 /// With `msl` enabled, an explicitly selected Metal API also panics if native MSL is unavailable.
 pub fn init_setup<G: GraphicsApi>(device: &WgpuDevice, options: RuntimeOptions) -> WgpuSetup {
-    cfg_if::cfg_if! {
-        if #[cfg(target_family = "wasm")] {
-            let _ = (device, options);
-            panic!("Creating a wgpu setup synchronously is unsupported on wasm. Use init_async instead");
-        } else {
-            future::block_on(init_setup_async::<G>(device, options))
-        }
+    // cfg_if::cfg_if! {
+    //     if #[cfg(target_family = "wasm")] {
+    #[cfg(target_family = "wasm")]
+    {
+        let _ = (device, options);
+        panic!(
+            "Creating a wgpu setup synchronously is unsupported on wasm. Use init_async instead"
+        );
     }
+    //     } else {
+    #[cfg(not(target_family = "wasm"))]
+    {
+        future::block_on(init_setup_async::<G>(device, options))
+    }
+    //     }
+    // }
 }
 
 /// Initialize a client on the given device with the given options.

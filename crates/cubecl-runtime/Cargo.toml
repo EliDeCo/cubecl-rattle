@@ -46,8 +46,8 @@ tracing = ["dep:tracing", "cubecl-common/tracing", "cubecl-ir/tracing"]
 # log = { workspace = true }
 tracing = { workspace = true, features = ["attributes"], optional = true }
 
-bytemuck = { workspace = true }
-cfg-if = { workspace = true }
+# bytemuck = { workspace = true }
+# cfg-if = { workspace = true }
 # `serde` and `hash` are needed unconditionally (StableHash in id/kernel/
 # compiler, PartialEq on BenchmarkComputations) — not just by the persistent
 # cache, so they can't live only in the desktop target section below.

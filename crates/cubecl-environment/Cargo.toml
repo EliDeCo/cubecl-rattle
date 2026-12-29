@@ -57,7 +57,7 @@ tracing = { workspace = true, features = ["attributes"], optional = true }
 
 # ** Please make sure all dependencies support no_std when std is disabled **
 bytemuck = { workspace = true, features = ["derive"] }
-cfg-if = { workspace = true }
+# cfg-if = { workspace = true }
 # foldhash = { workspace = true }
 # hashbrown = { workspace = true }
 # rand = { workspace = true }
@@ -82,7 +82,7 @@ bytes = { workspace = true, optional = true }
 # ], default-features = false, optional = true }
 
 # backtrace = { workspace = true, optional = true, features = ["std"] }
-parking_lot = { workspace = true, optional = true }
+# parking_lot = { workspace = true, optional = true }
 
 [target.'cfg(target_has_atomic = "ptr")'.dependencies]
 # `oneshot` reaches for compare-and-swap with no way to route around its
@@ -127,6 +127,8 @@ tokio = { workspace = true, optional = true, default-features = false, features 
 ] }
 
 [target.'cfg(target_family = "wasm")'.dependencies]
+# Only the device handle for targets without threads uses it
+parking_lot = { workspace = true, optional = true }
 js-sys = { workspace = true, optional = true }
 wasm-bindgen = { workspace = true, optional = true }
 wasm-bindgen-futures = { workspace = true }
@@ -139,7 +141,9 @@ web-sys = { workspace = true, optional = true, features = [
 ] }
 
 # Default dependency for all targets
-[target.'cfg(not(target_os = "none"))'.dependencies]
+# [target.'cfg(not(target_os = "none"))'.dependencies]
+# Only for browsers, everything else uses `std::time`
+[target.'cfg(all(target_family = "wasm", not(target_os = "none")))'.dependencies]
 web-time = { workspace = true }
 
 # Only for true no_std / embedded targets

@@ -49,7 +49,7 @@ paste = { workspace = true }
 variadics_please = { workspace = true }
 
 # no_std compat
-spin = { workspace = true }
+# spin = { workspace = true }
 
 
 [dev-dependencies]

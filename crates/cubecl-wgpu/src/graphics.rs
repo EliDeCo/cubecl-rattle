@@ -119,15 +119,24 @@ impl AutoGraphicsApi {
             return alloc::vec![backend];
         }
 
-        cfg_if::cfg_if! {
-            if #[cfg(target_family = "wasm")] {
-                alloc::vec![Backend::BrowserWebGpu]
-            } else if #[cfg(target_os = "macos")] {
-                alloc::vec![Backend::Metal]
-            } else {
-                alloc::vec![Backend::Vulkan, Backend::Dx12, Backend::Gl]
-            }
+        // cfg_if::cfg_if! {
+        //     if #[cfg(target_family = "wasm")] {
+        #[cfg(target_family = "wasm")]
+        {
+            alloc::vec![Backend::BrowserWebGpu]
         }
+        //     } else if #[cfg(target_os = "macos")] {
+        #[cfg(all(not(target_family = "wasm"), target_os = "macos"))]
+        {
+            alloc::vec![Backend::Metal]
+        }
+        //     } else {
+        #[cfg(not(any(target_family = "wasm", target_os = "macos")))]
+        {
+            alloc::vec![Backend::Vulkan, Backend::Dx12, Backend::Gl]
+        }
+        //     }
+        // }
     }
 }
 

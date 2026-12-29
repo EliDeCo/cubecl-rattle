@@ -71,7 +71,6 @@ naga-types v30.0.1 - Common types for naga and wgpu
 naga v30.0.1 - Shader translator and validator. Part of the wgpu project
 nom v8.0.0 - A byte-oriented, zero-copy, parser combinators library
 normalization v0.11.4 -
-num-complex v0.4.6 - Complex numbers implementation for Rust
 once_cell v1.21.4 - Single assignment cells and lazy values.
 once_vec v0.4.0 - Safe grow-only vector based on OnceCell
 ordered-float v5.5.0 - Wrappers for total ordering on floats
@@ -81,9 +80,7 @@ paste v1.0.15 - Macros for all your token pasting needs
 pkg-config v0.3.34 - A library to run the pkg-config system tool at build time in order to be used in Cargo build scripts.
 pliron-derive v0.19.0 - Derive macros for pliron
 pliron v0.19.0 - Programming Languages Intermediate RepresentatiON
-portable-atomic v1.15.0 - Portable atomic types including support for 128-bit atomics, atomic float, etc.
 presser v0.3.1 - A crate to help you copy things into raw buffers without invoking spooky action at a distance (undefined behavior).
-prettyplease v0.3.0 - A minimal `syn` syntax tree pretty-printer
 proc-macro2 v1.0.107 - A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case.
 profiling v1.0.18 - This crate provides a very thin abstraction over other profiler crates.
 quote v1.0.47 - Quasi-quoting macro quote!(...)
@@ -97,11 +94,8 @@ rustc-hash v1.1.0 - speed, non-cryptographic hash used in rustc
 rustc-hash v2.1.3 - A speedy, non-cryptographic hashing algorithm used by rustc
 rustc_version v0.4.1 - A library for querying the version of a installed rustc compiler
 safe_arch v1.2.0 - Crate that exposes `core::arch` safely via `#[cfg()]`.
-sanitize-filename v0.6.0 - A simple filename sanitizer, based on Node's sanitize-filename
 scopeguard v1.2.0 - A RAII scope guard that will run a given closure when it goes out of scope, even if the code between panics (assuming unwinding panic). Defines the macros `defer!`, `defer_on_unwind!`, `defer_on_success!` as shorthands for guards with one of the implemented strategies.
 semver v1.0.28 - Parser and evaluator for Cargo's flavor of Semantic Versioning
-serde_core v1.0.229 - Serde traits only, with no support for derive -- use the `serde` crate instead
-serde v1.0.229 - A generic serialization/deserialization framework
 slotmap v1.1.1 - Slotmap data structure
 spin v0.12.3 - Spin-based synchronization primitives
 spirv v0.4.0+sdk-1.4.341.0 - Rust definition of SPIR-V structs and enums
@@ -122,7 +116,6 @@ utf8-chars v3.0.7 - Char-by-char iterator and `read_char` method for `BufRead`.
 variadics_please v2.0.0 - Implement things as if rust had variadics
 version_check v0.9.5 - Tiny crate to check the version of the installed/running rustc.
 wayland-sys v0.31.11 - FFI bindings to the various libwayland-*.so libraries. You should only need this crate if you are working on custom wayland protocol extensions. Look at the crate wayland-client for usable bindings.
-web-time v1.1.0 - Drop-in replacement for std::time for Wasm in browsers
 wgpu-core-deps-windows-linux-android v30.0.1 - Feature unification helper crate for the Windows/Linux/Android platforms
 wgpu-core v30.0.1 - Core implementation logic of wgpu, the cross-platform, safe, pure-rust graphics API
 wgpu-hal v30.0.1 - Hardware abstraction layer for wgpu, the cross-platform, safe, pure-rust graphics API
