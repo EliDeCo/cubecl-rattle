@@ -100,7 +100,10 @@ pub fn format_debug<F: core::fmt::Debug>(string: &F) -> String {
 
 /// Provide a short, sanitized type name for use in function or file names
 pub fn type_name_short_sanitized<T>() -> String {
-    let name = tynm::type_name::<T>();
+    // let name = tynm::type_name::<T>();
+    let name = core::any::type_name::<T>();
+    let name = name.split('<').next().unwrap_or(name);
+    let name = name.rsplit("::").next().unwrap_or(name);
     name.replace(|c: char| !c.is_alphanumeric() && c != '_', "_")
 }
 

@@ -1,4 +1,5 @@
-use core::{cell::Ref, fmt};
+// use core::{cell::Ref, fmt};
+use core::{any::Any, cell::Ref, fmt};
 
 use alloc::format;
 use cubecl_ir::{
@@ -60,6 +61,8 @@ pub fn compute_lcm_analyses(ctx: &Context, op: Ptr<Operation>) -> Result<Dataflo
     let memory_kill_sets = collect_memory_kill_sets(ctx, &solver, op);
 
     let should_init = |analysis: &dyn DataflowAnalysis| {
+        // analysis.is::<AvailableAnalysis>() || analysis.is::<AnticipatedAnalysis>()
+        let analysis = analysis as &dyn Any;
         analysis.is::<AvailableAnalysis>() || analysis.is::<AnticipatedAnalysis>()
     };
 

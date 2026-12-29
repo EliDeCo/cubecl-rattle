@@ -49,10 +49,10 @@ derive_more = { workspace = true, features = ["from", "eq"] }
 # float-ord = { workspace = true }
 # foldhash = { workspace = true }
 # half = { workspace = true }
-internment = { workspace = true, features = [
-    "intern",
-    # "serde",
-] }
+# internment = { workspace = true, features = [
+#     "intern",
+#     # "serde",
+# ] }
 # itertools = { workspace = true }
 # num-complex = { workspace = true }
 # num-integer = { workspace = true }

@@ -1,5 +1,6 @@
 use core::{
-    any::{TypeId, type_name},
+    // any::{TypeId, type_name},
+    any::{Any, TypeId, type_name},
     cell::RefCell,
     hash::{/* BuildHasher, */ Hash, Hasher},
     marker::PhantomData,
@@ -10,7 +11,7 @@ use alloc::{boxed::Box, collections::VecDeque, rc::Rc, vec::Vec};
 use cubecl_environment::collections::HashMap;
 use cubecl_ir::prelude::*;
 use cubecl_maraca::hash::Foldhash;
-use downcast_rs::{Downcast, impl_downcast};
+// use downcast_rs::{Downcast, impl_downcast};
 // use foldhash::fast::FixedState;
 use pliron::{
     basic_block::BasicBlock,
@@ -73,7 +74,8 @@ mod solver {
         #[track_caller]
         pub fn deref(&self) -> Ref<'_, T> {
             Ref::map(self.value.borrow(), |value| {
-                value.downcast_ref::<T>().unwrap()
+                // value.downcast_ref::<T>().unwrap()
+                (value as &dyn Any).downcast_ref::<T>().unwrap()
             })
         }
     }
@@ -89,7 +91,8 @@ mod solver {
         #[track_caller]
         fn deref(&self) -> RefMut<'_, T> {
             RefMut::map(self.value.borrow_mut(), |value| {
-                value.downcast_mut::<T>().unwrap()
+                // value.downcast_mut::<T>().unwrap()
+                (value as &mut dyn Any).downcast_mut::<T>().unwrap()
             })
         }
     }
@@ -484,7 +487,8 @@ pub trait AnalysisState: PrintableState + Sized + 'static {
     fn on_update(&self, ctx: &Context, solver: &DataflowSolver);
 }
 
-pub trait DataflowAnalysis: Downcast {
+// pub trait DataflowAnalysis: Downcast {
+pub trait DataflowAnalysis: Any {
     /// Verify analysis can be run on the solver. Should be used to verify required analyses are
     /// loaded.
     fn verify(&self, solver: &DataflowSolver, ctx: &Context, root: Ptr<Operation>) -> Result<()> {
@@ -512,8 +516,9 @@ pub trait DataflowAnalysis: Downcast {
         let _ = (solver, ctx, root);
     }
 }
-impl_downcast!(DataflowAnalysis);
+// impl_downcast!(DataflowAnalysis);
 
-pub trait PrintableState: Printable + Downcast {}
+// pub trait PrintableState: Printable + Downcast {}
+pub trait PrintableState: Printable + Any {}
 impl<T: Printable + 'static> PrintableState for T {}
-impl_downcast!(PrintableState);
+// impl_downcast!(PrintableState);

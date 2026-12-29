@@ -3,19 +3,24 @@ use crate::{
     AddressType, ContextExt, Scope, typed_vec_attr,
     types::{scalar::*, spirv::ClampMode},
 };
-use alloc::vec::Vec;
+// use alloc::vec::Vec;
+use alloc::{boxed::Box, vec::Vec};
 use core::fmt::Display;
 use cubecl_common::{
     e2m1, e2m1x2, e2m3, e3m2, e4m3, e5m2, flex32,
     quant::scheme::{QuantValue, ScaleDtype},
     tf32, ue8m0,
 };
+use cubecl_environment::{
+    collections::HashMap,
+    sync::{LazyLock, Mutex},
+};
 use cubecl_macros_internal::TypeHash;
 use derive_more::{Display, From};
 // use half::{bf16, f16};
 use cubecl_maraca::float::{bf16, f16};
 
-pub use internment::Intern;
+// pub use internment::Intern;
 use pliron::{
     builtin::types::{IntegerType, Signedness},
     context::Context,
@@ -472,7 +477,8 @@ pub enum AddressSpace {
 typed_vec_attr!(AddressSpace, "cube.address_spaces", AddressSpaceVecAttr);
 
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, PartialOrd, Ord)]
+// #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Type {
     /// Scalar type containing a single storage element
     Scalar(ElemType),
@@ -480,36 +486,47 @@ pub enum Type {
     /// arrival tokens and tensor map descriptor.
     Opaque(OpaqueType),
     /// Vector wrapping `n` storage elements
-    Vector(Intern<Type>, VectorSize),
+    // Vector(Intern<Type>, VectorSize),
+    Vector(&'static Type, VectorSize),
     /// No defined physical representation, purely semantic. i.e. barrier, pipeline
     Semantic(SemanticType),
     /// Atomically accessed version of `Type`
-    Atomic(Intern<Type>),
+    // Atomic(Intern<Type>),
+    Atomic(&'static Type),
 }
 
-/// `Intern` hashes the pointer, not the values, leading to unstable hashes across runs.
-/// Fix this by manually hashing the value.
-impl core::hash::Hash for Type {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        core::mem::discriminant(self).hash(state);
-        match self {
-            Type::Scalar(storage_type) => storage_type.hash(state),
-            Type::Opaque(opaque) => opaque.hash(state),
-            Type::Vector(intern, size) => {
-                intern.as_ref().hash(state);
-                size.hash(state);
-            }
-            Type::Semantic(semantic_type) => semantic_type.hash(state),
-            Type::Atomic(intern) => intern.as_ref().hash(state),
-        }
-    }
-}
+// /// `Intern` hashes the pointer, not the values, leading to unstable hashes across runs.
+// /// Fix this by manually hashing the value.
+// impl core::hash::Hash for Type {
+//     fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
+//         core::mem::discriminant(self).hash(state);
+//         match self {
+//             Type::Scalar(storage_type) => storage_type.hash(state),
+//             Type::Opaque(opaque) => opaque.hash(state),
+//             Type::Vector(intern, size) => {
+//                 intern.as_ref().hash(state);
+//                 size.hash(state);
+//             }
+//             Type::Semantic(semantic_type) => semantic_type.hash(state),
+//             Type::Atomic(intern) => intern.as_ref().hash(state),
+//         }
+//     }
+// }
 
 pub type VectorSize = usize;
 
 impl Type {
-    pub fn intern(self) -> Intern<Type> {
-        Intern::new(self)
+    // pub fn intern(self) -> Intern<Type> {
+    //     Intern::new(self)
+    // }
+    /// Returns the one permanent copy of this type. Copies are never freed.
+    pub fn intern(self) -> &'static Type {
+        static TYPES: LazyLock<Mutex<HashMap<Type, &'static Type>>> =
+            LazyLock::new(Default::default);
+        *TYPES
+            .lock()
+            .entry(self)
+            .or_insert_with(|| Box::leak(Box::new(self)))
     }
 
     /// Create a new type
@@ -654,28 +671,30 @@ impl Display for AddressSpace {
 }
 
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, TypeHash, PartialOrd, Ord, Display)]
+// #[derive(Debug, Clone, Copy, PartialEq, Eq, TypeHash, PartialOrd, Ord, Display)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord, Display)]
 pub enum AggregateKind {
     #[display("ptr<{meta}, {inner_ty}>")]
     Ptr {
-        inner_ty: Intern<Type>,
+        // inner_ty: Intern<Type>,
+        inner_ty: &'static Type,
         meta: MetadataKind,
     },
 }
 
-/// Hashed by value rather than derived, for the same reason as [`Type`]: an [`Intern`] hashes the
-/// pointer it holds, which moves between runs.
-impl core::hash::Hash for AggregateKind {
-    fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
-        core::mem::discriminant(self).hash(state);
-        match self {
-            AggregateKind::Ptr { inner_ty, meta } => {
-                inner_ty.as_ref().hash(state);
-                meta.hash(state);
-            }
-        }
-    }
-}
+// /// Hashed by value rather than derived, for the same reason as [`Type`]: an [`Intern`] hashes the
+// /// pointer it holds, which moves between runs.
+// impl core::hash::Hash for AggregateKind {
+//     fn hash<H: core::hash::Hasher>(&self, state: &mut H) {
+//         core::mem::discriminant(self).hash(state);
+//         match self {
+//             AggregateKind::Ptr { inner_ty, meta } => {
+//                 inner_ty.as_ref().hash(state);
+//                 meta.hash(state);
+//             }
+//         }
+//     }
+// }
 
 impl AggregateKind {
     pub fn ptr(inner_ty: Type, meta: MetadataKind) -> Self {

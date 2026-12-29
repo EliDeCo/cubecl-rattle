@@ -33,7 +33,7 @@ pliron = { workspace = true }
 
 derive-new = { workspace = true }
 derive_more = { workspace = true }
-downcast-rs = { workspace = true }
+# downcast-rs = { workspace = true }
 # foldhash = { workspace = true }
 # hashbrown = { workspace = true }
 # hi_sparse_bitset = { workspace = true }

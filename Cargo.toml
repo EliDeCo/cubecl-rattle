@@ -43,7 +43,7 @@ derive_more = { version = "2", default-features = false, features = [
     "into",
 ] }
 # oneshot = { version = "0.2.1", default-features = false }
-tynm = { version = "0.2" }
+# tynm = { version = "0.2" }
 
 clap = { version = "4.6" }
 
@@ -133,9 +133,9 @@ half = { version = "2.5", features = [
 buildid = "1.0.5" # 1.0.5 is the min required for a fix
 bumpalo = "3"
 # cfg-if = "1.0.0"
-downcast-rs = "2"
+# downcast-rs = "2"
 # ident_case = "1"
-internment = "0.8"
+# internment = "0.8"
 itertools = { version = "0.15", default-features = false, features = [
     "use_alloc",
 ] }
