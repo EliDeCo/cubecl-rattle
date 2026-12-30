@@ -821,7 +821,6 @@ dependencies = [
 name = "cubecl-ir"
 version = "0.11.4"
 dependencies = [
- "bumpalo",
  "cubecl-common",
  "cubecl-environment",
  "cubecl-macros-internal",

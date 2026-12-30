@@ -1,11 +1,13 @@
 #![targets("x86_64-linux")]
 
+mod arenas;
 mod conversions;
 mod decimals;
 mod floats;
 mod hashes;
 mod integers;
 mod minifloats;
+pub use arenas::*;
 pub use conversions::*;
 pub use decimals::*;
 pub use floats::*;

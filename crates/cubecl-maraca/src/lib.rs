@@ -8,6 +8,8 @@
 extern crate alloc;
 extern crate std;
 
+/// Memory for values that are kept until the end
+pub mod arena;
 /// Waiting for futures, and channels between them
 pub mod r#async;
 /// Floats written in decimal

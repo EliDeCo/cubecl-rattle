@@ -1,0 +1,66 @@
+//! The calculations of an arena, for the Rust type in `crates/cubecl-maraca/src/arena.rs`.
+//!
+//! They work like Rattle's own `arena` library, which `maraca` can't link, and which can't grow. Every export is
+//! temporary, until the code that uses the arena is in Rattle too.
+
+/// The address for a value, at the end of the free bytes from `start` to `top`, or 0 if it doesn't fit.
+///
+/// `align` has to be a power of two, and `start` can't be 0.
+#[unsafe(no_mangle)]
+pub extern "C" fn arena_place(start: usize, top: usize, size: usize, align: usize) -> usize {
+    if size > top {
+        return 0;
+    }
+    let address = (top - size) & !align.wrapping_sub(1);
+    if address < start { 0 } else { address }
+}
+
+/// The size of the next block: twice the last one, at least 512, and enough for the value wherever the block starts.
+#[unsafe(no_mangle)]
+pub extern "C" fn arena_block_size(last: usize, size: usize, align: usize) -> usize {
+    let double = last.saturating_add(last);
+    let needed = size.saturating_add(align);
+    let larger = if double > needed { double } else { needed };
+    if larger > 512 { larger } else { 512 }
+}
+
+#[test]
+pub fn test_arena_place() {
+    // At the end, and then moved down to a multiple of 8 and of 64.
+    assert_eq!(arena_place(1000, 1512, 12, 1), 1500);
+    assert_eq!(arena_place(1000, 1512, 12, 8), 1496);
+    assert_eq!(arena_place(1000, 1512, 12, 64), 1472);
+    // An exact fit, one byte too many, and a full block.
+    assert_eq!(arena_place(1000, 1512, 512, 8), 1000);
+    assert_eq!(arena_place(1000, 1512, 513, 1), 0);
+    assert_eq!(arena_place(1000, 1000, 1, 1), 0);
+    // It would fit, but not at a multiple of 16.
+    assert_eq!(arena_place(1000, 1016, 16, 16), 0);
+    // Larger than any address in the block.
+    assert_eq!(arena_place(1000, 1512, 2000, 8), 0);
+    assert_eq!(arena_place(1000, 1512, usize::MAX, 8), 0);
+}
+
+#[test]
+pub fn test_arena_block_size() {
+    // The first block, the second, and values that need more.
+    assert_eq!(arena_block_size(0, 24, 8), 512);
+    assert_eq!(arena_block_size(512, 24, 8), 1024);
+    assert_eq!(arena_block_size(0, 1000, 8), 1008);
+    assert_eq!(arena_block_size(512, 5000, 64), 5064);
+    // Too large, which the caller then refuses.
+    assert_eq!(arena_block_size(usize::MAX, 24, 8), usize::MAX);
+    assert_eq!(arena_block_size(512, usize::MAX, 8), usize::MAX);
+}
+
+#[test]
+pub fn test_new_block_has_room() {
+    // Wherever the block starts, a value that decides its size fits.
+    for offset in 0usize..=64 {
+        let start = 4096 + offset;
+        let top = start + arena_block_size(0, 1000, 64);
+        let place = arena_place(start, top, 1000, 64);
+        assert!(place >= start);
+        assert!(place % 64 == 0);
+    }
+}

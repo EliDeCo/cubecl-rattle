@@ -128,7 +128,8 @@ impl_type_hash!(
     // portable_atomic::AtomicUsize,
     crate::EnumSet<T: EnumSetType>,
     // internment::Intern<T: ?Sized>,
-    bumpalo::Bump,
+    // bumpalo::Bump,
+    cubecl_maraca::arena::Arena,
     pliron::value::Value,
 );
 

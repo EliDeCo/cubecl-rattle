@@ -43,7 +43,7 @@ pliron = { workspace = true }
 pliron-spirv = { workspace = true, optional = true }
 # rustc_apfloat = { workspace = true }
 
-bumpalo = { workspace = true }
+# bumpalo = { workspace = true }
 derive-new = { workspace = true }
 derive_more = { workspace = true, features = ["from", "eq"] }
 # float-ord = { workspace = true }

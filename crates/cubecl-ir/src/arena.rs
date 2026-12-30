@@ -1,9 +1,10 @@
 use alloc::vec::Vec;
 
-use bumpalo::Bump;
+// use bumpalo::Bump;
 use cubecl_macros_internal::TypeHash;
+use cubecl_maraca::arena::Arena;
 
-/// Bump allocator that runs drop on non-trivially droppable values on reset.
+/// Bump allocator that runs drop on non-trivially droppable values when it is dropped.
 /// This is useful to prevent memory leaks without drastically affecting performance for the vast
 /// majority of values that do not need custom drops.
 ///
@@ -28,14 +29,15 @@ use cubecl_macros_internal::TypeHash;
 /// let mut pool = DropBump::new();
 /// let w = pool.alloc(Wrapper(&mut external));
 /// drop(external);
-/// pool.reset(); // Runs `drop_in_place::<Wrapper>`
+/// drop(pool); // Runs `drop_in_place::<Wrapper>`
 /// ```
 ///
 /// So don't do that.
 ///
 #[derive(Default, Debug, TypeHash)]
 pub struct DropBump {
-    bump: Bump,
+    // bump: Bump,
+    arena: Arena,
     drop_thunks: Vec<DropThunk>,
 }
 
@@ -52,15 +54,16 @@ impl DropBump {
         Default::default()
     }
 
-    pub fn reset(&mut self) {
-        for drop in self.drop_thunks.drain(..).rev() {
-            (drop.func)(drop.ptr)
-        }
-        self.bump.reset();
-    }
+    // pub fn reset(&mut self) {
+    //     for drop in self.drop_thunks.drain(..).rev() {
+    //         (drop.func)(drop.ptr)
+    //     }
+    //     self.bump.reset();
+    // }
 
     pub fn alloc<T>(&mut self, val: T) -> &mut T {
-        let ret = self.bump.alloc(val);
+        // let ret = self.bump.alloc(val);
+        let ret = self.arena.alloc(val);
 
         if core::mem::needs_drop::<T>() {
             self.drop_thunks.push(DropThunk {
@@ -70,6 +73,15 @@ impl DropBump {
         }
 
         ret
+    }
+}
+
+impl Drop for DropBump {
+    /// Drops the values, newest first. After this, the arena frees their memory.
+    fn drop(&mut self) {
+        for drop in self.drop_thunks.drain(..).rev() {
+            (drop.func)(drop.ptr)
+        }
     }
 }
 

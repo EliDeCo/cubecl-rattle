@@ -12,7 +12,6 @@ awint v0.19.0 - Arbitrary width integers
 bitflags v2.13.1 - A macro to generate structures which behave like bitflags.
 bit-set v0.10.0 - A set of bits
 bit-vec v0.9.1 - A vector of bits
-bumpalo v3.20.3 - A fast bump allocation arena for Rust.
 bytemuck_derive v1.12.0 - derive proc-macros for `bytemuck`
 bytemuck v1.25.2 - A crate for mucking around with piles of bytes.
 bytes v1.12.1 - Types and traits for working with bytes
