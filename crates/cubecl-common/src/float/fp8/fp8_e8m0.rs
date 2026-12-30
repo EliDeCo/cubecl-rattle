@@ -32,7 +32,8 @@ impl ue8m0 {
     /// other values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    #[cfg(feature = "float4")]
+    // #[cfg(feature = "float4")]
+    #[cfg(feature = "fp4")]
     pub fn from_f32(value: f32) -> ue8m0 {
         Self::from_f64(value as f64)
     }
@@ -45,9 +46,11 @@ impl ue8m0 {
     /// values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    #[cfg(feature = "float4")]
+    // #[cfg(feature = "float4")]
+    #[cfg(feature = "fp4")]
     pub fn from_f64(value: f64) -> ue8m0 {
-        ue8m0(float4::E8M0::from_f64(value).to_bits())
+        // ue8m0(float4::E8M0::from_f64(value).to_bits())
+        ue8m0(cubecl_maraca::minifloat::ue8m0::from_f64(value))
     }
 
     /// Converts a [`ue8m0`] into the underlying bit representation.
@@ -62,7 +65,8 @@ impl ue8m0 {
     /// This conversion is lossless as all values can be represented exactly in [`f32`].
     #[inline]
     #[must_use]
-    #[cfg(feature = "float4")]
+    // #[cfg(feature = "float4")]
+    #[cfg(feature = "fp4")]
     pub fn to_f32(self) -> f32 {
         self.to_f64() as f32
     }
@@ -72,9 +76,11 @@ impl ue8m0 {
     /// This conversion is lossless as all values can be represented exactly in [`f64`].
     #[inline]
     #[must_use]
-    #[cfg(feature = "float4")]
+    // #[cfg(feature = "float4")]
+    #[cfg(feature = "fp4")]
     pub fn to_f64(self) -> f64 {
-        float4::E8M0::from_bits(self.0).to_f64()
+        // float4::E8M0::from_bits(self.0).to_f64()
+        cubecl_maraca::minifloat::ue8m0::to_f64(self.0)
     }
 }
 
@@ -84,7 +90,8 @@ impl Display for ue8m0 {
     }
 }
 
-#[cfg(feature = "float4")]
+// #[cfg(feature = "float4")]
+#[cfg(feature = "fp4")]
 mod numeric {
     // use num_traits::{NumCast, ToPrimitive};
     use cubecl_maraca::num_traits::{self, NumCast, ToPrimitive};

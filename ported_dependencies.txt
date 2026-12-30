@@ -29,3 +29,5 @@ replaced downcast-rs with Any from Rust's standard library for getting stored op
 replaced tynm with type_name from Rust's standard library for the types in kernel names (Rattle's standard library has the same one, no seed)
 replaced internment with a global hash map for keeping one copy of each nested type (only uses what Rattle's standard library has too, no seed)
 replaced spin with the locks and one-time cells in Rust's standard library, plus a small cell of our own for loading that can fail and be tried again (only uses what Rattle's standard library has too, no seed; building without std is no longer possible; the CPU crate still lists spin, and pliron still depends on it)
+replaced float8 with our own Rattle code for converting to and from the two 8-bit floats (rounds like the half seed does, no seed; rattle_float could do part of it, but maraca can't build it as published)
+replaced float4 with our own Rattle code for converting to and from 4-bit floats and 8-bit powers of two (no seed)

@@ -25,6 +25,8 @@ pub mod integer;
 pub mod itertools;
 /// Messages for whoever runs the program
 pub mod log;
+/// Conversions for floats of 8 and 4 bits
+pub mod minifloat;
 /// Traits for what number types have in common, and conversions between them
 pub mod num_traits;
 /// Lists that keep a few items in place

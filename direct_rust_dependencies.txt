@@ -4,8 +4,6 @@ cfg_aliases v0.2.2 - A tiny utility to help save you a lot of effort with long w
 darling v0.24.1 - A proc-macro library for reading attributes into structs when implementing custom derives.
 derive_more v2.1.1 - Adds #[derive(x)] macros for more traits
 derive-new v0.7.0 - `#[derive(new)]` implements simple constructor functions for structs and enums.
-float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
-float8 v0.7.0 - 8-bit floating point types for Rust
 paste v1.0.15 - Macros for all your token pasting needs
 pliron v0.19.0 - Programming Languages Intermediate RepresentatiON
 proc-macro2 v1.0.107 - A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case.

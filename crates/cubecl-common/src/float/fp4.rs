@@ -4,9 +4,12 @@ use core::{
 };
 
 use bytemuck::{Pod, Zeroable};
-use float4::F4E2M1;
+// use float4::F4E2M1;
 // use num_traits::{NumCast, ToPrimitive};
-use cubecl_maraca::num_traits::{self, NumCast, ToPrimitive};
+use cubecl_maraca::{
+    minifloat,
+    num_traits::{self, NumCast, ToPrimitive},
+};
 
 /// A 4-bit floating point type with 2 exponent bits and 1 mantissa bit.
 ///
@@ -48,7 +51,8 @@ impl e2m1 {
     /// other values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub const fn from_f32(value: f32) -> e2m1 {
+    // pub const fn from_f32(value: f32) -> e2m1 {
+    pub fn from_f32(value: f32) -> e2m1 {
         Self::from_f64(value as f64)
     }
 
@@ -60,8 +64,10 @@ impl e2m1 {
     /// values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub const fn from_f64(value: f64) -> e2m1 {
-        e2m1(F4E2M1::from_f64(value).to_bits())
+    // pub const fn from_f64(value: f64) -> e2m1 {
+    pub fn from_f64(value: f64) -> e2m1 {
+        // e2m1(F4E2M1::from_f64(value).to_bits())
+        e2m1(minifloat::e2m1::from_f64(value))
     }
 
     /// Converts a [`e2m1`] into the underlying bit representation.
@@ -86,7 +92,8 @@ impl e2m1 {
     #[inline]
     #[must_use]
     pub fn to_f64(self) -> f64 {
-        F4E2M1::from_bits(self.0).to_f64()
+        // F4E2M1::from_bits(self.0).to_f64()
+        minifloat::e2m1::to_f64(self.0)
     }
 }
 

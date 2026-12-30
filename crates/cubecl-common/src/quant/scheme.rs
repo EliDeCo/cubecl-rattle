@@ -342,9 +342,9 @@ impl ScaleDtype {
 /// CUDA's `__nv_cvt_bfloat16raw_to_e8m0` (at `cudaRoundPosInf`) already do — a scale rounded down
 /// puts the block's largest value outside the quantization range.
 ///
-/// Lives here rather than on the `ue8m0` type so it is available without the `float4` feature:
+/// Lives here rather than on the `ue8m0` type so it is available without the `fp4` feature:
 /// serialization needs it, and `ue8m0` is a bare exponent, so the byte is the whole of it.
-/// (`ue8m0` itself is behind `fp8`, but its *conversions* come from `float4`, which is the gate
+/// (`ue8m0` itself is behind `fp8`, but its *conversions* are behind `fp4`, which is the gate
 /// that would otherwise reach serialization.) It has to keep answering what those conversions
 /// answer, which `the_ue8m0_codec_matches_the_storage_type` checks wherever they are compiled in.
 pub fn f32_to_ue8m0(scale: f32) -> u8 {
@@ -1026,7 +1026,7 @@ mod tests {
         /// Includes the rounding, which is the part that could plausibly drift — `ue8m0` rounds
         /// up, where a conversion would normally round to nearest.
         ///
-        /// Gated on `float4` rather than on this module's `fp8`, because that is where `ue8m0`'s
+        /// Gated on `fp4` rather than on this module's `fp8`, because that is where `ue8m0`'s
         /// conversions live — and it is exactly that split which is the reason the pair above
         /// exists at all.
         #[test]

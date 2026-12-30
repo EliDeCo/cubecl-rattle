@@ -6,9 +6,12 @@ use core::{
 };
 
 use bytemuck::{Pod, Zeroable};
-use float8::F8E5M2;
+// use float8::F8E5M2;
 // use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
-use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::{
+    minifloat,
+    num_traits::{self, Num, NumCast, One, ToPrimitive, Zero},
+};
 
 /// A 8-bit floating point type with 5 exponent bits and 2 mantissa bits.
 ///
@@ -16,9 +19,9 @@ use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 /// [`e4m3`](super::e4m3), E5M2 keeps IEEE 754 conventions: infinities at `S.11111.00` and NaN at
 /// `S.11111.{01,10,11}`, so six of its 256 encodings are NaN.
 ///
-/// `MAX`, `MIN`, `is_nan`, `MAX_EXP` and `MANTISSA_DIGITS` are spelled out here rather than
-/// delegated to `float8`, each for the reason given on the item itself. Every other constant
-/// delegates and agrees.
+/// `MAX`, `MIN`, `is_nan`, `MAX_EXP` and `MANTISSA_DIGITS` differ from those of the crate `float8`,
+/// which this type was built on, each for the reason given on the item itself. Every other constant
+/// is the same.
 ///
 /// See also the [minifloat overview](https://en.wikipedia.org/wiki/Minifloat).
 #[allow(non_camel_case_types)]
@@ -38,37 +41,46 @@ impl e5m2 {
     /// Minimum representable value, the negation of [`MAX`](Self::MAX).
     pub const MIN: e5m2 = Self::from_bits(0xFB);
     /// the difference between 1.0 and the next largest representable number.
-    pub const EPSILON: Self = Self::from_bits(F8E5M2::EPSILON.to_bits());
+    // pub const EPSILON: Self = Self::from_bits(F8E5M2::EPSILON.to_bits());
+    pub const EPSILON: Self = Self::from_bits(0x34);
     /// Minimum representable value
-    pub const MIN_POSITIVE: Self = Self::from_bits(F8E5M2::MIN_POSITIVE.to_bits());
+    // pub const MIN_POSITIVE: Self = Self::from_bits(F8E5M2::MIN_POSITIVE.to_bits());
+    pub const MIN_POSITIVE: Self = Self::from_bits(0x04);
     ///Approximate number of significant digits in base 10
-    pub const DIGITS: u32 = F8E5M2::DIGITS;
+    // pub const DIGITS: u32 = F8E5M2::DIGITS;
+    pub const DIGITS: u32 = 0;
     /// Number of mantissa digits, the 2 stored bits plus the implicit leading one.
     ///
     /// `F8E5M2::MANTISSA_DIGITS` counts only the stored bits, where [`f32`] and [`cubecl_maraca::float::f16`] both
     /// count the implicit one.
     pub const MANTISSA_DIGITS: u32 = 3;
     /// Maximum possible normal power of 10 exponent
-    pub const MAX_10_EXP: i32 = F8E5M2::MAX_10_EXP;
+    // pub const MAX_10_EXP: i32 = F8E5M2::MAX_10_EXP;
+    pub const MAX_10_EXP: i32 = 4;
     /// One greater than the maximum possible normal power of 2 exponent, matching [`f32::MAX_EXP`].
     ///
     /// [`MAX`](Self::MAX) is 1.75 * 2^15, so this is 16. `F8E5M2::MAX_EXP` is 15, not adding the one
     /// that [`f32`] and [`cubecl_maraca::float::f16`] do.
     pub const MAX_EXP: i32 = 16;
     /// Minimum possible normal power of 10 exponent
-    pub const MIN_10_EXP: i32 = F8E5M2::MIN_10_EXP;
+    // pub const MIN_10_EXP: i32 = F8E5M2::MIN_10_EXP;
+    pub const MIN_10_EXP: i32 = -4;
     /// Minimum possible normal power of 2 exponent
-    pub const MIN_EXP: i32 = F8E5M2::MIN_EXP;
+    // pub const MIN_EXP: i32 = F8E5M2::MIN_EXP;
+    pub const MIN_EXP: i32 = -13;
     /// The radix, or base, of the floating-point representation.
     pub const RADIX: u32 = 2;
     /// nan
     pub const NAN: Self = Self::from_bits(0xFFu8);
     /// Zero
-    pub const ZERO: e5m2 = Self::from_bits(F8E5M2::ZERO.to_bits());
+    // pub const ZERO: e5m2 = Self::from_bits(F8E5M2::ZERO.to_bits());
+    pub const ZERO: e5m2 = Self::from_bits(0x00);
     /// Negative Zero
-    pub const NEG_ZERO: e5m2 = Self::from_bits(F8E5M2::NEG_ZERO.to_bits());
+    // pub const NEG_ZERO: e5m2 = Self::from_bits(F8E5M2::NEG_ZERO.to_bits());
+    pub const NEG_ZERO: e5m2 = Self::from_bits(0x80);
     /// One
-    pub const ONE: e5m2 = Self::from_bits(F8E5M2::ONE.to_bits());
+    // pub const ONE: e5m2 = Self::from_bits(F8E5M2::ONE.to_bits());
+    pub const ONE: e5m2 = Self::from_bits(0x3C);
     /// Constructs a [`e5m2`] value from the raw bits.
     #[inline]
     #[must_use]
@@ -84,7 +96,8 @@ impl e5m2 {
     /// other values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub const fn from_f32(value: f32) -> e5m2 {
+    // pub const fn from_f32(value: f32) -> e5m2 {
+    pub fn from_f32(value: f32) -> e5m2 {
         Self::from_f64(value as f64)
     }
 
@@ -97,8 +110,10 @@ impl e5m2 {
     /// values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub const fn from_f64(value: f64) -> e5m2 {
-        e5m2(F8E5M2::from_f64(value).to_bits())
+    // pub const fn from_f64(value: f64) -> e5m2 {
+    pub fn from_f64(value: f64) -> e5m2 {
+        // e5m2(F8E5M2::from_f64(value).to_bits())
+        e5m2(minifloat::e5m2::from_f64(value))
     }
 
     /// Converts a [`e5m2`] into the underlying bit representation.
@@ -121,7 +136,8 @@ impl e5m2 {
     /// This conversion is lossless as all values can be represented exactly in [`f32`].
     #[inline]
     #[must_use]
-    pub const fn to_f32(self) -> f32 {
+    // pub const fn to_f32(self) -> f32 {
+    pub fn to_f32(self) -> f32 {
         self.to_f64() as f32
     }
 
@@ -130,28 +146,31 @@ impl e5m2 {
     /// This conversion is lossless as all values can be represented exactly in [`f64`].
     #[inline]
     #[must_use]
-    pub const fn to_f64(self) -> f64 {
-        F8E5M2::from_bits(self.0).to_f64()
+    // pub const fn to_f64(self) -> f64 {
+    pub fn to_f64(self) -> f64 {
+        // F8E5M2::from_bits(self.0).to_f64()
+        minifloat::e5m2::to_f64(self.0)
     }
 
     /// Compares [`e5m2`] values
     #[inline]
     pub fn total_cmp(self, other: Self) -> Ordering {
-        F8E5M2::total_cmp(&self.into(), &other.into())
+        // F8E5M2::total_cmp(&self.into(), &other.into())
+        minifloat::total_cmp(self.0, other.0)
     }
 }
 
-impl From<F8E5M2> for e5m2 {
-    fn from(value: F8E5M2) -> Self {
-        e5m2(value.to_bits())
-    }
-}
-
-impl From<e5m2> for F8E5M2 {
-    fn from(value: e5m2) -> Self {
-        Self::from_bits(value.to_bits())
-    }
-}
+// impl From<F8E5M2> for e5m2 {
+//     fn from(value: F8E5M2) -> Self {
+//         e5m2(value.to_bits())
+//     }
+// }
+//
+// impl From<e5m2> for F8E5M2 {
+//     fn from(value: e5m2) -> Self {
+//         Self::from_bits(value.to_bits())
+//     }
+// }
 
 impl Zero for e5m2 {
     fn zero() -> Self {
@@ -165,7 +184,8 @@ impl Zero for e5m2 {
 
 impl One for e5m2 {
     fn one() -> Self {
-        Self::from_bits(F8E5M2::ONE.to_bits())
+        // Self::from_bits(F8E5M2::ONE.to_bits())
+        Self::ONE
     }
 
     fn is_one(&self) -> bool {
@@ -324,8 +344,7 @@ mod tests {
     }
 
     /// Every encoding, checked against the conversion table rather than against the rule this
-    /// restates. `float8`'s own `is_nan` recognises two of the six, which is why this does not
-    /// delegate.
+    /// restates. The crate `float8` recognised only two of the six.
     #[test]
     fn is_nan_agrees_with_the_conversion_for_every_encoding() {
         for bits in 0..=u8::MAX {

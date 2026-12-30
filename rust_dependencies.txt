@@ -48,8 +48,6 @@ dlib v0.5.3 - Helper macros for handling manually loading optional system librar
 document-features v0.2.12 - Extract documentation for the feature flags from comments in Cargo.toml
 dyn-clone v1.0.20 - Clone trait that is dyn-compatible
 equivalent v1.0.2 - Traits for key comparison in maps.
-float4 v0.2.0 - MXFP4-compatible 4-bit floating point types and block formats for Rust.
-float8 v0.7.0 - 8-bit floating point types for Rust
 fusing v0.11.4 -
 gelu v0.11.4 -
 glow v0.17.0 - GL on Whatever: a set of bindings to run GL (Open GL, OpenGL ES, and WebGL) anywhere, and avoid target-specific code.

@@ -6,9 +6,12 @@ use core::{
 };
 
 use bytemuck::{Pod, Zeroable};
-use float8::F8E4M3;
+// use float8::F8E4M3;
 // use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
-use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
+use cubecl_maraca::{
+    minifloat,
+    num_traits::{self, Num, NumCast, One, ToPrimitive, Zero},
+};
 
 /// A 8-bit floating point type with 4 exponent bits and 3 mantissa bits.
 ///
@@ -17,9 +20,9 @@ use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 /// `S.1111.111` for NaN. Reclaiming the rest of the special-value patterns is what puts its
 /// maximum at 448 rather than the 240 an IEEE-style reservation would give.
 ///
-/// `MAX`, `MIN`, `MAX_EXP` and `MANTISSA_DIGITS` are spelled out here rather than delegated to
-/// `float8`, each for the reason given on the constant itself. Every other constant delegates and
-/// agrees. No infinity constant is exposed, because the format has none.
+/// `MAX`, `MIN`, `MAX_EXP` and `MANTISSA_DIGITS` differ from those of the crate `float8`, which this
+/// type was built on, each for the reason given on the constant itself. Every other constant is the
+/// same. No infinity constant is exposed, because the format has none.
 ///
 /// See also the [minifloat overview](https://en.wikipedia.org/wiki/Minifloat).
 #[allow(non_camel_case_types)]
@@ -39,18 +42,22 @@ impl e4m3 {
     /// Minimum representable value, the negation of [`MAX`](Self::MAX).
     pub const MIN: Self = Self::from_bits(0xFE);
     /// the difference between 1.0 and the next largest representable number.
-    pub const EPSILON: Self = Self::from_bits(F8E4M3::EPSILON.to_bits());
+    // pub const EPSILON: Self = Self::from_bits(F8E4M3::EPSILON.to_bits());
+    pub const EPSILON: Self = Self::from_bits(0x20);
     /// Minimum representable value
-    pub const MIN_POSITIVE: Self = Self::from_bits(F8E4M3::MIN_POSITIVE.to_bits());
+    // pub const MIN_POSITIVE: Self = Self::from_bits(F8E4M3::MIN_POSITIVE.to_bits());
+    pub const MIN_POSITIVE: Self = Self::from_bits(0x08);
     ///Approximate number of significant digits in base 10
-    pub const DIGITS: u32 = F8E4M3::DIGITS;
+    // pub const DIGITS: u32 = F8E4M3::DIGITS;
+    pub const DIGITS: u32 = 0;
     /// Number of mantissa digits, the 3 stored bits plus the implicit leading one.
     ///
     /// `F8E4M3::MANTISSA_DIGITS` counts only the stored bits, where [`f32`] and [`cubecl_maraca::float::f16`] both
     /// count the implicit one.
     pub const MANTISSA_DIGITS: u32 = 4;
     /// Maximum possible normal power of 10 exponent
-    pub const MAX_10_EXP: i32 = F8E4M3::MAX_10_EXP;
+    // pub const MAX_10_EXP: i32 = F8E4M3::MAX_10_EXP;
+    pub const MAX_10_EXP: i32 = 2;
     /// One greater than the maximum possible normal power of 2 exponent, matching [`f32::MAX_EXP`].
     ///
     /// [`MAX`](Self::MAX) is 1.75 * 2^8, so this is 9. `F8E4M3::MAX_EXP` is 7: one lower because it
@@ -58,19 +65,24 @@ impl e4m3 {
     /// not add the one that [`f32`] and [`cubecl_maraca::float::f16`] do.
     pub const MAX_EXP: i32 = 9;
     /// Minimum possible normal power of 10 exponent
-    pub const MIN_10_EXP: i32 = F8E4M3::MIN_10_EXP;
+    // pub const MIN_10_EXP: i32 = F8E4M3::MIN_10_EXP;
+    pub const MIN_10_EXP: i32 = -1;
     /// Minimum possible normal power of 2 exponent
-    pub const MIN_EXP: i32 = F8E4M3::MIN_EXP;
+    // pub const MIN_EXP: i32 = F8E4M3::MIN_EXP;
+    pub const MIN_EXP: i32 = -5;
     /// The radix, or base, of the floating-point representation.
     pub const RADIX: u32 = 2;
     /// nan
     pub const NAN: Self = Self::from_bits(0xFFu8);
     /// Zero
-    pub const ZERO: Self = Self::from_bits(F8E4M3::ZERO.to_bits());
+    // pub const ZERO: Self = Self::from_bits(F8E4M3::ZERO.to_bits());
+    pub const ZERO: Self = Self::from_bits(0x00);
     /// Negative Zero
-    pub const NEG_ZERO: Self = Self::from_bits(F8E4M3::NEG_ZERO.to_bits());
+    // pub const NEG_ZERO: Self = Self::from_bits(F8E4M3::NEG_ZERO.to_bits());
+    pub const NEG_ZERO: Self = Self::from_bits(0x80);
     /// One
-    pub const ONE: Self = Self::from_bits(F8E4M3::ONE.to_bits());
+    // pub const ONE: Self = Self::from_bits(F8E4M3::ONE.to_bits());
+    pub const ONE: Self = Self::from_bits(0x38);
 
     /// Constructs a [`e4m3`] value from the raw bits.
     #[inline]
@@ -87,7 +99,8 @@ impl e4m3 {
     /// other values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub const fn from_f32(value: f32) -> e4m3 {
+    // pub const fn from_f32(value: f32) -> e4m3 {
+    pub fn from_f32(value: f32) -> e4m3 {
         Self::from_f64(value as f64)
     }
 
@@ -100,8 +113,10 @@ impl e4m3 {
     /// values are truncated and rounded to the nearest representable value.
     #[inline]
     #[must_use]
-    pub const fn from_f64(value: f64) -> e4m3 {
-        e4m3(F8E4M3::from_f64(value).to_bits())
+    // pub const fn from_f64(value: f64) -> e4m3 {
+    pub fn from_f64(value: f64) -> e4m3 {
+        // e4m3(F8E4M3::from_f64(value).to_bits())
+        e4m3(minifloat::e4m3::from_f64(value))
     }
 
     /// Converts a [`e4m3`] into the underlying bit representation.
@@ -116,14 +131,16 @@ impl e4m3 {
     /// This conversion is lossless as all values can be represented exactly in [`f32`].
     #[inline]
     #[must_use]
-    pub const fn to_f32(self) -> f32 {
+    // pub const fn to_f32(self) -> f32 {
+    pub fn to_f32(self) -> f32 {
         self.to_f64() as f32
     }
 
     /// check if an [`e4m3`] value is Nan
     #[inline]
     pub fn is_nan(self) -> bool {
-        F8E4M3::is_nan(&self.into())
+        // F8E4M3::is_nan(&self.into())
+        [0x7F, 0xFF].contains(&self.0)
     }
 
     /// Converts a [`e4m3`] value into an [`f64`] value.
@@ -131,13 +148,16 @@ impl e4m3 {
     /// This conversion is lossless as all values can be represented exactly in [`f64`].
     #[inline]
     #[must_use]
-    pub const fn to_f64(self) -> f64 {
-        F8E4M3::from_bits(self.0).to_f64()
+    // pub const fn to_f64(self) -> f64 {
+    pub fn to_f64(self) -> f64 {
+        // F8E4M3::from_bits(self.0).to_f64()
+        minifloat::e4m3::to_f64(self.0)
     }
 
     /// Compares [`e4m3`] values
     pub fn total_cmp(self, other: Self) -> Ordering {
-        F8E4M3::total_cmp(&self.into(), &other.into())
+        // F8E4M3::total_cmp(&self.into(), &other.into())
+        minifloat::total_cmp(self.0, other.0)
     }
 }
 
@@ -175,17 +195,17 @@ impl Num for e4m3 {
     // }
 }
 
-impl From<F8E4M3> for e4m3 {
-    fn from(value: F8E4M3) -> Self {
-        e4m3(value.to_bits())
-    }
-}
-
-impl From<e4m3> for F8E4M3 {
-    fn from(value: e4m3) -> Self {
-        Self::from_bits(value.to_bits())
-    }
-}
+// impl From<F8E4M3> for e4m3 {
+//     fn from(value: F8E4M3) -> Self {
+//         e4m3(value.to_bits())
+//     }
+// }
+//
+// impl From<e4m3> for F8E4M3 {
+//     fn from(value: e4m3) -> Self {
+//         Self::from_bits(value.to_bits())
+//     }
+// }
 
 impl Neg for e4m3 {
     type Output = Self;
@@ -325,8 +345,7 @@ mod tests {
         assert_eq!(e4m3::MIN.to_f32(), -MAX_F32);
     }
 
-    /// This one does delegate to `float8`, which gets E4M3's NaN set right. Pinned so that stays
-    /// true, given its neighbouring constants do not.
+    /// Every encoding, checked against the conversion rather than against the rule this restates.
     #[test]
     fn is_nan_agrees_with_the_conversion_for_every_encoding() {
         for bits in 0..=u8::MAX {
