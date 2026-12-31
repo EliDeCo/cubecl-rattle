@@ -8,7 +8,7 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_more::Deref;
+// use derive_more::Deref;
 use pliron::{
     basic_block::BasicBlock, graph::walkers::uninterruptible::immutable::walk_op,
     linked_list::ContainsLinkedList, printable::Printable, symbol_table::SymbolTableCollection,
@@ -187,11 +187,21 @@ pub trait DenseForwardDataflowAnalysis: Sized + 'static {
     }
 }
 
-#[derive(Default, Deref)]
+// #[derive(Default, Deref)]
+#[derive(Default)]
 pub struct DenseForward<T: DenseForwardDataflowAnalysis> {
-    #[deref]
+    // #[deref]
     inner: T,
     symbol_table: RefCell<SymbolTableCollection>,
+}
+
+impl<T: DenseForwardDataflowAnalysis> core::ops::Deref for DenseForward<T> {
+    type Target = T;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.inner
+    }
 }
 
 impl<T: DenseForwardDataflowAnalysis> DenseForward<T> {
@@ -712,11 +722,21 @@ pub trait DenseBackwardDataflowAnalysis: Sized + 'static {
     }
 }
 
-#[derive(Default, Deref)]
+// #[derive(Default, Deref)]
+#[derive(Default)]
 pub struct DenseBackward<T: DenseBackwardDataflowAnalysis> {
-    #[deref]
+    // #[deref]
     inner: T,
     symbol_table: RefCell<SymbolTableCollection>,
+}
+
+impl<T: DenseBackwardDataflowAnalysis> core::ops::Deref for DenseBackward<T> {
+    type Target = T;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.inner
+    }
 }
 
 impl<T: DenseBackwardDataflowAnalysis> DenseBackward<T> {

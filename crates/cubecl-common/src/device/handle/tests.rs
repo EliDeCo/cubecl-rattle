@@ -45,12 +45,20 @@ fn test_recursive_execution_different_state() {
     });
 }
 
-#[derive(Debug, Clone, Default, new)]
+// #[derive(Debug, Clone, Default, new)]
+#[derive(Debug, Clone, Default)]
 /// Type is only to create different type ids. Device ids come from the test fixture,
 /// so this only exists to keep the [`Device`] implementation below compiling.
 #[allow(dead_code)]
 pub struct TestDevice<const TYPE: u8> {
     index: u16,
+}
+
+#[allow(dead_code)]
+impl<const TYPE: u8> TestDevice<TYPE> {
+    pub fn new(index: u16) -> Self {
+        Self { index }
+    }
 }
 
 pub struct TestDeviceState<const T: usize> {

@@ -1,6 +1,7 @@
 use cubecl::prelude::*;
 use cubecl_core::{self as cubecl};
-use variadics_please::all_tuples;
+// use variadics_please::all_tuples;
+use cubecl_maraca::all_tuples;
 
 /// A set of coordinates used in layouts. Contains some utilities for comptime inspection.
 #[cube]

@@ -27,12 +27,13 @@ cubecl-common = { path = "../cubecl-common", version = "0.11.4", default-feature
 cubecl-core = { path = "../cubecl-core", version = "0.11.4", default-features = false }
 cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", default-features = false }
 cubecl-ir = { path = "../cubecl-ir", version = "0.11.4", default-features = false }
+cubecl-derive = { path = "../cubecl-derive", version = "0.11.4" }
 cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 
 pliron = { workspace = true }
 
-derive-new = { workspace = true }
-derive_more = { workspace = true }
+# derive-new = { workspace = true }
+# derive_more = { workspace = true }
 # downcast-rs = { workspace = true }
 # foldhash = { workspace = true }
 # hashbrown = { workspace = true }

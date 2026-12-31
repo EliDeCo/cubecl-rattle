@@ -5,7 +5,7 @@ use alloc::boxed::Box;
 use alloc::sync::Arc;
 use alloc::vec::Vec;
 use cubecl_common::profile::ProfileDuration;
-use derive_more::Display;
+// use derive_more::Display;
 
 use core::time::Duration;
 
@@ -60,11 +60,12 @@ impl core::fmt::Display for AutotuneOutcome {
 }
 
 /// Error from running autotune.
-#[derive(Clone, Display)]
+// #[derive(Clone, Display)]
+#[derive(Clone)]
 // #[cfg_attr(serializable, derive(serde::Serialize, serde::Deserialize))]
 pub enum AutotuneError {
     /// An unknown error happened.
-    #[display("{name}: An unknown error happened.\n{err}")]
+    // #[display("{name}: An unknown error happened.\n{err}")]
     Unknown {
         /// The name of the tunable.
         name: String,
@@ -72,7 +73,7 @@ pub enum AutotuneError {
         err: String,
     },
     /// All samples are invalid.
-    #[display("{name}: All samples are invalid.")]
+    // #[display("{name}: All samples are invalid.")]
     InvalidSamples {
         /// The name of the tunable.
         name: String,
@@ -82,7 +83,7 @@ pub enum AutotuneError {
     /// # Warning
     ///
     /// This is an unrecoverable error and will cause a panic.
-    #[display("No autotune was flagged as valid for the problem.\n{context}")]
+    // #[display("No autotune was flagged as valid for the problem.\n{context}")]
     NoValidKernelFound {
         /// The formatted context on why no valid kernel was found.
         context: String,
@@ -92,13 +93,13 @@ pub enum AutotuneError {
     /// Disqualifying, and deliberately not folded into a zero: zero is the
     /// fastest duration there is, so a candidate carrying one wins every
     /// comparison it enters and gets cached as the best row in the table.
-    #[display("{name}: A profiled sample carried no measurement.")]
+    // #[display("{name}: A profiled sample carried no measurement.")]
     NotMeasured {
         /// The name of the tunable.
         name: String,
     },
     /// The autotune is skipped manually.
-    #[display("{name}: The autotune is skipped manually.")]
+    // #[display("{name}: The autotune is skipped manually.")]
     Skip {
         /// The name of the skipped kernel.
         name: String,
@@ -106,6 +107,26 @@ pub enum AutotuneError {
 
     /// An error happened when launching a kernel.
     Launch(LaunchError),
+}
+
+impl core::fmt::Display for AutotuneError {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            AutotuneError::Unknown { name, err } => {
+                write!(f, "{name}: An unknown error happened.\n{err}")
+            }
+            AutotuneError::InvalidSamples { name } => write!(f, "{name}: All samples are invalid."),
+            AutotuneError::NoValidKernelFound { context } => write!(
+                f,
+                "No autotune was flagged as valid for the problem.\n{context}"
+            ),
+            AutotuneError::NotMeasured { name } => {
+                write!(f, "{name}: A profiled sample carried no measurement.")
+            }
+            AutotuneError::Skip { name } => write!(f, "{name}: The autotune is skipped manually."),
+            AutotuneError::Launch(err) => core::fmt::Display::fmt(err, f),
+        }
+    }
 }
 
 impl core::fmt::Debug for AutotuneError {

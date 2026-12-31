@@ -12,7 +12,8 @@ use cubecl_cpp::shared::MslComputeKernel;
 use cubecl_environment::backtrace::BackTrace;
 use cubecl_ir::DeviceProperties;
 use cubecl_server::compiler::CompilationError;
-use derive_more::derive::From;
+// use derive_more::derive::From;
+use cubecl_derive::From;
 // use thiserror::Error;
 
 #[cfg(feature = "spirv")]

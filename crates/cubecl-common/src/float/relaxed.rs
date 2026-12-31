@@ -5,9 +5,9 @@ use core::{
 };
 
 use bytemuck::{Pod, Zeroable};
-use derive_more::derive::{
-    Add, AddAssign, Display, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign,
-};
+// use derive_more::derive::{
+//     Add, AddAssign, Display, Div, DivAssign, Mul, MulAssign, Neg, Rem, RemAssign, Sub, SubAssign,
+// };
 // use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
 use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
 
@@ -24,21 +24,66 @@ use cubecl_maraca::num_traits::{self, Num, NumCast, One, ToPrimitive, Zero};
     Pod,
     PartialEq,
     PartialOrd,
-    Neg,
-    Add,
-    Sub,
-    Mul,
-    Div,
-    Rem,
-    AddAssign,
-    SubAssign,
-    MulAssign,
-    DivAssign,
-    RemAssign,
+    // Neg,
+    // Add,
+    // Sub,
+    // Mul,
+    // Div,
+    // Rem,
+    // AddAssign,
+    // SubAssign,
+    // MulAssign,
+    // DivAssign,
+    // RemAssign,
     Debug,
-    Display,
+    // Display,
 )]
 pub struct flex32(f32);
+
+/// Writes an operator, and the one that also assigns, as the same operators of [`prim@f32`].
+macro_rules! f32_operators {
+    ($($operator:ident $function:ident, $assign:ident $assign_function:ident, $rhs:ty;)*) => {$(
+        impl core::ops::$operator<$rhs> for flex32 {
+            type Output = Self;
+
+            #[inline]
+            fn $function(self, rhs: $rhs) -> Self {
+                Self(core::ops::$operator::$function(self.0, <f32 as From<$rhs>>::from(rhs)))
+            }
+        }
+
+        impl core::ops::$assign<$rhs> for flex32 {
+            #[inline]
+            fn $assign_function(&mut self, rhs: $rhs) {
+                core::ops::$assign::$assign_function(&mut self.0, <f32 as From<$rhs>>::from(rhs));
+            }
+        }
+    )*};
+}
+
+// Those that multiply or divide by another `flex32` are further down.
+f32_operators! {
+    Add add, AddAssign add_assign, flex32;
+    Sub sub, SubAssign sub_assign, flex32;
+    Mul mul, MulAssign mul_assign, f32;
+    Div div, DivAssign div_assign, f32;
+    Rem rem, RemAssign rem_assign, f32;
+}
+
+impl core::ops::Neg for flex32 {
+    type Output = Self;
+
+    #[inline]
+    fn neg(self) -> Self {
+        Self(-self.0)
+    }
+}
+
+impl core::fmt::Display for flex32 {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Display::fmt(&self.0, f)
+    }
+}
 
 impl flex32 {
     /// Minimum positive flex32 value

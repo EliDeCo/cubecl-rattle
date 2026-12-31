@@ -1,6 +1,7 @@
 use cubecl::prelude::*;
 use cubecl_core::{self as cubecl, unexpanded};
-use variadics_please::all_tuples;
+// use variadics_please::all_tuples;
+use cubecl_maraca::all_tuples;
 
 use crate::tensor::{
     launch::{MemoryArg, ViewLayoutLaunchArg},

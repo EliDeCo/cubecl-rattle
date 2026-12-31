@@ -23,7 +23,8 @@ extern crate std;
 extern crate alloc;
 
 #[macro_use]
-extern crate derive_new;
+// extern crate derive_new;
+extern crate cubecl_derive;
 
 // The runtime API, re-exported so `crate::server::Handle` and
 // `cubecl_server::server::Handle` both name the one type.

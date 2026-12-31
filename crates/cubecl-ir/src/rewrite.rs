@@ -6,8 +6,9 @@ use core::{
 };
 
 use cubecl_macros_internal::NamedRewrite;
-use derive_more::{Deref, DerefMut, From};
-use derive_new::new;
+// use derive_more::{Deref, DerefMut, From};
+// use derive_new::new;
+use cubecl_derive::{From, new};
 use pliron::{
     attribute::{AttrObj, Attribute},
     builtin::{
@@ -273,12 +274,38 @@ pub trait RewriteOp<T: Op> {
     fn rewrite(&mut self, ctx: &mut Context, rewriter: &mut MatchRewriter, op: T);
 }
 
-#[derive(new, Deref, DerefMut)]
+// #[derive(new, Deref, DerefMut)]
 pub struct MatchRewriteOp<T: Op, R: RewriteOp<T>> {
-    #[deref]
-    #[deref_mut]
+    // #[deref]
+    // #[deref_mut]
     pub inner: R,
     _t: PhantomData<T>,
+}
+
+impl<T: Op, R: RewriteOp<T>> MatchRewriteOp<T, R> {
+    /// Makes a new rewrite for the operation `T`.
+    pub fn new(inner: R) -> Self {
+        Self {
+            inner,
+            _t: PhantomData,
+        }
+    }
+}
+
+impl<T: Op, R: RewriteOp<T>> Deref for MatchRewriteOp<T, R> {
+    type Target = R;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.inner
+    }
+}
+
+impl<T: Op, R: RewriteOp<T>> core::ops::DerefMut for MatchRewriteOp<T, R> {
+    #[inline]
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.inner
+    }
 }
 
 impl<T: Op, R: RewriteOp<T>> From<R> for MatchRewriteOp<T, R> {

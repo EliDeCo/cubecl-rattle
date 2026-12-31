@@ -13,8 +13,9 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_more::From;
-use derive_new::new;
+// use derive_more::From;
+// use derive_new::new;
+use cubecl_derive::{From, new};
 // use itertools::Itertools;
 use cubecl_maraca::itertools::Itertools;
 use pliron::{

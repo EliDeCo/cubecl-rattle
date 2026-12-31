@@ -1,7 +1,8 @@
 use core::cell::{Ref, RefMut};
 
 use alloc::boxed::Box;
-use derive_new::new;
+// use derive_new::new;
+use cubecl_derive::new;
 use pliron::{
     attribute::{AttrObj, Attribute, AttributeDict},
     builtin::{
@@ -45,7 +46,8 @@ dict_key!(ATTR_TENSOR_MAP_BINDING, "tensor_map_binding");
 /// neither.
 #[pliron_attr(name = "cube.buffer_io", format, verifier = "succ")]
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(new, PartialEq, Eq, Clone, Copy, Debug, Hash)]
+// #[derive(new, PartialEq, Eq, Clone, Copy, Debug, Hash)]
+#[derive(PartialEq, Eq, Clone, Copy, Debug, Hash)]
 pub enum BufferIOAttr {
     /// Read, never written: checked before launch, never claimed by a failure.
     ReadOnly,

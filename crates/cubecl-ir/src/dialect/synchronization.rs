@@ -1,6 +1,7 @@
 use cubecl_macros_internal::cube_op;
-use derive_more::From;
-use derive_new::new;
+// use derive_more::From;
+// use derive_new::new;
+use cubecl_derive::{From, new};
 use pliron::derive::{format, op_interface_impl, pliron_attr};
 
 use crate::{CanMaterialize, HasSideEffects, interfaces::Synchronizes, prelude::*};

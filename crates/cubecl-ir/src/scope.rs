@@ -16,7 +16,7 @@ use cubecl_environment::{
     // sync::{AtomicUsize, Mutex},
     sync::{AtomicUsize, LazyLock, Mutex},
 };
-use derive_more::{Eq, PartialEq};
+// use derive_more::{Eq, PartialEq};
 use pliron::{
     attribute::AttrObj,
     basic_block::BasicBlock,

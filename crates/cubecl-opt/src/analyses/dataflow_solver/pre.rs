@@ -10,8 +10,9 @@ use cubecl_ir::{
     prelude::*,
     rewrite::WALKCONFIG_ANY,
 };
-use derive_more::{Deref, DerefMut};
-use derive_new::new;
+// use derive_more::{Deref, DerefMut};
+// use derive_new::new;
+use cubecl_derive::{Deref, DerefMut, new};
 // use itertools::Itertools;
 use cubecl_maraca::itertools::Itertools;
 use pliron::{

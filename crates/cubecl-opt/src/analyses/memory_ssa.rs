@@ -18,8 +18,9 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_more::From;
-use derive_new::new;
+// use derive_more::From;
+// use derive_new::new;
+use cubecl_derive::{From, new};
 // use itertools::Itertools;
 use cubecl_maraca::itertools::Itertools;
 use pliron::{
@@ -252,15 +253,25 @@ impl Printable for MemoryDef {
     }
 }
 
-#[derive(new, Clone)]
+// #[derive(new, Clone)]
+#[derive(Clone)]
 pub struct MemoryUse {
     pub input: MemoryValue,
     pub effects: NodeMemoryEffects,
-    #[new(default)]
+    // #[new(default)]
     pub is_optimized: bool,
 }
 
 impl MemoryUse {
+    /// Makes a new use, which isn't optimized yet.
+    pub fn new(input: MemoryValue, effects: NodeMemoryEffects) -> Self {
+        Self {
+            input,
+            effects,
+            is_optimized: false,
+        }
+    }
+
     pub fn effects(&self, ctx: &Context) -> Vec<MemoryEffect> {
         self.effects.effects(ctx)
     }

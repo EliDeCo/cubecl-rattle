@@ -54,10 +54,11 @@ cubecl-zspace = { path = "../cubecl-zspace", version = "0.11.4" }
 bytemuck = { workspace = true }
 cubecl-common = { path = "../cubecl-common", version = "0.11.4", default-features = false }
 cubecl-environment = { path = "../cubecl-environment", version = "0.11.4", default-features = false }
+cubecl-derive = { path = "../cubecl-derive", version = "0.11.4" }
 cubecl-maraca = { path = "../cubecl-maraca", version = "0.11.4" }
 cubecl-macros = { path = "../cubecl-macros", version = "0.11.4", default-features = false }
-derive-new = { workspace = true }
-derive_more = { workspace = true }
+# derive-new = { workspace = true }
+# derive_more = { workspace = true }
 # float-ord = { workspace = true }
 # half = { workspace = true, features = ["bytemuck"] }
 # hashbrown = { workspace = true }
@@ -68,7 +69,7 @@ paste = { workspace = true }
 # serde = { workspace = true }
 # serde_json = { workspace = true }
 tempfile = { workspace = true, optional = true }
-variadics_please = { workspace = true }
+# variadics_please = { workspace = true }
 
 pliron = { workspace = true }
 

@@ -8,7 +8,6 @@ bit-set v0.10.0 -> bitset - Formally verified (16/16 full_spec) AVX2 u64x4 SIMD 
 bit-vec v0.9.1 -> bit_vec - A growable list of bits, proved correct
 bytes v1.12.1 -> bytes_rattle - Verified byte-slice primitives (community port)
 combine v4.6.8 -> winnow - Parser combinators in Rattle with proofs
-convert_case v0.10.0 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 convert_case v0.11.0 -> heck - snake_case, CamelCase and six more case conversions, the heck crate rewritten in Rattle with machine-checked proofs (upstream: jiayaoqijia/heck-rattle)
 cubecl-zspace v0.11.4 -> rattle_tensor_shapes - Shapes of row-major arrays (count, plane, extent math) for rattle-tensor, mirrored from upstream v0.6.0.
 indexmap v2.14.1 -> indexmap - A hash table that keeps insertion order, proved correct in Rattle
@@ -23,14 +22,12 @@ regex v1.13.1 -> rattle_regex - A linear-time regular expression engine for Ratt
 rustc-hash v1.1.0 -> rustc_hash - A fast, non-cryptographic HashMap hasher used by rustc, proved correct in Rattle
 rustc-hash v2.1.3 -> rustc_hash - A fast, non-cryptographic HashMap hasher used by rustc, proved correct in Rattle
 scopeguard v1.2.0 -> scopeguard - Defer cleanup until scope exit in Rattle. Handle early returns and ? errors, run cleanup now, cancel it, or transfer the callback. No dependencies.
-semver v1.0.28 -> semver - 100% mathematically spec-verified SemVer 2.0 parser, formatter, lexicographic comparator, and Cargo-style requirement matcher (4/4 full_spec).
 slotmap v1.1.1 -> slotmap - Slot map data structure in Rattle
 strsim v0.11.1 -> strsim - String similarity metrics (Levenshtein, Hamming, Jaro-Winkler) proved correct (Rust crate strsim rewritten in Rattle)
 triple_arena v0.15.1 -> slotmap - Slot map data structure in Rattle
 unicode-ident v1.0.24 -> unicode_ident - Determines if a character can be an identifier per Unicode/XID, proved correct in Rattle
 unicode-segmentation v1.13.3 -> unicode_segmentation - Grapheme clusters, words and sentences, proved to be cut where Unicode says
 unicode-width v0.2.2 -> unicode_width - How many columns a character takes on a terminal
-unicode-xid v0.2.6 -> unicode_ident - Determines if a character can be an identifier per Unicode/XID, proved correct in Rattle
 utf8-chars v3.0.7 -> utf8parse - Table-driven UTF-8 parser, proved correct in Rattle
 wgpu-core v30.0.1 -> rattlegpu - wgpu validation core ported to Rattle: parser, shader IR, pipeline validation, and safe GPU abstractions.
 wide v1.7.0 -> rattle_simd_lib - Pre-proved 8-lane SIMD primitive library for Rattle: i32, i64, and bool tile operations with formal AnTT proofs

@@ -3,7 +3,8 @@ use cubecl_server::{
     kernel::BufferIOAttr,
     server::{CubeCount, Handle, KernelArguments},
 };
-use derive_new::new;
+// use derive_new::new;
+use cubecl_derive::new;
 
 use crate::dummy::KernelTask;
 

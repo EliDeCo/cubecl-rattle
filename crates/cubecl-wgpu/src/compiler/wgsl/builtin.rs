@@ -14,7 +14,8 @@ use cubecl_ir::{
     prelude::*,
     types::VectorType,
 };
-use derive_more::{Display, From};
+// use derive_more::{Display, From};
+use cubecl_derive::From;
 // use hashbrown::HashMap;
 use cubecl_maraca::hashbrown::HashMap;
 
@@ -24,8 +25,9 @@ use crate::compiler::wgsl::{KernelInfo, to_wgsl::wgsl_op_with_out};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, From)]
 pub struct BuiltInAttr(pub BuiltIn);
 
-#[derive(PartialEq, Eq, Hash, Clone, Copy, Debug, Display)]
-#[display(rename_all = "snake_case")]
+// #[derive(PartialEq, Eq, Hash, Clone, Copy, Debug, Display)]
+#[derive(PartialEq, Eq, Hash, Clone, Copy, Debug)]
+// #[display(rename_all = "snake_case")]
 #[format]
 pub enum BuiltIn {
     LocalInvocationIndex,
@@ -36,6 +38,21 @@ pub enum BuiltIn {
     SubgroupSize,
     SubgroupId,
     SubgroupInvocationId,
+}
+
+impl std::fmt::Display for BuiltIn {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            BuiltIn::LocalInvocationIndex => f.write_str("local_invocation_index"),
+            BuiltIn::LocalInvocationId => f.write_str("local_invocation_id"),
+            BuiltIn::GlobalInvocationId => f.write_str("global_invocation_id"),
+            BuiltIn::WorkgroupId => f.write_str("workgroup_id"),
+            BuiltIn::NumWorkgroups => f.write_str("num_workgroups"),
+            BuiltIn::SubgroupSize => f.write_str("subgroup_size"),
+            BuiltIn::SubgroupId => f.write_str("subgroup_id"),
+            BuiltIn::SubgroupInvocationId => f.write_str("subgroup_invocation_id"),
+        }
+    }
 }
 
 #[cube_op(name = "wgsl.read_scalar_builtin")]

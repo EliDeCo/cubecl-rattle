@@ -1,5 +1,6 @@
 use cubecl_ir::{interfaces::uniformity::Uniformity, prelude::*};
-use derive_more::Deref;
+// use derive_more::Deref;
+use cubecl_derive::Deref;
 use pliron::{dict_key, value::DefiningEntity};
 
 use crate::analyses::dataflow_solver::{

@@ -10,8 +10,9 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_more::{Eq, From, PartialEq};
-use derive_new::new;
+// use derive_more::{Eq, From, PartialEq};
+// use derive_new::new;
+use cubecl_derive::new;
 use pliron::{
     opts::dce::SideEffects,
     printable::{self, Printable},
@@ -30,7 +31,8 @@ use crate::analyses::{
 
 use super::{DataflowSolver, ReadRef, WriteRef};
 
-#[derive(new, Clone, PartialEq, Eq, Hash)]
+// #[derive(new, Clone, PartialEq, Eq, Hash)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 enum NumberingKey {
     Opaque(Value),
     Expression(Expression),
@@ -74,13 +76,21 @@ impl ValueNumber {
     }
 }
 
-#[derive(Clone, PartialEq, Eq, Default, From, Debug)]
+// #[derive(Clone, PartialEq, Eq, Default, From, Debug)]
+#[derive(Clone, PartialEq, Eq, Default, Debug)]
 pub enum ValueClass {
     #[default]
     Uninitialized,
-    #[from]
+    // #[from]
     Expression(Expression),
     Opaque(Value),
+}
+
+impl From<Expression> for ValueClass {
+    #[inline]
+    fn from(value: Expression) -> Self {
+        Self::Expression(value)
+    }
 }
 
 impl Printable for ValueClass {

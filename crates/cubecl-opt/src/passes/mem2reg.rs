@@ -9,7 +9,8 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_new::new;
+// use derive_new::new;
+use cubecl_derive::new;
 use pliron::{
     basic_block::BasicBlock,
     context::{Context, Ptr},

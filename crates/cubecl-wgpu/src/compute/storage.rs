@@ -37,14 +37,15 @@ unsafe impl Send for HostPtr {}
 unsafe impl Sync for HostPtr {}
 
 /// The memory resource that can be allocated for wgpu.
-#[derive(new, Debug, Clone)]
+// #[derive(new, Debug, Clone)]
+#[derive(Debug, Clone)]
 pub struct WgpuResource {
     /// The wgpu buffer.
     pub buffer: wgpu::Buffer,
     /// The buffer device address, if supported
     pub address: Option<NonZeroU64>,
     /// The buffer host mapping, if host visible.
-    #[new(default)]
+    // #[new(default)]
     pub(crate) host_ptr: Option<HostPtr>,
     /// The buffer offset.
     pub offset: u64,
@@ -57,18 +58,41 @@ pub struct WgpuResource {
 }
 
 /// The memory that can be allocated for wgpu.
-#[derive(new, Debug)]
+// #[derive(new, Debug)]
+#[derive(Debug)]
 pub struct WgpuMemory {
     /// The wgpu buffer.
     pub buffer: wgpu::Buffer,
     /// The buffer device address, if supported
     pub address: Option<NonZeroU64>,
     /// The buffer host mapping, if host visible.
-    #[new(default)]
+    // #[new(default)]
     pub(crate) host_ptr: Option<HostPtr>,
 }
 
+impl WgpuMemory {
+    /// Makes a new memory, without a host mapping.
+    pub fn new(buffer: wgpu::Buffer, address: Option<NonZeroU64>) -> Self {
+        Self {
+            buffer,
+            address,
+            host_ptr: None,
+        }
+    }
+}
+
 impl WgpuResource {
+    /// Makes a new resource, without a host mapping.
+    pub fn new(buffer: wgpu::Buffer, address: Option<NonZeroU64>, offset: u64, size: u64) -> Self {
+        Self {
+            buffer,
+            address,
+            host_ptr: None,
+            offset,
+            size,
+        }
+    }
+
     /// Return the binding view of the buffer.
     pub fn as_wgpu_bind_resource(&self) -> wgpu::BindingResource<'_> {
         // wgpu enforces 4-byte alignment for buffer binding sizes per the WebGPU spec.

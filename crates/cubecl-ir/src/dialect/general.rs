@@ -3,8 +3,9 @@ use core::cell::Ref;
 use alloc::string::String;
 
 use cubecl_macros_internal::{const_eval, cube_op, simplify};
-use derive_more::From;
-use derive_new::new;
+// use derive_more::From;
+// use derive_new::new;
+use cubecl_derive::{From, new};
 use pliron::{
     builtin::attributes::{StringAttr, TypeAttr},
     derive::pliron_attr,

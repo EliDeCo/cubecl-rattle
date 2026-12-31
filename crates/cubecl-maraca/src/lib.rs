@@ -14,6 +14,8 @@ pub mod arena;
 pub mod r#async;
 /// Floats written in decimal
 pub mod decimal;
+/// The rules behind the derives in `cubecl-derive`
+pub mod derive;
 /// 16-bit floats, and a total order for [`prim@f64`]
 pub mod float;
 /// Hashing helpers
@@ -33,3 +35,5 @@ pub mod minifloat;
 pub mod num_traits;
 /// Lists that keep a few items in place
 pub mod smallvec;
+/// Repeating a macro for each length of tuple
+pub mod tuples;

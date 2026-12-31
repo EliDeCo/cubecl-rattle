@@ -1,0 +1,22 @@
+[package]
+categories = ["science", "mathematics", "algorithms"]
+description = "Forwards derives to the rules in cubecl-maraca"
+keywords = []
+name = "cubecl-derive"
+
+edition.workspace = true
+license.workspace = true
+readme.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lib]
+proc-macro = true
+
+
+[lints]
+workspace = true
+
+
+# A crate that uses these derives also needs `cubecl-maraca`, which has the rules.
+[dependencies]

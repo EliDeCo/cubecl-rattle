@@ -9,7 +9,8 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_more::{From, Into};
+// use derive_more::{From, Into};
+use cubecl_derive::{From, Into};
 use pliron::printable::{self, Printable};
 
 use crate::analyses::dataflow_solver::{

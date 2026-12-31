@@ -12,7 +12,8 @@
 extern crate std;
 
 #[macro_use]
-extern crate derive_new;
+// extern crate derive_new;
+extern crate cubecl_derive;
 
 mod obfuscation;
 

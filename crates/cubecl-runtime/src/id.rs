@@ -15,7 +15,7 @@ use cubecl_ir::{
     settings::{Dim3, ExecutionMode},
 };
 use cubecl_maraca::hash::{StableHash, StableHasher};
-use derive_more::{Eq, PartialEq};
+// use derive_more::{Eq, PartialEq};
 
 #[macro_export(local_inner_macros)]
 /// Create a new storage ID type.
@@ -87,9 +87,10 @@ impl Default for GraphId {
 }
 
 /// Kernel unique identifier.
-#[derive(Clone, PartialEq, Eq)]
+// #[derive(Clone, PartialEq, Eq)]
+#[derive(Clone)]
 pub struct KernelId {
-    #[eq(skip)]
+    // #[eq(skip)]
     type_name: &'static str,
     pub(crate) type_id: core::any::TypeId,
     /// The [`CubeDim`] for this kernel
@@ -100,6 +101,20 @@ pub struct KernelId {
     pub mode: ExecutionMode,
     pub(crate) info: Option<Info>,
 }
+
+// Leaves out `type_name`, like the hash below.
+impl PartialEq for KernelId {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.type_id == other.type_id
+            && self.cube_dim == other.cube_dim
+            && self.address_type == other.address_type
+            && self.mode == other.mode
+            && self.info == other.info
+    }
+}
+
+impl Eq for KernelId {}
 
 impl Hash for KernelId {
     fn hash<H: Hasher>(&self, state: &mut H) {

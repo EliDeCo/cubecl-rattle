@@ -1,5 +1,6 @@
 use cubecl_macros_internal::TypeHash;
-use derive_more::Deref;
+// use derive_more::Deref;
+use cubecl_derive::Deref;
 use pliron::{
     derive::{format, pliron_type},
     r#type::TypedHandle,

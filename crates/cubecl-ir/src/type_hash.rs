@@ -146,7 +146,8 @@ macro_rules! impl_type_hash_tuple {
     };
 }
 
-variadics_please::all_tuples!(impl_type_hash_tuple, 0, 16, T);
+// variadics_please::all_tuples!(impl_type_hash_tuple, 0, 16, T);
+cubecl_maraca::all_tuples!(impl_type_hash_tuple, 0, 16, T);
 
 impl<T: TypeHash, const N: usize> TypeHash for [T; N] {
     fn write_hash(hasher: &mut impl core::hash::Hasher) {

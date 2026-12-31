@@ -17,7 +17,7 @@ use core::{cmp::Ordering, ops::*};
 
 use bytemuck::Zeroable;
 use cubecl_ir::{ConstantValue, interfaces::TypedExt};
-use derive_more::derive::{Debug, Display};
+// use derive_more::derive::{Debug, Display};
 // use float_ord::FloatOrd;
 use cubecl_maraca::float::FloatOrd;
 // use num_traits::{Num, NumCast, One, ToPrimitive, Zero};
@@ -34,12 +34,26 @@ use super::*;
 
 /// A fake element type that can be configured to map to any other element type.
 #[repr(transparent)]
-#[derive(/* Serialize, */ Debug, Display)]
-#[display("{val}")]
+// #[derive(/* Serialize, */ Debug, Display)]
+// #[display("{val}")]
 pub struct DynamicScalar<Marker: 'static> {
     val: ConstantValue,
-    #[debug(ignore)]
+    // #[debug(ignore)]
     _ty: PhantomData<Marker>,
+}
+
+impl<Marker: 'static> core::fmt::Debug for DynamicScalar<Marker> {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("DynamicScalar")
+            .field("val", &self.val)
+            .finish_non_exhaustive()
+    }
+}
+
+impl<Marker: 'static> core::fmt::Display for DynamicScalar<Marker> {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        core::fmt::Display::fmt(&self.val, f)
+    }
 }
 
 // Use a reference scalar for the implementation so we don't need to duplicate it
@@ -96,10 +110,16 @@ impl<Marker: 'static> PartialEqNativeExpand for DynamicScalar<Marker> {
 }
 
 /// A fake constant type that can be configured to map to any comptime value.
-#[derive(Debug)]
+// #[derive(Debug)]
 pub struct DynamicSize<Marker> {
-    #[debug(ignore)]
+    // #[debug(ignore)]
     _ty: PhantomData<Marker>,
+}
+
+impl<Marker> core::fmt::Debug for DynamicSize<Marker> {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        f.debug_struct("DynamicSize").finish_non_exhaustive()
+    }
 }
 
 unsafe impl<Marker: 'static> Send for DynamicSize<Marker> {}

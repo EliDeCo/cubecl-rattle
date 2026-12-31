@@ -1,7 +1,7 @@
 use cubecl_maraca::log;
 use alloc::vec::Vec;
 use core::sync::atomic::{AtomicI8, Ordering};
-use derive_more::Deref;
+// use derive_more::Deref;
 use pliron::r#type::TypeHandle;
 
 use crate::{KernelExpansion, KernelIntegrator, prelude::KernelDefinition};
@@ -17,15 +17,24 @@ use cubecl_runtime::config::{
 };
 
 /// Prepare a kernel to create a [`KernelDefinition`].
-#[derive(Deref)]
+// #[derive(Deref)]
 pub struct KernelBuilder {
     /// Cube [scope](Scope).
-    #[deref]
+    // #[deref]
     pub scope: Scope,
     scalars: BTreeMap<ElemType, usize>,
     buffer_idx: usize,
     ext_meta_idx: usize,
     settings: KernelSettings,
+}
+
+impl core::ops::Deref for KernelBuilder {
+    type Target = Scope;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.scope
+    }
 }
 
 static DEBUG: AtomicI8 = AtomicI8::new(-1);

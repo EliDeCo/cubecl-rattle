@@ -3,8 +3,9 @@ use core::fmt::Debug;
 use ::pliron::parsable::ParseResult;
 use alloc::string::{String, ToString};
 use cubecl_macros_internal::cube_op;
-use derive_more::From;
-use derive_new::new;
+// use derive_more::From;
+// use derive_new::new;
+use cubecl_derive::{From, new};
 use pliron::{
     arg_err,
     attribute::{AttrObj, Attribute, boxed_attr_cast},

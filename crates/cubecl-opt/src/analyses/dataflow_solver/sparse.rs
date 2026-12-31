@@ -12,8 +12,8 @@ use cubecl_ir::{
     },
     prelude::*,
 };
-use derive_more::Deref;
-use derive_new::new;
+// use derive_more::Deref;
+// use derive_new::new;
 use pliron::{
     basic_block::BasicBlock,
     linked_list::ContainsLinkedList,
@@ -222,12 +222,31 @@ pub trait SparseForwardDataflowAnalysis: Sized + 'static {
     );
 }
 
-#[derive(Deref, new)]
+// #[derive(Deref, new)]
 pub struct SparseForward<T: SparseForwardDataflowAnalysis> {
-    #[deref]
+    // #[deref]
     inner: T,
-    #[new(default)]
+    // #[new(default)]
     symbol_table: RefCell<SymbolTableCollection>,
+}
+
+impl<T: SparseForwardDataflowAnalysis> SparseForward<T> {
+    /// Makes a new analysis, with an empty symbol table.
+    pub fn new(inner: T) -> Self {
+        Self {
+            inner,
+            symbol_table: Default::default(),
+        }
+    }
+}
+
+impl<T: SparseForwardDataflowAnalysis> core::ops::Deref for SparseForward<T> {
+    type Target = T;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.inner
+    }
 }
 
 impl<T: SparseForwardDataflowAnalysis + Default> Default for SparseForward<T> {
@@ -754,12 +773,31 @@ pub trait SparseBackwardDataflowAnalysis: Sized + 'static {
     );
 }
 
-#[derive(Deref, new)]
+// #[derive(Deref, new)]
 pub struct SparseBackward<T: SparseBackwardDataflowAnalysis> {
-    #[deref]
+    // #[deref]
     inner: T,
-    #[new(default)]
+    // #[new(default)]
     symbol_table: RefCell<SymbolTableCollection>,
+}
+
+impl<T: SparseBackwardDataflowAnalysis> SparseBackward<T> {
+    /// Makes a new analysis, with an empty symbol table.
+    pub fn new(inner: T) -> Self {
+        Self {
+            inner,
+            symbol_table: Default::default(),
+        }
+    }
+}
+
+impl<T: SparseBackwardDataflowAnalysis> core::ops::Deref for SparseBackward<T> {
+    type Target = T;
+
+    #[inline]
+    fn deref(&self) -> &Self::Target {
+        &self.inner
+    }
 }
 
 impl<T: SparseBackwardDataflowAnalysis + Default> Default for SparseBackward<T> {

@@ -17,7 +17,8 @@ use cubecl_ir::{
     prelude::*,
     types::PointerType,
 };
-use derive_new::new;
+// use derive_new::new;
+use cubecl_derive::new;
 use pliron::{pass::Analysis, value::Value};
 
 use crate::{BufferVisibility, MemoryResource};

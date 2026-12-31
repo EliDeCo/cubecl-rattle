@@ -3,8 +3,9 @@ use core::fmt;
 use alloc::{format, string::ToString, vec::Vec};
 
 use cubecl_macros_internal::cube_op;
-use derive_more::{Deref, From};
-use derive_new::new;
+// use derive_more::{Deref, From};
+// use derive_new::new;
+use cubecl_derive::{Deref, From, new};
 // use itertools::Itertools;
 use cubecl_maraca::itertools::Itertools;
 use pliron::{

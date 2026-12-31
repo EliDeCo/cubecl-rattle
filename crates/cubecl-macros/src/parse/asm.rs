@@ -2,7 +2,7 @@
 //! based on it. The syntax is too complex for a simple declarative macro or 1 to 1 translation.
 //! We parse all parts of the syntax to provide proper error messages for unsupported features.
 
-use derive_more::Display;
+// use derive_more::Display;
 use proc_macro2::{Span, TokenStream};
 use quote::format_ident;
 use syn::{
@@ -100,28 +100,46 @@ pub struct AsmOptions {
     pub options: Punctuated<AsmOption, Token![,]>,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, Display)]
+// #[derive(Clone, Copy, PartialEq, Eq, Debug, Display)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum AsmOption {
-    #[display("pure")]
+    // #[display("pure")]
     Pure(kw::pure),
-    #[display("nomem")]
+    // #[display("nomem")]
     Nomem(kw::nomem),
-    #[display("explicit_mem")]
+    // #[display("explicit_mem")]
     ExplicitMem(kw::explicit_mem),
-    #[display("readonly")]
+    // #[display("readonly")]
     Readonly(kw::readonly),
-    #[display("reads_{_1}")]
+    // #[display("reads_{_1}")]
     ReadsAddressSpace(kw::reads_address_space, AddressSpace),
-    #[display("writes_{_1}")]
+    // #[display("writes_{_1}")]
     WritesAddressSpace(kw::writes_address_space, AddressSpace),
-    #[display("preserves_flags")]
+    // #[display("preserves_flags")]
     PreservesFlags(kw::preserves_flags),
-    #[display("noreturn")]
+    // #[display("noreturn")]
     Noreturn(kw::noreturn),
-    #[display("nostack")]
+    // #[display("nostack")]
     Nostack(kw::nostack),
-    #[display("raw")]
+    // #[display("raw")]
     Raw(kw::raw),
+}
+
+impl std::fmt::Display for AsmOption {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            AsmOption::Pure(_) => f.write_str("pure"),
+            AsmOption::Nomem(_) => f.write_str("nomem"),
+            AsmOption::ExplicitMem(_) => f.write_str("explicit_mem"),
+            AsmOption::Readonly(_) => f.write_str("readonly"),
+            AsmOption::ReadsAddressSpace(_, space) => write!(f, "reads_{space}"),
+            AsmOption::WritesAddressSpace(_, space) => write!(f, "writes_{space}"),
+            AsmOption::PreservesFlags(_) => f.write_str("preserves_flags"),
+            AsmOption::Noreturn(_) => f.write_str("noreturn"),
+            AsmOption::Nostack(_) => f.write_str("nostack"),
+            AsmOption::Raw(_) => f.write_str("raw"),
+        }
+    }
 }
 
 impl AsmOption {
@@ -141,14 +159,25 @@ impl AsmOption {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug, Display)]
+// #[derive(Clone, Copy, PartialEq, Eq, Debug, Display)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum AddressSpace {
-    #[display("global")]
+    // #[display("global")]
     Global(kw::global),
-    #[display("shared")]
+    // #[display("shared")]
     Shared(kw::shared),
-    #[display("local")]
+    // #[display("local")]
     Local(kw::local),
+}
+
+impl std::fmt::Display for AddressSpace {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            AddressSpace::Global(_) => f.write_str("global"),
+            AddressSpace::Shared(_) => f.write_str("shared"),
+            AddressSpace::Local(_) => f.write_str("local"),
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -210,14 +239,25 @@ impl DirSpec {
     }
 }
 
-#[derive(Clone, Copy, Debug, Display)]
+// #[derive(Clone, Copy, Debug, Display)]
+#[derive(Clone, Copy, Debug)]
 pub enum DualDirSpec {
-    #[display("inout")]
+    // #[display("inout")]
     Inout(kw::inout),
-    #[display("mem_inout")]
+    // #[display("mem_inout")]
     MemInout(kw::mem_inout),
-    #[display("inlateout")]
+    // #[display("inlateout")]
     Inlateout(kw::inlateout),
+}
+
+impl std::fmt::Display for DualDirSpec {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            DualDirSpec::Inout(_) => f.write_str("inout"),
+            DualDirSpec::MemInout(_) => f.write_str("mem_inout"),
+            DualDirSpec::Inlateout(_) => f.write_str("inlateout"),
+        }
+    }
 }
 
 impl DualDirSpec {

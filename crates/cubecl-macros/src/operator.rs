@@ -1,8 +1,9 @@
-use derive_more::Display;
+// use derive_more::Display;
 
 /// An operator used in the intermediate representation
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Display)]
-#[display(rename_all = "lowercase")]
+// #[derive(Debug, Clone, Copy, PartialEq, Eq, Display)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+// #[display(rename_all = "lowercase")]
 pub enum Operator {
     // Arithmetic
     /// Add (+) operator
@@ -80,10 +81,50 @@ pub enum Operator {
     Neg,
 
     // Extra
-    #[display("as_deref")]
+    // #[display("as_deref")]
     AsDeref,
-    #[display("as_deref_mut")]
+    // #[display("as_deref_mut")]
     AsDerefMut,
+}
+
+impl std::fmt::Display for Operator {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Operator::Add => f.write_str("add"),
+            Operator::Sub => f.write_str("sub"),
+            Operator::Mul => f.write_str("mul"),
+            Operator::Div => f.write_str("div"),
+            Operator::Rem => f.write_str("rem"),
+            Operator::AddAssign => f.write_str("addassign"),
+            Operator::SubAssign => f.write_str("subassign"),
+            Operator::MulAssign => f.write_str("mulassign"),
+            Operator::DivAssign => f.write_str("divassign"),
+            Operator::RemAssign => f.write_str("remassign"),
+            Operator::Eq => f.write_str("eq"),
+            Operator::Ne => f.write_str("ne"),
+            Operator::Lt => f.write_str("lt"),
+            Operator::Le => f.write_str("le"),
+            Operator::Ge => f.write_str("ge"),
+            Operator::Gt => f.write_str("gt"),
+            Operator::And => f.write_str("and"),
+            Operator::Or => f.write_str("or"),
+            Operator::BitXor => f.write_str("bitxor"),
+            Operator::BitAnd => f.write_str("bitand"),
+            Operator::BitOr => f.write_str("bitor"),
+            Operator::BitXorAssign => f.write_str("bitxorassign"),
+            Operator::BitAndAssign => f.write_str("bitandassign"),
+            Operator::BitOrAssign => f.write_str("bitorassign"),
+            Operator::Shl => f.write_str("shl"),
+            Operator::Shr => f.write_str("shr"),
+            Operator::ShlAssign => f.write_str("shlassign"),
+            Operator::ShrAssign => f.write_str("shrassign"),
+            Operator::Deref => f.write_str("deref"),
+            Operator::Not => f.write_str("not"),
+            Operator::Neg => f.write_str("neg"),
+            Operator::AsDeref => f.write_str("as_deref"),
+            Operator::AsDerefMut => f.write_str("as_deref_mut"),
+        }
+    }
 }
 
 impl Operator {

@@ -16,7 +16,8 @@ use cubecl_environment::{
     sync::{LazyLock, Mutex},
 };
 use cubecl_macros_internal::TypeHash;
-use derive_more::{Display, From};
+// use derive_more::{Display, From};
+use cubecl_derive::From;
 // use half::{bf16, f16};
 use cubecl_maraca::float::{bf16, f16};
 
@@ -672,14 +673,23 @@ impl Display for AddressSpace {
 
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
 // #[derive(Debug, Clone, Copy, PartialEq, Eq, TypeHash, PartialOrd, Ord, Display)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord, Display)]
+// #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord, Display)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord)]
 pub enum AggregateKind {
-    #[display("ptr<{meta}, {inner_ty}>")]
+    // #[display("ptr<{meta}, {inner_ty}>")]
     Ptr {
         // inner_ty: Intern<Type>,
         inner_ty: &'static Type,
         meta: MetadataKind,
     },
+}
+
+impl core::fmt::Display for AggregateKind {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            AggregateKind::Ptr { inner_ty, meta } => write!(f, "ptr<{meta}, {inner_ty}>"),
+        }
+    }
 }
 
 // /// Hashed by value rather than derived, for the same reason as [`Type`]: an [`Intern`] hashes the
@@ -706,14 +716,24 @@ impl AggregateKind {
 }
 
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord, Display)]
+// #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord, Display)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, TypeHash, PartialOrd, Ord)]
 pub enum MetadataKind {
     /// Slice metadata (offset and length)
-    #[display("slice")]
+    // #[display("slice")]
     Slice,
     /// Bounds check (in bounds)
-    #[display("bounds_checked")]
+    // #[display("bounds_checked")]
     BoundsCheck,
+}
+
+impl core::fmt::Display for MetadataKind {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            MetadataKind::Slice => f.write_str("slice"),
+            MetadataKind::BoundsCheck => f.write_str("bounds_checked"),
+        }
+    }
 }
 
 pub struct BoundsCheckMetadata;

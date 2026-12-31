@@ -2,8 +2,9 @@ use core::{cell::Ref, fmt};
 
 use alloc::{boxed::Box, vec::Vec};
 
-use derive_more::{From, Into};
-use derive_new::new;
+// use derive_more::{From, Into};
+// use derive_new::new;
+use cubecl_derive::{From, Into, new};
 // use num_traits::{AsPrimitive, NumCast};
 use cubecl_maraca::num_traits::{AsPrimitive, NumCast};
 use pliron::{
@@ -90,7 +91,8 @@ macro_rules! typed_vec_attr {
         #[pliron::derive::def_attribute($name)]
         #[pliron::derive::format_attribute("`[` vec($0, CharSpace(`,`)) `]`")]
         #[pliron::derive::verify_succ]
-        #[derive(PartialEq, Eq, Clone, Debug, Hash, Default, derive_more::From)]
+        // #[derive(PartialEq, Eq, Clone, Debug, Hash, Default, derive_more::From)]
+        #[derive(PartialEq, Eq, Clone, Debug, Hash, Default, cubecl_derive::From)]
         pub struct $vec_ty(pub Vec<$ty>);
 
         impl $vec_ty {

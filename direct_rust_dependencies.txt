@@ -1,11 +1,8 @@
 bytemuck v1.25.2 - A crate for mucking around with piles of bytes.
 darling v0.24.1 - A proc-macro library for reading attributes into structs when implementing custom derives.
-derive_more v2.1.1 - Adds #[derive(x)] macros for more traits
-derive-new v0.7.0 - `#[derive(new)]` implements simple constructor functions for structs and enums.
 paste v1.0.15 - Macros for all your token pasting needs
 pliron v0.19.0 - Programming Languages Intermediate RepresentatiON
 proc-macro2 v1.0.107 - A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries from the procedural macro use case.
 quote v1.0.47 - Quasi-quoting macro quote!(...)
 syn v3.0.4 - Parser for Rust source code
-variadics_please v2.0.0 - Implement things as if rust had variadics
 wgpu v30.0.1 - Cross-platform, safe, pure-rust graphics API

@@ -8,7 +8,8 @@ use crate::{
     types::{AtomicType, PointerType, VectorType, scalar::*},
 };
 use alloc::string::ToString;
-use derive_new::new;
+// use derive_new::new;
+use cubecl_derive::new;
 // use itertools::Itertools;
 use cubecl_maraca::itertools::Itertools;
 use pliron::{
@@ -277,16 +278,36 @@ impl Printable for ExpressionValue {
     }
 }
 
-#[derive(new, Clone, PartialEq, Eq, Hash)]
+// #[derive(new, Clone, PartialEq, Eq, Hash)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct Expression {
     pub result_type: TypeHandle,
-    #[new(default)]
+    // #[new(default)]
     pub result_idx: usize,
     pub op_id: OpId,
     pub operands: Vec<ExpressionValue>,
     pub attributes: AttributeDict,
-    #[new(default)]
+    // #[new(default)]
     pub mem_value: Option<MemoryValue>,
+}
+
+impl Expression {
+    /// Makes an expression for the first result, without a memory value.
+    pub fn new(
+        result_type: TypeHandle,
+        op_id: OpId,
+        operands: Vec<ExpressionValue>,
+        attributes: AttributeDict,
+    ) -> Self {
+        Self {
+            result_type,
+            result_idx: 0,
+            op_id,
+            operands,
+            attributes,
+            mem_value: None,
+        }
+    }
 }
 
 impl Printable for Expression {

@@ -6,7 +6,8 @@ extern crate std;
 extern crate alloc;
 
 #[macro_use]
-extern crate derive_new;
+// extern crate derive_new;
+extern crate cubecl_derive;
 
 pub use cubecl_zspace as zspace;
 use cubecl_zspace::Shape;

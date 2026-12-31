@@ -1,6 +1,7 @@
 use cubecl_macros_internal::TypeHash;
-use derive_more::Display;
-use derive_new::new;
+// use derive_more::Display;
+// use derive_new::new;
+use cubecl_derive::new;
 use pliron::derive::{format, pliron_type, type_interface_impl};
 
 use crate::{
@@ -72,21 +73,33 @@ impl From<(usize, usize, usize)> for MatrixShape {
 }
 
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
+// #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
+#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[format]
 #[allow(missing_docs)]
 pub enum MatrixIdent {
-    #[display("IdentA")]
+    // #[display("IdentA")]
     A,
-    #[display("IdentB")]
+    // #[display("IdentB")]
     B,
-    #[display("IdentAcc")]
+    // #[display("IdentAcc")]
     Accumulator,
 }
 
+impl core::fmt::Display for MatrixIdent {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            MatrixIdent::A => f.write_str("IdentA"),
+            MatrixIdent::B => f.write_str("IdentB"),
+            MatrixIdent::Accumulator => f.write_str("IdentAcc"),
+        }
+    }
+}
+
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
-#[display(rename_all = "snake_case")]
+// #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
+#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
+// #[display(rename_all = "snake_case")]
 #[format]
 #[allow(missing_docs)]
 pub enum MatrixLayout {
@@ -95,12 +108,32 @@ pub enum MatrixLayout {
     Undefined,
 }
 
+impl core::fmt::Display for MatrixLayout {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            MatrixLayout::ColMajor => f.write_str("col_major"),
+            MatrixLayout::RowMajor => f.write_str("row_major"),
+            MatrixLayout::Undefined => f.write_str("undefined"),
+        }
+    }
+}
+
 // #[cfg_attr(feature = "serde", /* derive(serde::Serialize, serde::Deserialize) */)]
-#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
-#[display(rename_all = "snake_case")]
+// #[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord, Display)]
+#[derive(Debug, Clone, Copy, TypeHash, PartialEq, Eq, Hash, PartialOrd, Ord)]
+// #[display(rename_all = "snake_case")]
 #[format]
 #[allow(missing_docs)]
 pub enum MatrixScope {
     Plane,
     Cube,
+}
+
+impl core::fmt::Display for MatrixScope {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match self {
+            MatrixScope::Plane => f.write_str("plane"),
+            MatrixScope::Cube => f.write_str("cube"),
+        }
+    }
 }

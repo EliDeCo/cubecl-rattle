@@ -3,8 +3,9 @@ use core::{
     hash::Hash,
 };
 
-use derive_more::{Eq, PartialEq};
-use derive_new::new;
+// use derive_more::{Eq, PartialEq};
+// use derive_new::new;
+use cubecl_derive::new;
 use pliron::{
     attribute::AttrObj,
     basic_block::BasicBlock,
@@ -35,12 +36,23 @@ pub enum MemoryDefiningEntity {
     LiveOnEntry,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+// #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy)]
 pub struct MemoryValue {
     val_uid: u64,
-    #[eq(skip)]
+    // #[eq(skip)]
     defining_entity: MemoryDefiningEntity,
 }
+
+// Leaves out `defining_entity`, like the hash below.
+impl PartialEq for MemoryValue {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.val_uid == other.val_uid
+    }
+}
+
+impl Eq for MemoryValue {}
 
 impl Hash for MemoryValue {
     fn hash<H: core::hash::Hasher>(&self, state: &mut H) {

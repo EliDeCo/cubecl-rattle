@@ -1,7 +1,8 @@
 use core::{fmt, ops::Range};
 
 use crate::{dialect::RegionPtrExt, prelude::*};
-use derive_more::From;
+// use derive_more::From;
+use cubecl_derive::From;
 use pliron::{
     attribute::AttrObj,
     builtin::ops::FuncOp,

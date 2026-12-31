@@ -1,8 +1,9 @@
 use core::cell::Ref;
 use std::string::String;
 
-use derive_more::From;
-use derive_new::new;
+// use derive_more::From;
+// use derive_new::new;
+use cubecl_derive::{From, new};
 use pliron::{
     builtin::attributes::{StringAttr, UnitAttr},
     opts::dce::SideEffects,

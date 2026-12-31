@@ -16,7 +16,8 @@ use cubecl_ir::{
 // use half::{bf16, f16};
 use cubecl_maraca::float::{bf16, f16};
 use pliron::{builtin::given_names::set_operation_result_name, r#type::TypeHandle};
-use variadics_please::{all_tuples, all_tuples_enumerated};
+// use variadics_please::{all_tuples, all_tuples_enumerated};
+use cubecl_maraca::{all_tuples, all_tuples_enumerated};
 
 /// Types used in a cube function must implement this trait
 ///
@@ -557,10 +558,21 @@ macro_rules! deref_tuple {
 all_tuples!(deref_tuple, 1, 12, T, t);
 
 /// Expand type of a native GPU type, i.e. scalar primitives, arrays, shared memory.
-#[derive(new, Clone, Copy, Debug)]
+// #[derive(new, Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug)]
 pub struct NativeExpand<T: ?Sized> {
     pub expand: ExpandValue,
     pub(crate) _type: PhantomData<T>,
+}
+
+impl<T: ?Sized> NativeExpand<T> {
+    /// Makes a new value for a type `T`.
+    pub fn new(expand: ExpandValue) -> Self {
+        Self {
+            expand,
+            _type: PhantomData,
+        }
+    }
 }
 
 impl<T: ?Sized> IntoExpand for NativeExpand<T> {
