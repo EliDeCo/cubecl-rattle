@@ -77,7 +77,7 @@ portable-atomic-util = { workspace = true }
 # ] }
 
 [build-dependencies]
-cfg_aliases = { workspace = true }
+# cfg_aliases = { workspace = true }
 
 [dev-dependencies]
 criterion = { workspace = true }

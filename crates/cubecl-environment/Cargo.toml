@@ -151,7 +151,7 @@ web-time = { workspace = true }
 embassy-time = { workspace = true }
 
 [build-dependencies]
-cfg_aliases = { workspace = true }
+# cfg_aliases = { workspace = true }
 
 [dev-dependencies]
 serial_test = { workspace = true }

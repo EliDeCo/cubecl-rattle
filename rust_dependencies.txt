@@ -15,7 +15,6 @@ bit-vec v0.9.1 - A vector of bits
 bytemuck_derive v1.12.0 - derive proc-macros for `bytemuck`
 bytemuck v1.25.2 - A crate for mucking around with piles of bytes.
 bytes v1.12.1 - Types and traits for working with bytes
-cfg_aliases v0.2.2 - A tiny utility to help save you a lot of effort with long winded `#[cfg()]` checks.
 codespan-reporting v0.13.1 - Beautiful diagnostic reporting for text-based programming languages
 combine v4.6.8 - Fast parser combinators on arbitrary streams with zero-copy support.
 const_fn v0.4.12 - A lightweight attribute for easy generation of const functions with conditional compilations.

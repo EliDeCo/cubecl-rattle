@@ -1,4 +1,6 @@
-use cfg_aliases::cfg_aliases;
+// use cfg_aliases::cfg_aliases;
+#[path = "../../conditions.rs"]
+mod conditions;
 
 fn main() {
     if let Ok(family) = std::env::var("CARGO_CFG_TARGET_FAMILY")
@@ -7,7 +9,8 @@ fn main() {
         println!("cargo:rustc-cfg=portable_atomic_unsafe_assume_single_core");
     }
     // Setup cfg aliases
-    cfg_aliases! {
-        multi_threading: { all(feature = "std", not(target_family = "wasm")) },
-    }
+    // cfg_aliases! {
+    //     multi_threading: { all(feature = "std", not(target_family = "wasm")) },
+    // }
+    conditions::set();
 }

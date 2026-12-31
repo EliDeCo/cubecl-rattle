@@ -83,7 +83,7 @@ tempfile = { workspace = true }
 test-log = { workspace = true, features = ["trace"] }
 
 [build-dependencies]
-cfg_aliases = { workspace = true }
+# cfg_aliases = { workspace = true }
 
 [[bench]]
 harness = false

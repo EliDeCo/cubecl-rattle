@@ -1,5 +1,4 @@
 bytemuck v1.25.2 - A crate for mucking around with piles of bytes.
-cfg_aliases v0.2.2 - A tiny utility to help save you a lot of effort with long winded `#[cfg()]` checks.
 darling v0.24.1 - A proc-macro library for reading attributes into structs when implementing custom derives.
 derive_more v2.1.1 - Adds #[derive(x)] macros for more traits
 derive-new v0.7.0 - `#[derive(new)]` implements simple constructor functions for structs and enums.

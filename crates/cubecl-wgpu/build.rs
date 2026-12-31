@@ -1,13 +1,17 @@
-use cfg_aliases::cfg_aliases;
+// use cfg_aliases::cfg_aliases;
 use std::env;
+
+#[path = "../../conditions.rs"]
+mod conditions;
 
 fn main() {
     // Setup cfg aliases
-    cfg_aliases! {
-        apple_silicon: { all(target_os = "macos", target_arch = "aarch64") },
-        // Renderdoc adds a compile time error on MacOS and iOS
-        renderdoc: { all(feature = "renderdoc", not(any(target_os = "macos", target_os = "ios"))) }
-    }
+    // cfg_aliases! {
+    //     apple_silicon: { all(target_os = "macos", target_arch = "aarch64") },
+    //     // Renderdoc adds a compile time error on MacOS and iOS
+    //     renderdoc: { all(feature = "renderdoc", not(any(target_os = "macos", target_os = "ios"))) }
+    // }
+    conditions::set();
 
     println!("cargo:rerun-if-env-changed=CUBECL_VULKAN_VALIDATE");
     println!("cargo:rerun-if-env-changed=CARGO_FEATURE_STD");

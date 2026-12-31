@@ -63,4 +63,4 @@ windows-sys = { workspace = true, optional = true, features = [
 tempfile = { workspace = true }
 
 [build-dependencies]
-cfg_aliases = { workspace = true }
+# cfg_aliases = { workspace = true }
